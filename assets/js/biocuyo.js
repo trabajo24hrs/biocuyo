@@ -3,8 +3,8 @@
  * Full-Page Multilingual Engine (ES / EN / PT), Conditional Comex Calculator & Gallery
  */
 
-// Número de WhatsApp comercial (actualizar cuando la cliente confirme el definitivo)
-const WHATSAPP_NUMBER = '5492615555555';
+// Número de WhatsApp comercial oficial
+const WHATSAPP_NUMBER = '5492622506118';
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
@@ -136,6 +136,17 @@ const FULL_TRANSLATIONS = {
     synergy_desc: "Sin intermediarios. Nuestra firma productora <strong>Agropettina S.A.S.</strong> cultiva 350 hect&aacute;reas en los mejores suelos del Valle de Uco, y <strong>BioCuyo Exportaciones S.A.S.</strong> gestiona el comercio exterior, la trazabilidad fitosanitaria y el despacho directo a los principales mercados del mundo.",
     synergy_btn: "Visitar Web de Agropettina",
 
+    // Story & GLOBALG.A.P.
+    story_pre: "Nuestra Historia &bull; Desde 2018",
+    story_title: "Tradici&oacute;n familiar y vocaci&oacute;n exportadora",
+    story_p1: "Fundada en 2018 por la familia Pettina, construimos sobre a&ntilde;os de notable crecimiento y dedicaci&oacute;n.",
+    story_p2: "Hemos asumido la responsabilidad de mantener los rigurosos est&aacute;ndares que siempre nos han caracterizado: garantizar una calidad superior de nuestros productos, brindar excelencia en nuestros servicios de exportaci&oacute;n y construir relaciones significativas y duraderas con cada uno de nuestros clientes.",
+    story_motto: "&laquo;Cultivado con pasi&oacute;n, exportado con dedicaci&oacute;n&raquo;.",
+    cert_pre: "Certificaci&oacute;n Internacional",
+    cert_sub: "La Alianza Global para las Buenas Pr&aacute;cticas Agr&iacute;colas",
+    cert_p1: "Desde nuestro ingreso a los mercados internacionales, nuestra prioridad ha sido garantizar que nuestros productos sean seguros, sostenibles y aptos para el consumo humano.",
+    cert_p2: "Nuestra certificaci&oacute;n <strong>GLOBALG.A.P.</strong> refleja este compromiso inquebrantable con los est&aacute;ndares internacionales de seguridad alimentaria.",
+
     // Terroir — Valle de Uco
     terroir_pre: "Nuestro Terru&ntilde;o",
     terroir_title: "El poder de nuestro terru&ntilde;o: el Valle de Uco",
@@ -158,14 +169,14 @@ const FULL_TRANSLATIONS = {
     var1_desc: "Potenciado por el clima privilegiado del Valle de Uco, ofrecemos dos variedades emblem&aacute;ticas para cada necesidad: nuestro <strong>Ajo Spring Violeta</strong>, reconocido por su sabor ligero, equilibrado y exquisito; y nuestro <strong>Ajo Colorado</strong>, que cautiva por su intensidad, picor caracter&iacute;stico y un color vibrante que enamora.",
     var1_cal: "Desde +45 mm a +70 mm",
     var1_vars: "Chino Morado y Colorado",
-    var1_dest: "M&eacute;xico, Australia, Brasil, Canad&aacute; y Espa&ntilde;a",
+    var1_dest: "M&eacute;xico, EE.UU., Brasil, Canad&aacute;, Espa&ntilde;a y Australia",
     var2_badge: "Calidad H&iacute;brida",
     var2_name: "Cebolla",
     var2_botanic: "Calidad h&iacute;brida en constante expansi&oacute;n.",
     var2_desc: "Nuestro segundo producto de mayor relevancia. Trabajamos exclusivamente con variedades h&iacute;bridas que garantizan bulbos m&aacute;s uniformes, mayor firmeza y una excelente vida &uacute;til postcosecha. Lo que comenz&oacute; abasteciendo al mercado local hoy se consolida como una l&iacute;nea en pleno crecimiento y alta demanda.",
     var2_cal: "Desde +50 a 95+ mm",
     var2_vars: "Amarillas y rojas",
-    var2_dest: "Brasil y Chile",
+    var2_dest: "Brasil, Chile y Europa",
     var3_badge: "Proyecci&oacute;n Regional",
     var3_name: "Zanahoria",
     var3_botanic: "Liderazgo nacional con proyecci&oacute;n regional.",
@@ -176,6 +187,24 @@ const FULL_TRANSLATIONS = {
     spec_lbl_dest: "Destino Principal:",
     btn_req_spec: "Solicitar Cotizaci&oacute;n",
     btn_contact_spec: "Consultar Disponibilidad",
+
+    // Varietal Program & El Cepillo Trials
+    prog_pre: "Programa Varietal &amp; Escala Comercial",
+    prog_title: "Variedades Comerciales, Vol&uacute;menes y Ensayos a Campo",
+    prog_lbl_vol: "Volumen estimado:",
+    prog_lbl_win: "Ventana comercial:",
+    prog_lbl_load: "Carga por env&iacute;o:",
+    prog_c1_desc: "Alta uniformidad de bulbos y gen&eacute;tica de centro &uacute;nico. Piel externa cobrizo dorado, estructura firme y gran potencial de almacenamiento para env&iacute;os internacionales.",
+    prog_c1_win: "Febrero a Julio",
+    prog_c1_load: "1.200 bolsas de 20 kg (24.000 kg)",
+    prog_c2_desc: "Sistema radicular vigoroso y forma globosa redonda y uniforme. Destaca por su piel externa rojo intenso y brillante, intensa coloraci&oacute;n interna y poscosecha confiable para exportaci&oacute;n en fresco.",
+    prog_c2_win: "Febrero a Junio",
+    prog_c2_load: "1.200 bolsas de 20 kg (24.000 kg)",
+    prog_c3_badge: "ENSAYOS &laquo;EL CEPILLO&raquo; &amp; ZANAHORIA",
+    prog_c3_desc: "En nuestros lotes de ensayo en <strong>El Cepillo</strong> validamos nuevas generaciones h&iacute;bridas como <strong>Anillo, Sabroso y Oloroso</strong> (Nunhems), evaluando adaptaci&oacute;n regional, rendimiento y poscosecha.",
+    prog_c3_lbl1: "Zanahoria (mercado interno):",
+    prog_c3_lbl2: "Gen&eacute;tica:",
+    prog_c3_val2: "100% h&iacute;brida y semillas certificadas",
 
     // Logistics & Reefer
     log_pre: "Comercio Exterior",
@@ -240,6 +269,13 @@ const FULL_TRANSLATIONS = {
     gen_p1: "Al controlar todo el ciclo productivo, desde la generaci&oacute;n de la semilla hasta la cosecha final, garantizamos una uniformidad, vigor y excelencia del producto inigualables.",
     gen_p2: "Cada env&iacute;o lleva nuestra marca: un sello distintivo construido a trav&eacute;s de a&ntilde;os de trabajo dedicado, innovaci&oacute;n y calidad sin concesiones.",
     gen_community: "Nos enorgullece saber que, a lo largo de todo este recorrido, participan miles de personas: familias cuyo sustento se construye junto al crecimiento de nuestra empresa. Cada cosecha y cada env&iacute;o representan el verdadero logro colectivo de una comunidad comprometida, que trabaja con pasi&oacute;n y prop&oacute;sito.",
+    proc_pre: "Trazabilidad de Punta a Punta",
+    proc_title: "Paso a paso: desde la semilla hasta el destino final",
+    proc_s1: "Desarrollo gen&eacute;tico",
+    proc_s2: "Cultivo a campo",
+    proc_s3: "Cosecha y almacenamiento",
+    proc_s4: "Empaque y acondicionamiento",
+    proc_s5: "Distribuci&oacute;n internacional",
 
     // Gallery
     gal_pre: "Galer&iacute;a BioCuyo",
@@ -297,9 +333,9 @@ const FULL_TRANSLATIONS = {
     contact_sub: "Estamos a su disposici&oacute;n para coordinar programas de abastecimiento anual y despachos internacionales.",
     contact_card_title: "Sede Central &amp; Operaciones",
     contact_lbl_loc: "Ubicaci&oacute;n:",
-    contact_val_loc: "Valle de Uco, Tunuy&aacute;n &amp; San Carlos, Mendoza, Argentina.",
-    contact_lbl_tel: "Tel&eacute;fono / WhatsApp Comex:",
-    contact_val_tel: "+54 9 261 555-5555 (Atenci&oacute;n en ES / EN / PT)",
+    contact_val_loc: "La Argentina 1309, Tunuy&aacute;n &mdash; Valle de Uco (Tunuy&aacute;n &amp; San Carlos), Mendoza, Argentina.",
+    contact_lbl_tel: "Tel&eacute;fonos / WhatsApp Comex:",
+    contact_val_tel_note: "(Atenci&oacute;n en ES / EN / PT)",
     contact_lbl_mail: "Email Comercio Exterior:",
     contact_lbl_origin: "Producci&oacute;n en Origen:",
     contact_val_origin: "En alianza con",
@@ -361,6 +397,17 @@ const FULL_TRANSLATIONS = {
     synergy_desc: "Zero middlemen. Our farming division <strong>Agropettina S.A.S.</strong> cultivates 350 hectares in the premier soils of the Uco Valley, while <strong>BioCuyo Exportaciones S.A.S.</strong> manages international trade, phytosanitary traceability and direct shipping to the world's main markets.",
     synergy_btn: "Visit Agropettina Farmland",
 
+    // Story & GLOBALG.A.P.
+    story_pre: "Our Story &bull; Since 2018",
+    story_title: "Family heritage and export vocation",
+    story_p1: "Founded in 2018 by the Pettina family, we build on years of remarkable growth and dedication.",
+    story_p2: "We have taken on the responsibility of upholding the rigorous standards that have always defined us: ensuring superior product quality, delivering excellence in our export services and building meaningful, lasting relationships with every client.",
+    story_motto: "&ldquo;Grown with passion, exported with dedication.&rdquo;",
+    cert_pre: "International Certification",
+    cert_sub: "The Global Partnership for Good Agricultural Practices",
+    cert_p1: "Since entering international markets, our top priority has been ensuring our products are safe, sustainable and fit for human consumption.",
+    cert_p2: "Our <strong>GLOBALG.A.P.</strong> certification reflects this unwavering commitment to international food safety standards.",
+
     // Terroir — Valle de Uco
     terroir_pre: "Our Terroir",
     terroir_title: "The power of our terroir: the Uco Valley",
@@ -383,14 +430,14 @@ const FULL_TRANSLATIONS = {
     var1_desc: "Enhanced by the privileged climate of the Uco Valley, we offer two signature varieties for every need: our <strong>Spring Violet Garlic</strong>, known for its light, balanced and exquisite flavor; and our <strong>Red Garlic</strong>, which captivates with its intensity, characteristic pungency and vibrant color.",
     var1_cal: "From +45 mm to +70 mm",
     var1_vars: "Chinese Purple and Red",
-    var1_dest: "Mexico, Australia, Brazil, Canada and Spain",
+    var1_dest: "Mexico, USA, Brazil, Canada, Spain and Australia",
     var2_badge: "Hybrid Quality",
     var2_name: "Onion",
     var2_botanic: "Hybrid quality in constant expansion.",
     var2_desc: "Our second most important product. We work exclusively with hybrid varieties that deliver more uniform bulbs, greater firmness and excellent post-harvest shelf life. What began supplying the local market is today a fast-growing, high-demand line.",
     var2_cal: "From +50 to 95+ mm",
     var2_vars: "Yellow and red",
-    var2_dest: "Brazil and Chile",
+    var2_dest: "Brazil, Chile and Europe",
     var3_badge: "Regional Outlook",
     var3_name: "Carrot",
     var3_botanic: "National leadership with regional reach.",
@@ -401,6 +448,24 @@ const FULL_TRANSLATIONS = {
     spec_lbl_dest: "Main Destination:",
     btn_req_spec: "Request a Quote",
     btn_contact_spec: "Check Availability",
+
+    // Varietal Program & El Cepillo Trials
+    prog_pre: "Varietal Program &amp; Commercial Scale",
+    prog_title: "Commercial Varieties, Volumes &amp; Field Trials",
+    prog_lbl_vol: "Estimated volume:",
+    prog_lbl_win: "Commercial window:",
+    prog_lbl_load: "Load per shipment:",
+    prog_c1_desc: "High bulb uniformity and single-center genetics. Attractive copper-golden outer skin, firm structure and strong storage potential for international shipping.",
+    prog_c1_win: "February to July",
+    prog_c1_load: "1,200 mesh bags of 20 kg (24,000 kg)",
+    prog_c2_desc: "Vigorous root system and round, uniform globe shape. Stands out for its bright, deep red outer skin, rich internal color and reliable post-harvest performance for fresh export.",
+    prog_c2_win: "February to June",
+    prog_c2_load: "1,200 mesh bags of 20 kg (24,000 kg)",
+    prog_c3_badge: "EL CEPILLO TRIALS &amp; CARROT",
+    prog_c3_desc: "In our <strong>El Cepillo</strong> trial plots we validate next-generation hybrids such as <strong>Anillo, Sabroso and Oloroso</strong> (Nunhems), measuring regional adaptation, yield and storage performance.",
+    prog_c3_lbl1: "Carrots (domestic market):",
+    prog_c3_lbl2: "Genetics:",
+    prog_c3_val2: "100% hybrid &amp; certified seeds",
 
     // Logistics & Reefer
     log_pre: "International Trade",
@@ -465,6 +530,13 @@ const FULL_TRANSLATIONS = {
     gen_p1: "By controlling the entire production cycle, from seed generation to final harvest, we guarantee unmatched product uniformity, vigor and excellence.",
     gen_p2: "Every shipment carries our brand: a distinctive seal built through years of dedicated work, innovation and uncompromising quality.",
     gen_community: "We are proud that thousands of people take part in this journey: families whose livelihoods grow alongside our company. Every harvest and every shipment represents the true collective achievement of a committed community working with passion and purpose.",
+    proc_pre: "End-to-End Traceability",
+    proc_title: "Step by step: from seed to final destination",
+    proc_s1: "Genetic development",
+    proc_s2: "Field cultivation",
+    proc_s3: "Harvest &amp; storage",
+    proc_s4: "Packing &amp; conditioning",
+    proc_s5: "International distribution",
 
     // Gallery
     gal_pre: "BioCuyo Gallery",
@@ -522,9 +594,9 @@ const FULL_TRANSLATIONS = {
     contact_sub: "We are at your disposal to coordinate annual supply programs and international shipments.",
     contact_card_title: "Headquarters &amp; Operations",
     contact_lbl_loc: "Location:",
-    contact_val_loc: "Uco Valley, Tunuy&aacute;n &amp; San Carlos, Mendoza, Argentina.",
-    contact_lbl_tel: "Phone / WhatsApp Comex:",
-    contact_val_tel: "+54 9 261 555-5555 (Service in ES / EN / PT)",
+    contact_val_loc: "La Argentina 1309, Tunuy&aacute;n &mdash; Uco Valley (Tunuy&aacute;n &amp; San Carlos), Mendoza, Argentina.",
+    contact_lbl_tel: "Phones / WhatsApp Comex:",
+    contact_val_tel_note: "(Service in ES / EN / PT)",
     contact_lbl_mail: "International Trade Email:",
     contact_lbl_origin: "Production at Origin:",
     contact_val_origin: "In partnership with",
@@ -586,6 +658,17 @@ const FULL_TRANSLATIONS = {
     synergy_desc: "Sem intermedi&aacute;rios. Nossa empresa produtora <strong>Agropettina S.A.S.</strong> cultiva 350 hectares nos melhores solos do Vale de Uco, e a <strong>BioCuyo Exportaciones S.A.S.</strong> administra o com&eacute;rcio exterior, a rastreabilidade fitossanit&aacute;ria e o envio direto aos principais mercados do mundo.",
     synergy_btn: "Visitar Site da Agropettina",
 
+    // Story & GLOBALG.A.P.
+    story_pre: "Nossa Hist&oacute;ria &bull; Desde 2018",
+    story_title: "Tradi&ccedil;&atilde;o familiar e voca&ccedil;&atilde;o exportadora",
+    story_p1: "Fundada em 2018 pela fam&iacute;lia Pettina, constru&iacute;mos sobre anos de not&aacute;vel crescimento e dedica&ccedil;&atilde;o.",
+    story_p2: "Assumimos a responsabilidade de manter os rigorosos padr&otilde;es que sempre nos caracterizaram: garantir qualidade superior em nossos produtos, oferecer excel&ecirc;ncia em nossos servi&ccedil;os de exporta&ccedil;&atilde;o e construir rela&ccedil;&otilde;es significativas e duradouras com cada cliente.",
+    story_motto: "&laquo;Cultivado com paix&atilde;o, exportado com dedica&ccedil;&atilde;o&raquo;.",
+    cert_pre: "Certifica&ccedil;&atilde;o Internacional",
+    cert_sub: "Alian&ccedil;a Global para as Boas Pr&aacute;ticas Agr&iacute;colas",
+    cert_p1: "Desde nossa entrada nos mercados internacionais, nossa prioridade tem sido garantir que nossos produtos sejam seguros, sustent&aacute;veis e aptos para o consumo humano.",
+    cert_p2: "Nossa certifica&ccedil;&atilde;o <strong>GLOBALG.A.P.</strong> reflete esse compromisso inabal&aacute;vel com os padr&otilde;es internacionais de seguran&ccedil;a alimentar.",
+
     // Terroir — Valle de Uco
     terroir_pre: "Nosso Terroir",
     terroir_title: "O poder do nosso terroir: o Vale de Uco",
@@ -608,14 +691,14 @@ const FULL_TRANSLATIONS = {
     var1_desc: "Potencializado pelo clima privilegiado do Vale de Uco, oferecemos duas variedades emblem&aacute;ticas para cada necessidade: nosso <strong>Alho Spring Violeta</strong>, reconhecido pelo sabor leve, equilibrado e requintado; e nosso <strong>Alho Colorado</strong>, que cativa pela intensidade, pic&acirc;ncia caracter&iacute;stica e uma cor vibrante que encanta.",
     var1_cal: "De +45 mm a +70 mm",
     var1_vars: "Chin&ecirc;s Roxo e Colorado",
-    var1_dest: "M&eacute;xico, Austr&aacute;lia, Brasil, Canad&aacute; e Espanha",
+    var1_dest: "M&eacute;xico, EUA, Brasil, Canad&aacute;, Espanha e Austr&aacute;lia",
     var2_badge: "Qualidade H&iacute;brida",
     var2_name: "Cebola",
     var2_botanic: "Qualidade h&iacute;brida em constante expans&atilde;o.",
     var2_desc: "Nosso segundo produto de maior relev&acirc;ncia. Trabalhamos exclusivamente com variedades h&iacute;bridas que garantem bulbos mais uniformes, maior firmeza e excelente vida &uacute;til p&oacute;s-colheita. O que come&ccedil;ou abastecendo o mercado local hoje se consolida como uma linha em pleno crescimento e alta demanda.",
     var2_cal: "De +50 a 95+ mm",
     var2_vars: "Amarelas e roxas",
-    var2_dest: "Brasil e Chile",
+    var2_dest: "Brasil, Chile e Europa",
     var3_badge: "Proje&ccedil;&atilde;o Regional",
     var3_name: "Cenoura",
     var3_botanic: "Lideran&ccedil;a nacional com proje&ccedil;&atilde;o regional.",
@@ -626,6 +709,24 @@ const FULL_TRANSLATIONS = {
     spec_lbl_dest: "Destino Principal:",
     btn_req_spec: "Solicitar Cota&ccedil;&atilde;o",
     btn_contact_spec: "Consultar Disponibilidade",
+
+    // Varietal Program & El Cepillo Trials
+    prog_pre: "Programa Varietal &amp; Escala Comercial",
+    prog_title: "Variedades Comerciais, Volumes e Ensaios a Campo",
+    prog_lbl_vol: "Volume estimado:",
+    prog_lbl_win: "Janela comercial:",
+    prog_lbl_load: "Carga por envio:",
+    prog_c1_desc: "Alta uniformidade de bulbos e gen&eacute;tica de centro &uacute;nico. Pele externa cobre dourado, estrutura firme e grande potencial de armazenamento para embarques internacionais.",
+    prog_c1_win: "Fevereiro a Julho",
+    prog_c1_load: "1.200 sacos de 20 kg (24.000 kg)",
+    prog_c2_desc: "Sistema radicular vigoroso e formato redondo uniforme. Destaca-se pela pele externa vermelho intenso e brilhante, colora&ccedil;&atilde;o interna marcante e p&oacute;s-colheita confi&aacute;vel para exporta&ccedil;&atilde;o em fresco.",
+    prog_c2_win: "Fevereiro a Junho",
+    prog_c2_load: "1.200 sacos de 20 kg (24.000 kg)",
+    prog_c3_badge: "ENSAIOS &laquo;EL CEPILLO&raquo; &amp; CENOURA",
+    prog_c3_desc: "Em nossos lotes de ensaio em <strong>El Cepillo</strong> validamos novas gera&ccedil;&otilde;es h&iacute;bridas como <strong>Anillo, Sabroso e Oloroso</strong> (Nunhems), avaliando adapta&ccedil;&atilde;o regional, produtividade e p&oacute;s-colheita.",
+    prog_c3_lbl1: "Cenoura (mercado interno):",
+    prog_c3_lbl2: "Gen&eacute;tica:",
+    prog_c3_val2: "100% h&iacute;brida e sementes certificadas",
 
     // Logistics & Reefer
     log_pre: "Com&eacute;rcio Exterior",
@@ -690,6 +791,13 @@ const FULL_TRANSLATIONS = {
     gen_p1: "Ao controlar todo o ciclo produtivo, desde a gera&ccedil;&atilde;o da semente at&eacute; a colheita final, garantimos uniformidade, vigor e excel&ecirc;ncia do produto incompar&aacute;veis.",
     gen_p2: "Cada envio leva nossa marca: um selo distintivo constru&iacute;do atrav&eacute;s de anos de trabalho dedicado, inova&ccedil;&atilde;o e qualidade sem concess&otilde;es.",
     gen_community: "Temos orgulho de saber que, ao longo de todo este percurso, participam milhares de pessoas: fam&iacute;lias cujo sustento se constr&oacute;i junto ao crescimento da nossa empresa. Cada colheita e cada envio representam a verdadeira conquista coletiva de uma comunidade comprometida, que trabalha com paix&atilde;o e prop&oacute;sito.",
+    proc_pre: "Rastreabilidade de Ponta a Ponta",
+    proc_title: "Passo a passo: da semente at&eacute; o destino final",
+    proc_s1: "Desenvolvimento gen&eacute;tico",
+    proc_s2: "Cultivo a campo",
+    proc_s3: "Colheita e armazenamento",
+    proc_s4: "Embalagem e acondicionamento",
+    proc_s5: "Distribui&ccedil;&atilde;o internacional",
 
     // Gallery
     gal_pre: "Galeria BioCuyo",
@@ -747,9 +855,9 @@ const FULL_TRANSLATIONS = {
     contact_sub: "Estamos &agrave; disposi&ccedil;&atilde;o para coordenar programas de abastecimento anual e embarques internacionais.",
     contact_card_title: "Sede &amp; Opera&ccedil;&otilde;es",
     contact_lbl_loc: "Localiza&ccedil;&atilde;o:",
-    contact_val_loc: "Vale de Uco, Tunuy&aacute;n &amp; San Carlos, Mendoza, Argentina.",
-    contact_lbl_tel: "Telefone / WhatsApp Comex:",
-    contact_val_tel: "+54 9 261 555-5555 (Atendimento em ES / EN / PT)",
+    contact_val_loc: "La Argentina 1309, Tunuy&aacute;n &mdash; Vale de Uco (Tunuy&aacute;n &amp; San Carlos), Mendoza, Argentina.",
+    contact_lbl_tel: "Telefones / WhatsApp Comex:",
+    contact_val_tel_note: "(Atendimento em ES / EN / PT)",
     contact_lbl_mail: "Email Com&eacute;rcio Exterior:",
     contact_lbl_origin: "Produ&ccedil;&atilde;o na Origem:",
     contact_val_origin: "Em alian&ccedil;a com",

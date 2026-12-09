@@ -2685,11 +2685,355 @@ button {
   object-position: center 65%;
 }
 
+/* ==========================================================================
+   19. Story, GLOBALG.A.P., Varietal Program & 5-Step Traceability (v3.3)
+   ========================================================================== */
+
+/* --- Story & GLOBALG.A.P. Cards under Synergy Banner --- */
+.story-cert-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.story-card,
+.cert-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cert-card {
+  position: relative;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.cert-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-emerald-500), var(--brand-gold-400));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.story-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+}
+
+.story-text {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 0.85rem;
+}
+
+.story-motto {
+  margin-top: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-color);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--brand-gold-600);
+}
+
+[data-theme="dark"] .story-motto {
+  color: var(--brand-gold-400);
+}
+
+.cert-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.cert-icon-box {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--brand-emerald-600);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="dark"] .cert-icon-box {
+  color: var(--brand-emerald-500);
+}
+
+.cert-subtitle {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brand-emerald-600);
+  margin-bottom: 0.75rem;
+}
+
+[data-theme="dark"] .cert-subtitle {
+  color: var(--brand-emerald-500);
+}
+
+/* --- Terroir Pills Row (Valle de Uco + El Cepillo) --- */
+.terroir-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.terroir-pills-row .terroir-highlight-pill {
+  margin-bottom: 0;
+}
+
+.terroir-location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* --- Varietal Program, Volumes & Field Trials Strip --- */
+.varietal-program-wrap {
+  margin-top: 2.75rem;
+  padding: 2.25rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.varietal-program-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.varietal-program-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-top: 0.25rem;
+}
+
+.varietal-program-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.varietal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.varietal-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.varietal-badge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-full);
+  background: rgba(229, 164, 41, 0.16);
+  color: var(--brand-gold-600);
+  border: 1px solid rgba(229, 164, 41, 0.35);
+}
+
+[data-theme="dark"] .varietal-badge {
+  color: var(--brand-gold-400);
+}
+
+.varietal-badge-red {
+  background: rgba(225, 29, 72, 0.12);
+  color: #be123c;
+  border-color: rgba(225, 29, 72, 0.3);
+}
+
+[data-theme="dark"] .varietal-badge-red {
+  color: #fb7185;
+}
+
+.varietal-badge-green {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--brand-emerald-700);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+[data-theme="dark"] .varietal-badge-green {
+  color: var(--brand-emerald-500);
+}
+
+.varietal-origin {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.varietal-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.varietal-meta-list {
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.varietal-meta-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.varietal-meta-item span {
+  color: var(--text-muted);
+}
+
+.varietal-meta-item strong {
+  color: var(--text-main);
+  text-align: right;
+  font-weight: 700;
+}
+
+/* --- 5-Step Traceability Bar ("Paso a paso") --- */
+.process-steps-bar {
+  margin-top: 2.25rem;
+  padding: 2rem 2.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.process-steps-head {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.process-steps-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-top: 0.25rem;
+}
+
+.process-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.process-step {
+  position: relative;
+  padding: 1.1rem 1rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-items: flex-start;
+}
+
+.process-step-num {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--brand-emerald-600);
+  letter-spacing: 0.08em;
+}
+
+[data-theme="dark"] .process-step-num {
+  color: var(--brand-emerald-500);
+}
+
+.process-step-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+/* --- Contact Links --- */
+.contact-inline-link {
+  color: var(--text-main);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.contact-inline-link:hover {
+  color: var(--brand-emerald-500);
+}
+
+.contact-lang-note {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
 /* --- Responsive for New Sections --- */
 @media (max-width: 1024px) {
+  .story-cert-grid {
+    grid-template-columns: 1fr;
+  }
+
   .terroir-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
+  }
+
+  .varietal-program-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-steps-list {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .genetics-feature-card {
@@ -2707,12 +3051,33 @@ button {
 }
 
 @media (max-width: 768px) {
+  .story-card,
+  .cert-card {
+    padding: 1.5rem;
+  }
+
+  .varietal-program-wrap {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .process-steps-bar {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .process-steps-list {
+    grid-template-columns: 1fr;
+  }
+
   .terroir-gallery {
     gap: 0.75rem;
   }
 
   .terroir-title {
     text-align: center;
+  }
+
+  .terroir-pills-row {
+    justify-content: center;
   }
 
   .terroir-content .pre-tag,
