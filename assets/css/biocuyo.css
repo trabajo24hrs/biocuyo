@@ -94,7 +94,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -104,9 +104,13 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+section[id] {
+  scroll-margin-top: 84px;
 }
 
 img, picture, svg, video {
@@ -3108,5 +3112,54 @@ button {
 
   .gallery-item.gallery-wide {
     grid-column: span 1;
+  }
+}
+
+/* --- Floating Back-to-Top Button --- */
+.back-to-top-btn {
+  position: fixed;
+  bottom: 5.25rem;
+  right: 1.5rem;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.back-to-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+  border-color: var(--brand-emerald-500);
+  color: var(--brand-emerald-500);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 540px) {
+  section[id] {
+    scroll-margin-top: 70px;
+  }
+
+  .back-to-top-btn {
+    bottom: 4.75rem;
+    right: 1.2rem;
+    width: 42px;
+    height: 42px;
   }
 }

@@ -60,13 +60,35 @@ function initNavigation() {
   const backdrop = document.getElementById('drawerBackdrop');
   const closeBtn = document.getElementById('drawerCloseBtn');
   const navLinks = document.querySelectorAll('.nav-menu a, .drawer-links a');
+  const desktopLinks = Array.from(document.querySelectorAll('#desktopNav a[href^="#"]'));
+  const backToTopBtn = document.getElementById('backToTopBtn');
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      header?.classList.add('scrolled');
-    } else {
-      header?.classList.remove('scrolled');
+  // Map each desktop nav link to its target section for scroll spy
+  const sections = desktopLinks
+    .map(link => ({ link, el: document.querySelector(link.getAttribute('href')) }))
+    .filter(item => item.el);
+
+  function updateOnScroll() {
+    const y = window.scrollY;
+    header?.classList.toggle('scrolled', y > 40);
+    backToTopBtn?.classList.toggle('visible', y > 450);
+
+    // Highlight active section in sticky navbar
+    const scrollPos = y + 140;
+    let activeLink = sections[0]?.link;
+    for (const item of sections) {
+      if (item.el.offsetTop <= scrollPos) {
+        activeLink = item.link;
+      }
     }
+    desktopLinks.forEach(l => l.classList.toggle('active', l === activeLink));
+  }
+
+  window.addEventListener('scroll', updateOnScroll, { passive: true });
+  updateOnScroll();
+
+  backToTopBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   function openDrawer() {
