@@ -1,14 +1,21 @@
 /**
  * BIOCUYO EXPORTACIONES S.A.S. — Interactive Engine
- * 100% Full-Page Multilingual Engine (ES / EN / PT) & B2B Comex Calculator
+ * Full-Page Multilingual Engine (ES / EN / PT), Conditional Comex Calculator & Gallery
  */
+
+// Número de WhatsApp comercial (actualizar cuando la cliente confirme el definitivo)
+const WHATSAPP_NUMBER = '5492615555555';
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initNavigation();
-  initFullLanguageSwitcher();
   initComexCalculator();
+  initReeferSync();
+  initProductQuickSelect();
+  initFullLanguageSwitcher();
   initCounters();
+  initGalleryLightbox();
+  initContactForm();
 });
 
 /* ==========================================================================
@@ -86,7 +93,7 @@ function initNavigation() {
 }
 
 /* ==========================================================================
-   3. EXHAUSTIVE 100% FULL-PAGE TRANSLATION DICTIONARY
+   3. FULL-PAGE TRANSLATION DICTIONARY (ES / EN / PT)
    ========================================================================== */
 const FULL_TRANSLATIONS = {
   es: {
@@ -98,147 +105,193 @@ const FULL_TRANSLATIONS = {
     // Header & Navigation
     nav_home: "Inicio",
     nav_about: "Nosotros",
-    nav_varieties: "Variedades",
+    nav_valley: "Valle de Uco",
+    nav_varieties: "Productos",
     nav_logistics: "Log&iacute;stica",
     nav_calendar: "Calendario",
-    nav_facilities: "Plantas &amp; Fr&iacute;o",
+    nav_facilities: "Plantas &amp; Semilla",
+    nav_gallery: "Galer&iacute;a",
     nav_quote: "Cotizador",
     nav_contact: "Contacto",
+    nav_cta: "Cotizar",
     drawer_agro_link: "Ir a Finca Agropettina &rarr;",
     drawer_lang_label: "Idioma:",
     drawer_whatsapp: "WhatsApp Comex",
 
-    // Hero Section
-    hero_eyebrow: "Valle de Uco, Mendoza &bull; Argentina",
-    hero_headline: "Del Valle de Uco a los Principales Puertos del Mundo",
-    hero_lead: "Exportamos m&aacute;s de <strong>5.000.000 kg de ajo fresco premium al a&ntilde;o</strong>. Trazabilidad integral de origen, empaque con atm&oacute;sfera controlada y log&iacute;stica internacional directa.",
-    hero_btn_quote: "Cotizar Cosecha FOB / CIF",
+    // Hero
+    hero_eyebrow: "Mendoza &bull; Argentina",
+    hero_headline: "Nuestro legado al mundo desde el Valle de Uco",
+    hero_lead: "Exportamos m&aacute;s de <strong>360.000 cajas de ajo fresco premium al a&ntilde;o</strong>, trazabilidad integral de origen, calidad en empaque y log&iacute;stica internacional directa.",
+    hero_btn_quote: "Cotizar FCA / FOB / CIF",
     hero_btn_specs: "Ver Ficha Log&iacute;stica",
-    stat_kg: "Kg Ajo Exportado / A&ntilde;o",
+    stat_kg: "Cajas al A&ntilde;o",
     stat_ha: "Hect&aacute;reas Propias",
     stat_years_label: "A&ntilde;os de Trayectoria",
     stat_years_unit: " A&ntilde;os",
-    stat_virus: "Semilla Libre de Virus",
+    stat_virus: "Semilla Gen&eacute;tica Propia",
 
     // Synergy Banner
     synergy_badge: "Integraci&oacute;n Vertical Agroindustrial",
     synergy_title: "Finca Propia (Agropettina) + Exportaci&oacute;n Directa (BioCuyo)",
-    synergy_desc: "Sin intermediarios. Nuestra firma productora <strong>Agropettina S.A.S.</strong> cultiva 350 hect&aacute;reas en los mejores suelos del Valle de Uco, y <strong>BioCuyo Exportaciones S.A.S.</strong> gestiona el comercio exterior, la trazabilidad fitosanitaria y el despacho directo a Brasil, Europa y Norteam&eacute;rica.",
+    synergy_desc: "Sin intermediarios. Nuestra firma productora <strong>Agropettina S.A.S.</strong> cultiva 350 hect&aacute;reas en los mejores suelos del Valle de Uco, y <strong>BioCuyo Exportaciones S.A.S.</strong> gestiona el comercio exterior, la trazabilidad fitosanitaria y el despacho directo a los principales mercados del mundo.",
     synergy_btn: "Visitar Web de Agropettina",
 
-    // Varieties Section
-    port_pre: "Oferta Exportable 2026",
-    port_title: "Variedades de Ajo para Exportaci&oacute;n",
-    port_sub: "Acondicionado, clasificado y calibrado bajo normas internacionales de inocuidad y empaque exportador.",
-    
-    // Variety 1: Morado
-    var1_badge: "Top Mercosur",
-    var1_name: "Ajo Morado Isabella",
-    var1_botanic: "Allium sativum &bull; Variedad Tipo Violeta",
-    var1_desc: "La estrella indiscutida de la exportaci&oacute;n a Brasil. Sobresale por su intenso tono p&uacute;rpura, excelente dormici&oacute;n poscosecha, alta pungencia y resistencia superior en tr&aacute;nsito mar&iacute;timo y terrestre.",
-    var1_cal: "Cal. 4, 5, 6 y 7",
-    var1_pung: "Muy Alta (Intensa)",
-    var1_life: "6 a 8 Meses en Fr&iacute;o",
-    var1_dest: "Brasil / Europa",
-    
-    // Variety 2: Blanco
-    var2_badge: "Grade A Export",
-    var2_name: "Ajo Blanco Argentino",
-    var2_botanic: "Allium sativum &bull; Selecci&oacute;n N&aacute;car",
-    var2_desc: "Bulbos sim&eacute;tricos con t&uacute;nica blanca brillante y dientes compactos. Muy apreciado en mercados europeos y de alta cocina por su equilibrio arom&aacute;tico, sabor suave y presentaci&oacute;n impecable.",
-    var2_cal: "Cal. 5, 6, 7 y 8+",
-    var2_pung: "Media - Refinada",
-    var2_life: "5 a 7 Meses en Fr&iacute;o",
-    var2_dest: "Europa / Norteam&eacute;rica",
+    // Terroir — Valle de Uco
+    terroir_pre: "Nuestro Terru&ntilde;o",
+    terroir_title: "El poder de nuestro terru&ntilde;o: el Valle de Uco",
+    terroir_badge: "Principal regi&oacute;n productora de ajo de Argentina",
+    terroir_intro: "Ubicada a los pies de la Cordillera de los Andes, nuestra producci&oacute;n se desarrolla en el coraz&oacute;n del reconocido Valle de Uco, Mendoza. Esta regi&oacute;n excepcional ofrece condiciones naturales &uacute;nicas que definen directamente la calidad superior de nuestros productos:",
+    terroir_1_t: "Agua pura del deshielo andino",
+    terroir_1_d: "Agua naturalmente filtrada proveniente de las altas cumbres de los Andes, que garantiza un riego puro y sostenible.",
+    terroir_2_t: "Microclima privilegiado",
+    terroir_2_d: "M&aacute;s de 300 d&iacute;as de sol al a&ntilde;o, acompa&ntilde;ados de una notable amplitud t&eacute;rmica, que potencian el sabor, el color y la estructura natural de nuestros productos.",
+    terroir_3_t: "Excelencia de altura",
+    terroir_3_d: "Nuestros cultivos se desarrollan a grandes altitudes y se benefician de una intensa radiaci&oacute;n ultravioleta y de suelos aluviales con excelente drenaje.",
 
-    // Variety 3: Colorado
-    var3_badge: "Rusticidad Pr&eacute;mium",
-    var3_name: "Ajo Colorado &Iacute;talo 2015",
-    var3_botanic: "Allium sativum &bull; Clon Certificado",
-    var3_desc: "Variedad sumamente vigorosa con envolturas de tono rojizo-cobre y dientes de gran calibre. Excelente firmeza, rendimiento en cocina industrial y prolongada conservaci&oacute;n natural.",
-    var3_cal: "Cal. 4, 5, 6 y 7",
-    var3_pung: "Alta - Robusta",
-    var3_life: "7 a 9 Meses en Fr&iacute;o",
-    var3_dest: "Mercado Regional / Comex",
-
-    spec_lbl_cal: "Calibres Disponibles:",
-    spec_lbl_pung: "Pungencia (Allicina):",
-    spec_lbl_life: "Vida Poscosecha:",
+    // Products (Oferta Exportable)
+    port_pre: "Nuestros Productos",
+    port_title: "Oferta Exportable",
+    port_sub: "Acondicionado, clasificado y calibrado bajo normas internacionales de inocuidad.",
+    var1_badge: "Producto Insignia",
+    var1_name: "Ajo",
+    var1_botanic: "Nuestro producto de excelencia.",
+    var1_desc: "Potenciado por el clima privilegiado del Valle de Uco, ofrecemos dos variedades emblem&aacute;ticas para cada necesidad: nuestro <strong>Ajo Spring Violeta</strong>, reconocido por su sabor ligero, equilibrado y exquisito; y nuestro <strong>Ajo Colorado</strong>, que cautiva por su intensidad, picor caracter&iacute;stico y un color vibrante que enamora.",
+    var1_cal: "Desde +45 mm a +70 mm",
+    var1_vars: "Chino Morado y Colorado",
+    var1_dest: "M&eacute;xico, Australia, Brasil, Canad&aacute; y Espa&ntilde;a",
+    var2_badge: "Calidad H&iacute;brida",
+    var2_name: "Cebolla",
+    var2_botanic: "Calidad h&iacute;brida en constante expansi&oacute;n.",
+    var2_desc: "Nuestro segundo producto de mayor relevancia. Trabajamos exclusivamente con variedades h&iacute;bridas que garantizan bulbos m&aacute;s uniformes, mayor firmeza y una excelente vida &uacute;til postcosecha. Lo que comenz&oacute; abasteciendo al mercado local hoy se consolida como una l&iacute;nea en pleno crecimiento y alta demanda.",
+    var2_cal: "Desde +50 a 95+ mm",
+    var2_vars: "Amarillas y rojas",
+    var2_dest: "Brasil y Chile",
+    var3_badge: "Proyecci&oacute;n Regional",
+    var3_name: "Zanahoria",
+    var3_botanic: "Liderazgo nacional con proyecci&oacute;n regional.",
+    var3_desc: "Cultivadas a partir de gen&eacute;tica h&iacute;brida seleccionada, nuestras zanahorias destacan por su color intenso, dulzor natural y una consistencia excepcional. Gracias a la buena experiencia en el mercado dom&eacute;stico, hoy nos encontramos proyectando su exportaci&oacute;n hacia pa&iacute;ses vecinos.",
+    var3_dest: "Nacional / Industria local (con potencial de exportaci&oacute;n a Brasil)",
+    spec_lbl_cal: "Calibres:",
+    spec_lbl_var: "Variedades:",
     spec_lbl_dest: "Destino Principal:",
-    btn_req_spec: "Solicitar Ficha T&eacute;cnica",
+    btn_req_spec: "Solicitar Cotizaci&oacute;n",
+    btn_contact_spec: "Consultar Disponibilidad",
 
-    // Logistics Section
-    log_pre: "Cadena de Fr&iacute;o &amp; Comex",
-    log_title: "Log&iacute;stica Internacional &amp; Embarque Reefer",
-    log_sub: "Cuidamos cada eslab&oacute;n: desde el empaque con control t&eacute;rmico hasta el arribo en el puerto convenido.",
-    log_item1_t: "Incoterms Flexibles: FOB, CIF, CFR y DAP",
-    log_item1_d: "Operamos despachos mar&iacute;timos desde el Puerto de Buenos Aires y Valpara&iacute;so (Chile), as&iacute; como tr&aacute;nsitos terrestres refrigerados puerta a puerta (DAP) para todo Brasil.",
+    // Logistics & Reefer
+    log_pre: "Comercio Exterior",
+    log_title: "Log&iacute;stica Internacional y Embarque",
+    log_sub: "Cuidamos cada eslab&oacute;n desde el empaque hasta el arribo del puerto convenido.",
+    log_item1_t: "Incoterms Operativos: FOB, CIF y FCA",
+    log_item1_d: "Operamos despachos mar&iacute;timos desde el puerto de Buenos Aires y San Antonio, Chile, as&iacute; como tr&aacute;nsitos terrestres refrigerados puerta a puerta para todo el mundo.",
     log_item2_t: "Trazabilidad Fitosanitaria Integral (SENASA)",
     log_item2_d: "Cada lote cuenta con c&oacute;digo de trazabilidad georreferenciado, garantizando origen espec&iacute;fico en Valle de Uco, libre de plagas cuarentenarias y apto para los controles m&aacute;s rigurosos.",
-    log_item3_t: "Opciones de Embalaje seg&uacute;n Requerimiento",
-    log_item3_d: "Cajas de cart&oacute;n corrugado de 10 kg con dise&ntilde;o exportador, mallas de 5 kg y 10 kg, o bolsas de polipropileno ventiladas de 25 kg para fraccionadores y distribuidores.",
-    
-    reefer_card_title: "Ficha T&eacute;cnica Contenedor Reefer 40ft",
-    reefer_card_sub: "Est&aacute;ndar Internacional para Cargas de Ajo Fresco",
+    log_item3_t: "Opciones de Embalaje con Marca Propia",
+    log_item3_d: "Caja de cart&oacute;n corrugado de <strong>10 kg</strong> con dise&ntilde;o propio exportador y caja de cart&oacute;n corrugado de <strong>13,6 kg (30 libras)</strong> con dise&ntilde;o propio (utilizada para Europa).",
+    reefer_card_title: "Ficha T&eacute;cnica Contenedor Reefer 40 pies",
+    reefer_card_sub: "Valores est&aacute;ndar y par&aacute;metros configurables por el comprador",
+    reefer_pal_lbl: "Capacidad Pallets:",
+    reefer_pal_val: "20 pallets (110 cajas c/u)",
+    reefer_box_lbl: "Cajas por Contenedor:",
+    reefer_box_val: "2.200 cajas de 10 kg",
+    reefer_load_lbl: "Carga Neta Aprox.:",
+    reefer_cfg_title: "Par&aacute;metros configurables por el comprador",
     reefer_temp_lbl: "Temperatura en Tr&aacute;nsito:",
     reefer_hum_lbl: "Humedad Relativa:",
     reefer_air_lbl: "Renovaci&oacute;n de Aire:",
-    reefer_pal_lbl: "Capacidad Pallets:",
-    reefer_pal_val: "20 a 22 Pallets Est&aacute;ndar",
-    reefer_box_lbl: "Cajas por Contenedor:",
-    reefer_box_val: "2.400 a 2.600 Cajas de 10kg",
-    reefer_load_lbl: "Carga Neta Aprox.:",
+    reefer_ph_temp: "ej. -2 °C o -3 °C",
+    reefer_ph_hum: "ej. 60%",
+    reefer_ph_air: "ej. 25",
 
-    // Calendar Section
+    // Calendar
     cal_pre: "Disponibilidad Anual",
-    cal_title: "Calendario de Cosecha &amp; Exportaci&oacute;n",
-    cal_sub: "Planifique sus compras mayoristas con previsibilidad garantizada.",
-    cal_th_var: "Variedad",
-    cal_legend_harvest: "Cosecha en Valle de Uco",
-    cal_legend_peak: "Pico de Disponibilidad &amp; Embarque",
-    cal_legend_export: "Despacho Programado en Fr&iacute;o",
+    cal_title: "Calendario Anual de Cosecha &amp; Exportaci&oacute;n",
+    cal_sub: "Planifique sus compras con previsibilidad garantizada.",
     cal_scroll_hint: "Desliza horizontalmente para ver todo el a&ntilde;o &rarr;",
+    cal_th_var: "Producto",
+    cal_th_stage: "Etapa",
+    m1: "Ene", m2: "Feb", m3: "Mar", m4: "Abr", m5: "May", m6: "Jun",
+    m7: "Jul", m8: "Ago", m9: "Sep", m10: "Oct", m11: "Nov", m12: "Dic",
+    cal_row_harvest: "Cosecha",
+    cal_row_export: "Exportaci&oacute;n",
+    cal_row_avail: "Disponibilidad",
+    cal_bar_harv: "Cosecha",
+    cal_bar_exp: "Export",
+    cal_bar_avail: "Disp.",
+    cal_legend_harvest: "Cosecha",
+    cal_legend_export: "Exportaci&oacute;n / Disponibilidad de producto",
 
-    // Infrastructure Section
-    fac_pre: "Respaldo Tecnol&oacute;gico",
-    fac_title: "Infraestructura, Plantas &amp; Laboratorio Propio",
-    fac_sub: "Control integral del ciclo productivo: desde la sanidad de la semilla hasta el empaque final.",
-    fac1_tag: "Biotecnolog&iacute;a en Origen",
-    fac1_name: "Laboratorio en R&iacute;o Negro",
-    fac1_desc: "Instalaci&oacute;n biotecnol&oacute;gica propia en la Patagonia, dedicada a la micropropagaci&oacute;n meristem&aacute;tica y selecci&oacute;n clonal. Garantiza un 100% de semillas libres de virus, nematodos y hongos fitopat&oacute;genos.",
+    // Infrastructure, Plants & Own Seed (3 columns + Genetics feature)
+    fac_pre: "Respaldo Productivo",
+    fac_title: "Infraestructura, Plantas &amp; Semilla Propia",
+    fac_sub: "Control integral del ciclo productivo: desde nuestra propia semilla hasta el empaque y conservaci&oacute;n final.",
+    fac1_tag: "Semilla Propia",
+    fac1_name: "Semilla Gen&eacute;tica Propia",
+    fac1_desc: "Seleccionamos y reproducimos nuestra propia semilla a partir de gen&eacute;tica exclusiva, asegurando pureza, sanidad, fortaleza y uniformidad en cada cosecha desde el origen.",
     fac2_tag: "Acondicionamiento",
     fac2_name: "Planta de Empaque Tunuy&aacute;n",
-    fac2_desc: "L&iacute;neas mec&aacute;nicas y manuales de cepillado, corte de ra&iacute;ces y calibrado electr&oacute;nico. Capacidad de procesamiento para armar m&uacute;ltiples contenedores diarios en temporada alta.",
+    fac2_desc: "Ubicada en Tunuy&aacute;n, cuenta con l&iacute;neas mec&aacute;nicas y manuales de cepillado, corte de ra&iacute;ces y calibrado para acondicionar y empacar cada lote en nuestras cajas con marca propia, listo para exportaci&oacute;n.",
     fac3_tag: "Conservaci&oacute;n Poscosecha",
-    fac3_name: "C&aacute;maras Frigor&iacute;ficas San Carlos",
-    fac3_desc: "C&aacute;maras frigor&iacute;ficas de &uacute;ltima generaci&oacute;n con control de humedad relativa y flujo de aire inducido, preservando la vitalidad y consistencia del ajo durante meses tras la cosecha.",
+    fac3_name: "C&aacute;maras de Fr&iacute;o Tunuy&aacute;n",
+    fac3_desc: "Nuestras c&aacute;maras de fr&iacute;o se encuentran ubicadas &uacute;nicamente en nuestra planta de Tunuy&aacute;n, con control de humedad relativa y flujo de aire inducido, preservando la vitalidad y consistencia del producto tras la cosecha.",
+    gen_tag: "Semilla Propia",
+    gen_title: "Gen&eacute;tica propia y trazabilidad completa",
+    gen_lead: "Cada bulbo de ajo que producimos proviene exclusivamente de nuestra propia gen&eacute;tica.",
+    gen_p0: "Respaldados por nueve a&ntilde;os de investigaci&oacute;n continua en laboratorio y un riguroso desarrollo a campo, seleccionamos y reproducimos nuestra propia semilla, garantizando una pureza, fortaleza y uniformidad del producto sin precedentes en cada cosecha.",
+    gen_p1: "Al controlar todo el ciclo productivo, desde la generaci&oacute;n de la semilla hasta la cosecha final, garantizamos una uniformidad, vigor y excelencia del producto inigualables.",
+    gen_p2: "Cada env&iacute;o lleva nuestra marca: un sello distintivo construido a trav&eacute;s de a&ntilde;os de trabajo dedicado, innovaci&oacute;n y calidad sin concesiones.",
+    gen_community: "Nos enorgullece saber que, a lo largo de todo este recorrido, participan miles de personas: familias cuyo sustento se construye junto al crecimiento de nuestra empresa. Cada cosecha y cada env&iacute;o representan el verdadero logro colectivo de una comunidad comprometida, que trabaja con pasi&oacute;n y prop&oacute;sito.",
+
+    // Gallery
+    gal_pre: "Galer&iacute;a BioCuyo",
+    gal_title: "Producto, Empaque y Exportaci&oacute;n",
+    gal_sub: "Im&aacute;genes reales de nuestra cosecha, selecci&oacute;n de bulbos, empaque y campos en el Valle de Uco.",
+    gal_cap1: "Empaque exportador de ajo fresco",
+    gal_cap2: "Ajo de excelencia del Valle de Uco",
+    gal_cap3: "Firmeza y calidad interna",
+    gal_cap4: "Selecci&oacute;n y calibrado",
+    gal_cap5: "Cosecha y acopio en bins",
+    gal_cap6: "Cebolla h&iacute;brida de alta firmeza",
+    gal_cap7: "Zanahoria de gen&eacute;tica h&iacute;brida",
+    gal_cap8: "Uniformidad de calibre y color",
+    gal_cap9: "Valle de Uco, Mendoza &mdash; Origen",
 
     // Founder Quote
     founder_quote: "Estamos muy orgullosos de poder ser la segunda generaci&oacute;n que contin&uacute;a con este legado y la primera en convertirse en exportadores directos. Nuestro objetivo ha sido siempre mantener la calidad de nuestra producci&oacute;n de ajo en lo m&aacute;s alto del mercado mundial.",
     founder_title: "Director General &bull; BioCuyo Exportaciones S.A.S.",
 
-    // Calculator Section
+    // Calculator
     calc_pre: "Comex Online",
-    calc_title: "Calculador y Cotizador de Embarque B2B",
-    calc_sub: "Estime capacidad en Contenedores Reefer de 40ft, cajas de 10kg y solicite cotizaci&oacute;n formal CIF / FOB al departamento de Comex.",
-    calc_lbl_var: "Variedad de Ajo",
-    calc_opt_v1: "Ajo Morado Isabella (Recomendado Mercosur)",
-    calc_opt_v2: "Ajo Blanco Argentino (Europa / USA)",
-    calc_opt_v3: "Ajo Colorado \u00cdtalo 2015",
+    calc_title: "Cotizador y Simulaci&oacute;n de Embarque",
+    calc_sub: "Seleccione producto, empaque e Incoterm para simular su embarque y enviar su solicitud directamente a nuestro WhatsApp comercial.",
+    calc_block_load: "Configuraci&oacute;n del Embarque",
+    calc_block_reefer: "Par&aacute;metros Reefer solicitados <span class=\"quote-optional\">(opcional)</span>",
+    calc_block_buyer: "Datos del Comprador",
+    calc_lbl_var: "Producto",
+    calc_opt_v1: "Ajo morado",
+    calc_opt_v2: "Ajo colorado",
+    calc_opt_v3: "Cebolla amarilla",
+    calc_opt_v4: "Cebolla roja",
     calc_lbl_pack: "Formato de Empaque",
-    calc_opt_p1: "Cajas de Cart\u00f3n 10 Kg (Export Est\u00e1ndar)",
-    calc_opt_p2: "Mallas Ventiladas 10 Kg",
-    calc_opt_p3: "Bolsas Ventiladas 25 Kg",
     calc_lbl_vol: "Volumen Estimado (Toneladas)",
-    calc_lbl_inco: "Incoterm Requerido",
-    calc_lbl_dest: "Pa\u00eds / Empresa Importadora",
-    calc_ph_dest: "Ej: Red de Supermercados / Importadora (San Pablo, Brasil)",
-    calc_out_cont: "Capacidad de Embarque:",
-    calc_out_boxes: "Bultos Netos:",
-    calc_out_weight: "Peso Bruto Estimado:",
+    calc_lbl_inco: "Incoterm",
+    calc_opt_fca: "FCA Mendoza",
+    calc_lbl_origin: "Origen",
+    calc_lbl_port: "Puerto de Destino *",
+    calc_ph_port: "Escriba el puerto de destino (ej. Santos, Rotterdam, Manzanillo)",
+    calc_lbl_company: "Nombre de la Empresa Importadora *",
+    calc_ph_company: "Ej: Importadora del Sur S.A.",
+    calc_lbl_contact: "Referente Comercial (Nombre y Apellido) *",
+    calc_ph_contact: "Ej: Juan Pérez",
+    calc_lbl_email: "Email *",
+    calc_ph_email: "correo@empresa.com",
+    calc_lbl_phone: "Tel&eacute;fono de Contacto *",
+    calc_ph_phone: "+55 11 99999-9999",
+    calc_out_cont: "Contenedor:",
+    calc_out_boxes: "Capacidad:",
+    calc_out_weight: "Producto Aproximado:",
     calc_btn_whatsapp: "Solicitar Cotizaci&oacute;n Formal por WhatsApp Comex",
 
-    // Contact Section
+    // Contact
     contact_pre: "Comercio Exterior",
     contact_title: "Hable con Nuestro Equipo de Exportaci&oacute;n",
     contact_sub: "Estamos a su disposici&oacute;n para coordinar programas de abastecimiento anual y despachos internacionales.",
@@ -246,18 +299,20 @@ const FULL_TRANSLATIONS = {
     contact_lbl_loc: "Ubicaci&oacute;n:",
     contact_val_loc: "Valle de Uco, Tunuy&aacute;n &amp; San Carlos, Mendoza, Argentina.",
     contact_lbl_tel: "Tel&eacute;fono / WhatsApp Comex:",
-    contact_val_tel: "+54 9 261 555-5555 (Atenci&oacute;n B2B en ES / EN / PT)",
+    contact_val_tel: "+54 9 261 555-5555 (Atenci&oacute;n en ES / EN / PT)",
     contact_lbl_mail: "Email Comercio Exterior:",
     contact_lbl_origin: "Producci&oacute;n en Origen:",
+    contact_val_origin: "En alianza con",
     contact_form_title: "Mensaje Directo",
     contact_ph_name: "Nombre completo / Cargo",
-    contact_ph_mail: "Correo electr\u00f3nico corporativo",
-    contact_ph_comp: "Empresa y Pa\u00eds de destino",
-    contact_ph_msg: "Especifique requerimiento de ajo, calibres y volumen de inter\u00e9s...",
+    contact_ph_mail: "Correo electrónico corporativo",
+    contact_ph_comp: "Empresa y País de destino",
+    contact_ph_msg: "Especifique requerimiento de producto, calibres y volumen de interés...",
     contact_btn_send: "Enviar Mensaje a Comercio Exterior",
+    contact_alert: "Gracias por su mensaje. El departamento de Comercio Exterior de BioCuyo Exportaciones se comunicará a la brevedad.",
 
     // Footer
-    footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; M&aacute;s de 35 a&ntilde;os cultivando excelencia en el Valle de Uco, Mendoza. Exportaci&oacute;n directa de ajo fresco con trazabilidad garantizada, inocuidad internacional y cadena de fr&iacute;o ininterrumpida.",
+    footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; M&aacute;s de 35 a&ntilde;os cultivando excelencia en el Valle de Uco, Mendoza. Exportaci&oacute;n directa de ajo fresco con semilla gen&eacute;tica propia, trazabilidad garantizada e inocuidad internacional.",
     footer_col_nav: "Navegaci&oacute;n",
     footer_col_eco: "Ecosistema",
     footer_col_comex: "Contacto Comex",
@@ -275,172 +330,220 @@ const FULL_TRANSLATIONS = {
     // Header & Navigation
     nav_home: "Home",
     nav_about: "About Us",
-    nav_varieties: "Varieties",
+    nav_valley: "Uco Valley",
+    nav_varieties: "Products",
     nav_logistics: "Logistics",
     nav_calendar: "Seasonality",
-    nav_facilities: "Facilities &amp; Cold Chain",
+    nav_facilities: "Plants &amp; Seed",
+    nav_gallery: "Gallery",
     nav_quote: "Estimator",
     nav_contact: "Contact",
+    nav_cta: "Get a Quote",
     drawer_agro_link: "Visit Agropettina Farmland &rarr;",
     drawer_lang_label: "Language:",
     drawer_whatsapp: "WhatsApp Comex",
 
-    // Hero Section
-    hero_eyebrow: "Uco Valley, Mendoza &bull; Argentina",
-    hero_headline: "From the Uco Valley to the World's Major Ports",
-    hero_lead: "We export over <strong>5,000,000 kg of premium fresh garlic per year</strong>. Full single-origin traceability, controlled atmosphere cold storage, and direct international logistics.",
-    hero_btn_quote: "Request FOB / CIF Quotation",
+    // Hero
+    hero_eyebrow: "Mendoza &bull; Argentina",
+    hero_headline: "Our legacy to the world from the Uco Valley",
+    hero_lead: "We export over <strong>360,000 boxes of premium fresh garlic per year</strong>, with full traceability from origin, quality packing and direct international logistics.",
+    hero_btn_quote: "Request FCA / FOB / CIF Quote",
     hero_btn_specs: "View Logistics Specs",
-    stat_kg: "Kg Exported Garlic / Year",
-    stat_ha: "Cultivated Hectares",
+    stat_kg: "Boxes per Year",
+    stat_ha: "Own Hectares",
     stat_years_label: "Years of Heritage",
     stat_years_unit: " Years",
-    stat_virus: "Virus-Free Certified Seeds",
+    stat_virus: "Proprietary Seed Genetics",
 
     // Synergy Banner
     synergy_badge: "Vertical Agribusiness Integration",
     synergy_title: "Own Farmland (Agropettina) + Direct Export (BioCuyo)",
-    synergy_desc: "Zero middlemen. Our farming division <strong>Agropettina S.A.S.</strong> cultivates 350 hectares in the premier soils of the Uco Valley, while <strong>BioCuyo Exportaciones S.A.S.</strong> manages international commerce, phytosanitary certifications, and direct container shipping to Brazil, Europe, and North America.",
+    synergy_desc: "Zero middlemen. Our farming division <strong>Agropettina S.A.S.</strong> cultivates 350 hectares in the premier soils of the Uco Valley, while <strong>BioCuyo Exportaciones S.A.S.</strong> manages international trade, phytosanitary traceability and direct shipping to the world's main markets.",
     synergy_btn: "Visit Agropettina Farmland",
 
-    // Varieties Section
-    port_pre: "Export Portfolio 2026",
-    port_title: "Premium Garlic Varieties for Global Markets",
-    port_sub: "Cured, cleaned, electronic-graded, and palletized to international food safety and supermarket retail standards.",
+    // Terroir — Valle de Uco
+    terroir_pre: "Our Terroir",
+    terroir_title: "The power of our terroir: the Uco Valley",
+    terroir_badge: "Argentina's leading garlic-producing region",
+    terroir_intro: "Located at the foot of the Andes Mountains, our production takes place in the heart of the renowned Uco Valley, Mendoza. This exceptional region offers unique natural conditions that directly define the superior quality of our products:",
+    terroir_1_t: "Pure Andean snowmelt water",
+    terroir_1_d: "Naturally filtered water from the high peaks of the Andes, guaranteeing pure and sustainable irrigation.",
+    terroir_2_t: "Privileged microclimate",
+    terroir_2_d: "More than 300 days of sunshine per year, paired with a remarkable day-night temperature range that enhances the flavor, color and natural structure of our products.",
+    terroir_3_t: "High-altitude excellence",
+    terroir_3_d: "Our crops grow at high altitudes and benefit from intense ultraviolet radiation and well-drained alluvial soils.",
 
-    // Variety 1: Morado
-    var1_badge: "Top Mercosur",
-    var1_name: "Isabelle Violet Garlic",
-    var1_botanic: "Allium sativum &bull; Violet Commercial Variety",
-    var1_desc: "The undisputed market leader for Brazilian and Latin American imports. Features deep violet striping, outstanding post-harvest dormancy, intense pungency, and superior endurance during sea and overland reefer transit.",
-    var1_cal: "Sizes 4, 5, 6 & 7",
-    var1_pung: "Very High (Intense)",
-    var1_life: "6 to 8 Months in Cold Storage",
-    var1_dest: "Brazil / Europe",
+    // Products
+    port_pre: "Our Products",
+    port_title: "Export Offer",
+    port_sub: "Conditioned, graded and sized under international food safety standards.",
+    var1_badge: "Flagship Product",
+    var1_name: "Garlic",
+    var1_botanic: "Our product of excellence.",
+    var1_desc: "Enhanced by the privileged climate of the Uco Valley, we offer two signature varieties for every need: our <strong>Spring Violet Garlic</strong>, known for its light, balanced and exquisite flavor; and our <strong>Red Garlic</strong>, which captivates with its intensity, characteristic pungency and vibrant color.",
+    var1_cal: "From +45 mm to +70 mm",
+    var1_vars: "Chinese Purple and Red",
+    var1_dest: "Mexico, Australia, Brazil, Canada and Spain",
+    var2_badge: "Hybrid Quality",
+    var2_name: "Onion",
+    var2_botanic: "Hybrid quality in constant expansion.",
+    var2_desc: "Our second most important product. We work exclusively with hybrid varieties that deliver more uniform bulbs, greater firmness and excellent post-harvest shelf life. What began supplying the local market is today a fast-growing, high-demand line.",
+    var2_cal: "From +50 to 95+ mm",
+    var2_vars: "Yellow and red",
+    var2_dest: "Brazil and Chile",
+    var3_badge: "Regional Outlook",
+    var3_name: "Carrot",
+    var3_botanic: "National leadership with regional reach.",
+    var3_desc: "Grown from selected hybrid genetics, our carrots stand out for their intense color, natural sweetness and exceptional consistency. Building on our strong track record in the domestic market, we are now planning exports to neighboring countries.",
+    var3_dest: "Domestic / Local industry (with export potential to Brazil)",
+    spec_lbl_cal: "Sizes:",
+    spec_lbl_var: "Varieties:",
+    spec_lbl_dest: "Main Destination:",
+    btn_req_spec: "Request a Quote",
+    btn_contact_spec: "Check Availability",
 
-    // Variety 2: Blanco
-    var2_badge: "Grade A Export",
-    var2_name: "Argentine White Garlic",
-    var2_botanic: "Allium sativum &bull; Pearl White Selection",
-    var2_desc: "Symmetrical bulbs with brilliant white papery tunics and tightly packed cloves. Highly requested across European fine cuisine and retail markets for its refined aromatic balance and pristine visual appeal.",
-    var2_cal: "Sizes 5, 6, 7 & 8+",
-    var2_pung: "Medium - Refined",
-    var2_life: "5 to 7 Months in Cold Storage",
-    var2_dest: "Europe / North America",
-
-    // Variety 3: Colorado
-    var3_badge: "High Endurance",
-    var3_name: "Italo 2015 Red Garlic",
-    var3_botanic: "Allium sativum &bull; Certified Clone",
-    var3_desc: "Extremely vigorous cultivar with copper-red wrappers and large, robust cloves. High solids content, excellent kitchen yield for food processing, and extended natural room-temperature shelf life.",
-    var3_cal: "Sizes 4, 5, 6 & 7",
-    var3_pung: "High - Bold Flavor",
-    var3_life: "7 to 9 Months in Cold Storage",
-    var3_dest: "Regional / Global Trade",
-
-    spec_lbl_cal: "Available Calibers:",
-    spec_lbl_pung: "Pungency (Allicin):",
-    spec_lbl_life: "Post-Harvest Life:",
-    spec_lbl_dest: "Primary Destination:",
-    btn_req_spec: "Request Technical Specsheet",
-
-    // Logistics Section
-    log_pre: "Cold Chain &amp; Global Trade",
-    log_title: "International Logistics &amp; Reefer Container Shipping",
-    log_sub: "Unbroken cold chain management from post-harvest pre-cooling to delivery at your designated port of entry.",
-    log_item1_t: "Flexible Incoterms: FOB, CIF, CFR &amp; DAP",
-    log_item1_d: "Ocean freight departures from Port of Buenos Aires and Port of Valparaiso (Chile), plus refrigerated direct trucking (DAP) across Brazil.",
+    // Logistics & Reefer
+    log_pre: "International Trade",
+    log_title: "International Logistics &amp; Shipping",
+    log_sub: "We take care of every link from packing to arrival at the agreed port.",
+    log_item1_t: "Operating Incoterms: FOB, CIF &amp; FCA",
+    log_item1_d: "We ship by sea from the ports of Buenos Aires and San Antonio, Chile, as well as refrigerated door-to-door overland transport worldwide.",
     log_item2_t: "Full Phytosanitary Traceability (SENASA)",
-    log_item2_d: "Each pallet carries georeferenced batch QR codes, guaranteeing single-origin Mendoza provenance, quarantine-pest-free certification, and smooth customs clearance.",
-    log_item3_t: "Tailored Packaging Solutions",
-    log_item3_d: "Heavy-duty 10 kg export cardboard cartons, 5 kg / 10 kg raschel mesh bags, or 25 kg ventilated bulk bags for distributors and repackers.",
-
-    reefer_card_title: "40ft High Cube Reefer Specifications",
-    reefer_card_sub: "International Standard for Fresh Garlic Maritime Cargo",
+    log_item2_d: "Every lot carries a geo-referenced traceability code, guaranteeing specific Uco Valley origin, free of quarantine pests and compliant with the strictest inspections.",
+    log_item3_t: "Registered-Brand Packaging Options",
+    log_item3_d: "<strong>10 kg</strong> corrugated carton box with our own export design and <strong>13.6 kg (30 lb)</strong> corrugated carton box with our own design (used for Europe).",
+    reefer_card_title: "40 ft Reefer Container Spec Sheet",
+    reefer_card_sub: "Standard load values and buyer-configurable parameters",
+    reefer_pal_lbl: "Pallet Capacity:",
+    reefer_pal_val: "20 pallets (110 boxes each)",
+    reefer_box_lbl: "Boxes per Container:",
+    reefer_box_val: "2,200 boxes of 10 kg",
+    reefer_load_lbl: "Approx. Net Load:",
+    reefer_cfg_title: "Buyer-configurable parameters",
     reefer_temp_lbl: "Transit Temperature:",
     reefer_hum_lbl: "Relative Humidity:",
-    reefer_air_lbl: "Fresh Air Exchange:",
-    reefer_pal_lbl: "Pallet Capacity:",
-    reefer_pal_val: "20 to 22 Standard Pallets",
-    reefer_box_lbl: "Cartons per Container:",
-    reefer_box_val: "2,400 to 2,600 10kg Boxes",
-    reefer_load_lbl: "Approx. Net Payload:",
+    reefer_air_lbl: "Air Exchange:",
+    reefer_ph_temp: "e.g. -2 °C or -3 °C",
+    reefer_ph_hum: "e.g. 60%",
+    reefer_ph_air: "e.g. 25",
 
-    // Calendar Section
-    cal_pre: "Annual Supply Matrix",
-    cal_title: "Harvest &amp; Export Shipping Calendar",
-    cal_sub: "Plan your annual wholesale procurement with guaranteed scheduling and volume security.",
-    cal_th_var: "Variety",
-    cal_legend_harvest: "Harvest in Uco Valley",
-    cal_legend_peak: "Peak Supply &amp; Loading Window",
-    cal_legend_export: "Scheduled Cold-Storage Shipments",
-    cal_scroll_hint: "Swipe horizontally to view full year &rarr;",
+    // Calendar
+    cal_pre: "Year-Round Supply",
+    cal_title: "Annual Harvest &amp; Export Calendar",
+    cal_sub: "Plan your purchases with guaranteed predictability.",
+    cal_scroll_hint: "Swipe horizontally to see the full year &rarr;",
+    cal_th_var: "Product",
+    cal_th_stage: "Stage",
+    m1: "Jan", m2: "Feb", m3: "Mar", m4: "Apr", m5: "May", m6: "Jun",
+    m7: "Jul", m8: "Aug", m9: "Sep", m10: "Oct", m11: "Nov", m12: "Dec",
+    cal_row_harvest: "Harvest",
+    cal_row_export: "Export",
+    cal_row_avail: "Availability",
+    cal_bar_harv: "Harvest",
+    cal_bar_exp: "Export",
+    cal_bar_avail: "Avail.",
+    cal_legend_harvest: "Harvest",
+    cal_legend_export: "Export / Product availability",
 
-    // Infrastructure Section
-    fac_pre: "Biotechnology &amp; Infrastructure",
-    fac_title: "Facilities, Packing Plants &amp; In-House Lab",
-    fac_sub: "Integrated control across the entire agricultural cycle: from sanitized seed tissue culture to final reefer loading.",
-    fac1_tag: "Patagonian Biotechnology",
-    fac1_name: "Rio Negro Biotech Laboratory",
-    fac1_desc: "Dedicated meristem tissue culture and clonal sanitation facility located in Argentine Patagonia. Guarantees 100% virus-free, nematode-free seed foundation stock.",
+    // Infrastructure, Plants & Own Seed
+    fac_pre: "Production Backing",
+    fac_title: "Infrastructure, Plants &amp; Proprietary Seed",
+    fac_sub: "Full control of the production cycle: from our own seed to final packing and cold storage.",
+    fac1_tag: "Proprietary Seed",
+    fac1_name: "Proprietary Seed Genetics",
+    fac1_desc: "We select and reproduce our own seed from exclusive genetics, ensuring purity, health, strength and uniformity in every harvest from the very origin.",
     fac2_tag: "Conditioning &amp; Sizing",
-    fac2_name: "Tunuyan Packing Facility",
-    fac2_desc: "Mechanical brushing lines, root trimming stations, and high-precision electronic sizing sorters capable of packing multiple containers daily during peak harvest.",
-    fac3_tag: "Controlled Atmosphere Storage",
-    fac3_name: "San Carlos Cold Storage Complex",
-    fac3_desc: "State-of-the-art industrial refrigeration rooms with forced-air circulation and precise humidity control, ensuring crisp garlic firmness for up to 9 months.",
+    fac2_name: "Tunuy&aacute;n Packing Plant",
+    fac2_desc: "Located in Tunuy&aacute;n, equipped with mechanical and manual brushing, root-trimming and sizing lines to condition and pack every lot in our own branded export boxes.",
+    fac3_tag: "Post-Harvest Storage",
+    fac3_name: "Tunuy&aacute;n Cold Storage",
+    fac3_desc: "Our cold storage rooms are located exclusively at our Tunuy&aacute;n plant, with relative humidity control and induced airflow to preserve product vitality and firmness after harvest.",
+    gen_tag: "Proprietary Seed",
+    gen_title: "Proprietary genetics and full traceability",
+    gen_lead: "Every garlic bulb we produce comes exclusively from our own genetics.",
+    gen_p0: "Backed by nine years of continuous laboratory research and rigorous field development, we select and reproduce our own seed, ensuring unprecedented product purity, strength and uniformity in every harvest.",
+    gen_p1: "By controlling the entire production cycle, from seed generation to final harvest, we guarantee unmatched product uniformity, vigor and excellence.",
+    gen_p2: "Every shipment carries our brand: a distinctive seal built through years of dedicated work, innovation and uncompromising quality.",
+    gen_community: "We are proud that thousands of people take part in this journey: families whose livelihoods grow alongside our company. Every harvest and every shipment represents the true collective achievement of a committed community working with passion and purpose.",
+
+    // Gallery
+    gal_pre: "BioCuyo Gallery",
+    gal_title: "Product, Packing &amp; Export",
+    gal_sub: "Real photos of our harvest, bulb selection, packing and fields in the Uco Valley.",
+    gal_cap1: "Export packing of fresh garlic",
+    gal_cap2: "Excellence garlic from the Uco Valley",
+    gal_cap3: "Internal firmness and quality",
+    gal_cap4: "Bulb selection and sizing",
+    gal_cap5: "Harvest and bin storage",
+    gal_cap6: "High-firmness hybrid onions",
+    gal_cap7: "Hybrid-genetics carrots",
+    gal_cap8: "Uniform size and color",
+    gal_cap9: "Uco Valley, Mendoza &mdash; Origin",
 
     // Founder Quote
-    founder_quote: "We are immensely proud to be the second generation continuing this agricultural legacy and the first to become direct international exporters. Our unwavering goal has always been to maintain our garlic production at the highest pinnacle of the global market.",
+    founder_quote: "We are very proud to be the second generation continuing this legacy and the first to become direct exporters. Our goal has always been to keep the quality of our garlic production at the very top of the world market.",
     founder_title: "Managing Director &bull; BioCuyo Exportaciones S.A.S.",
 
-    // Calculator Section
-    calc_pre: "Online Comex Portal",
-    calc_title: "B2B Cargo Estimator &amp; Quotation",
-    calc_sub: "Simulate 40ft Reefer capacity, 10kg box counts, and generate an official FOB / CIF quotation request for our export desk.",
-    calc_lbl_var: "Garlic Variety",
-    calc_opt_v1: "Isabelle Violet Garlic (Mercosur Favorite)",
-    calc_opt_v2: "Argentine White Garlic (Europe / USA)",
-    calc_opt_v3: "Italo 2015 Red Garlic",
+    // Calculator
+    calc_pre: "Online Comex",
+    calc_title: "Quotation &amp; Shipment Simulator",
+    calc_sub: "Choose product, packaging and Incoterm to simulate your shipment and send your request directly to our commercial WhatsApp.",
+    calc_block_load: "Shipment Configuration",
+    calc_block_reefer: "Requested Reefer Parameters <span class=\"quote-optional\">(optional)</span>",
+    calc_block_buyer: "Buyer Details",
+    calc_lbl_var: "Product",
+    calc_opt_v1: "Purple garlic",
+    calc_opt_v2: "Red garlic",
+    calc_opt_v3: "Yellow onion",
+    calc_opt_v4: "Red onion",
     calc_lbl_pack: "Packaging Format",
-    calc_opt_p1: "10 Kg Cardboard Boxes (Standard Export)",
-    calc_opt_p2: "10 Kg Ventilated Mesh Bags",
-    calc_opt_p3: "25 Kg Ventilated Sacks",
-    calc_lbl_vol: "Estimated Volume (Metric Tons)",
-    calc_lbl_inco: "Required Incoterm",
-    calc_lbl_dest: "Destination Country / Company",
-    calc_ph_dest: "e.g.: Supermarket Chain / Wholesaler (Rotterdam, Netherlands)",
-    calc_out_cont: "Shipping Capacity:",
-    calc_out_boxes: "Net Cartons:",
-    calc_out_weight: "Estimated Gross Weight:",
-    calc_btn_whatsapp: "Request Official Quotation via Comex WhatsApp",
+    calc_lbl_vol: "Estimated Volume (Tons)",
+    calc_lbl_inco: "Incoterm",
+    calc_opt_fca: "FCA Mendoza",
+    calc_lbl_origin: "Origin",
+    calc_lbl_port: "Destination Port *",
+    calc_ph_port: "Enter destination port (e.g. Santos, Rotterdam, Manzanillo)",
+    calc_lbl_company: "Importing Company Name *",
+    calc_ph_company: "e.g. Global Fresh Imports Ltd.",
+    calc_lbl_contact: "Sales Contact (Full Name) *",
+    calc_ph_contact: "e.g. John Smith",
+    calc_lbl_email: "Email *",
+    calc_ph_email: "name@company.com",
+    calc_lbl_phone: "Contact Phone *",
+    calc_ph_phone: "+1 305 555-0199",
+    calc_out_cont: "Container:",
+    calc_out_boxes: "Capacity:",
+    calc_out_weight: "Approx. Product:",
+    calc_btn_whatsapp: "Request Formal Quote via WhatsApp Comex",
 
-    // Contact Section
+    // Contact
     contact_pre: "International Trade",
-    contact_title: "Connect with Our Global Export Desk",
-    contact_sub: "Our multilingual team is ready to structure annual supply contracts and coordinate seamless international shipments.",
+    contact_title: "Talk to Our Export Team",
+    contact_sub: "We are at your disposal to coordinate annual supply programs and international shipments.",
     contact_card_title: "Headquarters &amp; Operations",
     contact_lbl_loc: "Location:",
-    contact_val_loc: "Uco Valley, Tunuyan &amp; San Carlos, Mendoza, Argentina.",
+    contact_val_loc: "Uco Valley, Tunuy&aacute;n &amp; San Carlos, Mendoza, Argentina.",
     contact_lbl_tel: "Phone / WhatsApp Comex:",
-    contact_val_tel: "+54 9 261 555-5555 (B2B Assistance in ES / EN / PT)",
-    contact_lbl_mail: "Export Department Email:",
-    contact_lbl_origin: "Single-Origin Farmland:",
-    contact_form_title: "Direct Inquiries",
-    contact_ph_name: "Full Name / Title",
-    contact_ph_mail: "Corporate Email Address",
-    contact_ph_comp: "Company &amp; Destination Country",
-    contact_ph_msg: "Specify garlic varieties, calibers, packaging, and expected volume...",
-    contact_btn_send: "Send Inquiry to Export Desk",
+    contact_val_tel: "+54 9 261 555-5555 (Service in ES / EN / PT)",
+    contact_lbl_mail: "International Trade Email:",
+    contact_lbl_origin: "Production at Origin:",
+    contact_val_origin: "In partnership with",
+    contact_form_title: "Direct Message",
+    contact_ph_name: "Full name / Position",
+    contact_ph_mail: "Corporate email",
+    contact_ph_comp: "Company and destination country",
+    contact_ph_msg: "Specify product requirement, sizes and volume of interest...",
+    contact_btn_send: "Send Message to Export Desk",
+    contact_alert: "Thank you for your message. The BioCuyo Exportaciones international trade team will contact you shortly.",
 
     // Footer
-    footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; Over 35 years cultivating agricultural excellence in Mendoza's Uco Valley. Direct global export of premium fresh garlic with certified origin traceability and unbroken cold chain.",
+    footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; Over 35 years cultivating excellence in the Uco Valley, Mendoza. Direct export of fresh garlic with proprietary seed genetics, guaranteed traceability and international food safety.",
     footer_col_nav: "Navigation",
     footer_col_eco: "Ecosystem",
-    footer_col_comex: "Export Contact",
+    footer_col_comex: "Comex Contact",
     footer_rights: "&copy; 2026 <strong>BioCuyo Exportaciones S.A.S.</strong> &mdash; All Rights Reserved.",
-    footer_tech: "Built with High-Performance Jamstack Architecture & Zero Server Hosting Cost.",
-    whatsapp_float: "Comex WhatsApp"
+    footer_tech: "Built on an ultra-fast static web architecture with zero server cost.",
+    whatsapp_float: "WhatsApp Comex"
   },
 
   pt: {
@@ -452,166 +555,214 @@ const FULL_TRANSLATIONS = {
     // Header & Navigation
     nav_home: "In&iacute;cio",
     nav_about: "Sobre N&oacute;s",
-    nav_varieties: "Variedades",
+    nav_valley: "Vale de Uco",
+    nav_varieties: "Produtos",
     nav_logistics: "Log&iacute;stica",
     nav_calendar: "Calend&aacute;rio",
-    nav_facilities: "Instala&ccedil;&otilde;es &amp; Frio",
+    nav_facilities: "Plantas &amp; Semente",
+    nav_gallery: "Galeria",
     nav_quote: "Cotador",
     nav_contact: "Contato",
-    drawer_agro_link: "Conhecer Finca Agropettina &rarr;",
+    nav_cta: "Cotar",
+    drawer_agro_link: "Ir para Fazenda Agropettina &rarr;",
     drawer_lang_label: "Idioma:",
     drawer_whatsapp: "WhatsApp Comex",
 
-    // Hero Section
-    hero_eyebrow: "Valle de Uco, Mendoza &bull; Argentina",
-    hero_headline: "Do Valle de Uco para os Principais Portos do Mundo",
-    hero_lead: "Exportamos mais de <strong>5.000.000 kg de alho fresco premium por ano</strong>. Rastreabilidade total de origem, cadeia de frio rigorosa e log&iacute;stica internacional direta para o Brasil.",
-    hero_btn_quote: "Cotar Alho FOB / CIF / DAP",
+    // Hero
+    hero_eyebrow: "Mendoza &bull; Argentina",
+    hero_headline: "Nosso legado ao mundo a partir do Vale de Uco",
+    hero_lead: "Exportamos mais de <strong>360.000 caixas de alho fresco premium por ano</strong>, com rastreabilidade integral de origem, qualidade na embalagem e log&iacute;stica internacional direta.",
+    hero_btn_quote: "Cotar FCA / FOB / CIF",
     hero_btn_specs: "Ver Ficha Log&iacute;stica",
-    stat_kg: "Kg de Alho Exportado / Ano",
+    stat_kg: "Caixas por Ano",
     stat_ha: "Hectares Pr&oacute;prios",
-    stat_years_label: "Anos de Tradi&ccedil;&atilde;o",
+    stat_years_label: "Anos de Trajet&oacute;ria",
     stat_years_unit: " Anos",
-    stat_virus: "Semente Livre de V&iacute;rus",
+    stat_virus: "Semente Gen&eacute;tica Pr&oacute;pria",
 
     // Synergy Banner
     synergy_badge: "Integra&ccedil;&atilde;o Vertical Agroindustrial",
-    synergy_title: "Produ&ccedil;&atilde;o Pr&oacute;pria (Agropettina) + Exporta&ccedil;&atilde;o Direta (BioCuyo)",
-    synergy_desc: "Sem intermedi&aacute;rios. Nossa empresa irm&atilde; <strong>Agropettina S.A.S.</strong> cultiva 350 hectares nas melhores terras do Valle de Uco, e a <strong>BioCuyo Exportaciones S.A.S.</strong> realiza a expedi&ccedil;&atilde;o direta para as principais redes atacadistas e supermercados do Brasil.",
-    synergy_btn: "Conhecer a Agropettina",
+    synergy_title: "Fazenda Pr&oacute;pria (Agropettina) + Exporta&ccedil;&atilde;o Direta (BioCuyo)",
+    synergy_desc: "Sem intermedi&aacute;rios. Nossa empresa produtora <strong>Agropettina S.A.S.</strong> cultiva 350 hectares nos melhores solos do Vale de Uco, e a <strong>BioCuyo Exportaciones S.A.S.</strong> administra o com&eacute;rcio exterior, a rastreabilidade fitossanit&aacute;ria e o envio direto aos principais mercados do mundo.",
+    synergy_btn: "Visitar Site da Agropettina",
 
-    // Varieties Section
-    port_pre: "Oferta Export&aacute;vel 2026",
-    port_title: "Variedades de Alho para Exporta&ccedil;&atilde;o",
-    port_sub: "Alho selecionado, calibrado eletronicamente e embalado nos padr&otilde;es internacionais mais exigentes.",
+    // Terroir — Valle de Uco
+    terroir_pre: "Nosso Terroir",
+    terroir_title: "O poder do nosso terroir: o Vale de Uco",
+    terroir_badge: "Principal regi&atilde;o produtora de alho da Argentina",
+    terroir_intro: "Localizada ao p&eacute; da Cordilheira dos Andes, nossa produ&ccedil;&atilde;o se desenvolve no cora&ccedil;&atilde;o do renomado Vale de Uco, Mendoza. Esta regi&atilde;o excepcional oferece condi&ccedil;&otilde;es naturais &uacute;nicas que definem diretamente a qualidade superior dos nossos produtos:",
+    terroir_1_t: "&Aacute;gua pura do degelo andino",
+    terroir_1_d: "&Aacute;gua naturalmente filtrada proveniente dos altos cumes dos Andes, que garante uma irriga&ccedil;&atilde;o pura e sustent&aacute;vel.",
+    terroir_2_t: "Microclima privilegiado",
+    terroir_2_d: "Mais de 300 dias de sol por ano, acompanhados de uma not&aacute;vel amplitude t&eacute;rmica, que potencializam o sabor, a cor e a estrutura natural dos nossos produtos.",
+    terroir_3_t: "Excel&ecirc;ncia de altitude",
+    terroir_3_d: "Nossos cultivos se desenvolvem em grandes altitudes e se beneficiam de uma intensa radia&ccedil;&atilde;o ultravioleta e de solos aluviais com excelente drenagem.",
 
-    // Variety 1: Morado
-    var1_badge: "Preferido no Brasil",
-    var1_name: "Alho Roxo Isabella",
-    var1_botanic: "Allium sativum &bull; Variedade Tipo Roxo",
-    var1_desc: "O l&iacute;der absoluto em vendas para o mercado brasileiro. Destaca-se pela colora&ccedil;&atilde;o arroxeada intensa, excelente dorm&ecirc;ncia p&oacute;s-colheita, sabor marcante e alta resist&ecirc;ncia no transporte rodovi&aacute;rio e mar&iacute;timo.",
-    var1_cal: "Calibres 4, 5, 6 e 7",
-    var1_pung: "Muito Alta (Intensa)",
-    var1_life: "6 a 8 Meses em Frio",
-    var1_dest: "Brasil / Europa",
-
-    // Variety 2: Blanco
-    var2_badge: "Grade A Export",
-    var2_name: "Alho Branco Argentino",
-    var2_botanic: "Allium sativum &bull; Sele&ccedil;&atilde;o N&aacute;car",
-    var2_desc: "Bulbos sim&eacute;tricos com casca branca brilhante e dentes compactos. Muito valorizado na gastronomia de alto n&iacute;vel e redes europeias pelo equil&iacute;brio arom&aacute;tico suave e presen&ccedil;a visual impec&aacute;vel.",
-    var2_cal: "Calibres 5, 6, 7 e 8+",
-    var2_pung: "M&eacute;dia - Refinada",
-    var2_life: "5 a 7 Meses em Frio",
-    var2_dest: "Europa / Am&eacute;rica do Norte",
-
-    // Variety 3: Colorado
-    var3_badge: "Alta Rusticidade",
-    var3_name: "Alho Vermelho &Iacute;talo 2015",
-    var3_botanic: "Allium sativum &bull; Clone Certificado",
-    var3_desc: "Cultivar extremamente r&uacute;stica com casca avermelhada e dentes gra&uacute;dos. Excelente teor de s&oacute;lidos, rendimento industrial superior e longa durabilidade natural.",
-    var3_cal: "Calibres 4, 5, 6 e 7",
-    var3_pung: "Alta - Robusta",
-    var3_life: "7 a 9 Meses em Frio",
-    var3_dest: "Mercado Regional / Comex",
-
-    spec_lbl_cal: "Calibres Dispon&iacute;veis:",
-    spec_lbl_pung: "Pung&ecirc;ncia (Alicina):",
-    spec_lbl_life: "Vida P&oacute;s-Colheita:",
+    // Products
+    port_pre: "Nossos Produtos",
+    port_title: "Oferta Export&aacute;vel",
+    port_sub: "Acondicionado, classificado e calibrado sob normas internacionais de inocuidade.",
+    var1_badge: "Produto Principal",
+    var1_name: "Alho",
+    var1_botanic: "Nosso produto de excel&ecirc;ncia.",
+    var1_desc: "Potencializado pelo clima privilegiado do Vale de Uco, oferecemos duas variedades emblem&aacute;ticas para cada necessidade: nosso <strong>Alho Spring Violeta</strong>, reconhecido pelo sabor leve, equilibrado e requintado; e nosso <strong>Alho Colorado</strong>, que cativa pela intensidade, pic&acirc;ncia caracter&iacute;stica e uma cor vibrante que encanta.",
+    var1_cal: "De +45 mm a +70 mm",
+    var1_vars: "Chin&ecirc;s Roxo e Colorado",
+    var1_dest: "M&eacute;xico, Austr&aacute;lia, Brasil, Canad&aacute; e Espanha",
+    var2_badge: "Qualidade H&iacute;brida",
+    var2_name: "Cebola",
+    var2_botanic: "Qualidade h&iacute;brida em constante expans&atilde;o.",
+    var2_desc: "Nosso segundo produto de maior relev&acirc;ncia. Trabalhamos exclusivamente com variedades h&iacute;bridas que garantem bulbos mais uniformes, maior firmeza e excelente vida &uacute;til p&oacute;s-colheita. O que come&ccedil;ou abastecendo o mercado local hoje se consolida como uma linha em pleno crescimento e alta demanda.",
+    var2_cal: "De +50 a 95+ mm",
+    var2_vars: "Amarelas e roxas",
+    var2_dest: "Brasil e Chile",
+    var3_badge: "Proje&ccedil;&atilde;o Regional",
+    var3_name: "Cenoura",
+    var3_botanic: "Lideran&ccedil;a nacional com proje&ccedil;&atilde;o regional.",
+    var3_desc: "Cultivadas a partir de gen&eacute;tica h&iacute;brida selecionada, nossas cenouras se destacam pela cor intensa, do&ccedil;ura natural e consist&ecirc;ncia excepcional. Gra&ccedil;as &agrave; &oacute;tima experi&ecirc;ncia no mercado interno, hoje projetamos sua exporta&ccedil;&atilde;o para pa&iacute;ses vizinhos.",
+    var3_dest: "Nacional / Ind&uacute;stria local (com potencial de exporta&ccedil;&atilde;o para o Brasil)",
+    spec_lbl_cal: "Calibres:",
+    spec_lbl_var: "Variedades:",
     spec_lbl_dest: "Destino Principal:",
-    btn_req_spec: "Solicitar Ficha T&eacute;cnica",
+    btn_req_spec: "Solicitar Cota&ccedil;&atilde;o",
+    btn_contact_spec: "Consultar Disponibilidade",
 
-    // Logistics Section
-    log_pre: "Cadeia de Frio &amp; Comex",
-    log_title: "Log&iacute;stica Internacional &amp; Embarque Reefer",
-    log_sub: "Controle t&eacute;rmico cont&iacute;nuo: do acondicionamento em c&acirc;mara de frio at&eacute; a entrega no porto de destino.",
-    log_item1_t: "Incoterms Flex&iacute;veis: FOB, CIF, CFR e DAP",
-    log_item1_d: "Despachos mar&iacute;timos via Portos de Buenos Aires e Valpara&iacute;so (Chile), al&eacute;m de carretas refrigeradas diretas (DAP) para todo o territ&oacute;rio brasileiro.",
-    log_item2_t: "Rastreabilidade Fitossanit&aacute;ria Total (SENASA)",
-    log_item2_d: "Cada lote possui rastreabilidade georreferenciada de origem, livre de pragas quarenten&aacute;rias e com desembara&ccedil;o aduaneiro facilitado.",
-    log_item3_t: "Op&ccedil;&otilde;es de Embalagem sob Medida",
-    log_item3_d: "Caixas de papel&atilde;o de 10 kg com impress&atilde;o exporta&ccedil;&atilde;o, sacos de malha de 5 kg e 10 kg, ou sacarias ventiladas de 25 kg para atacadistas e entrepostos.",
-
-    reefer_card_title: "Especifica&ccedil;&otilde;es Cont&ecirc;iner Reefer 40ft",
-    reefer_card_sub: "Padr&atilde;o Internacional para Cargas de Alho Fresco",
+    // Logistics & Reefer
+    log_pre: "Com&eacute;rcio Exterior",
+    log_title: "Log&iacute;stica Internacional e Embarque",
+    log_sub: "Cuidamos de cada elo desde a embalagem at&eacute; a chegada ao porto combinado.",
+    log_item1_t: "Incoterms Operativos: FOB, CIF e FCA",
+    log_item1_d: "Operamos embarques mar&iacute;timos a partir do porto de Buenos Aires e de San Antonio, Chile, bem como tr&acirc;nsitos terrestres refrigerados porta a porta para todo o mundo.",
+    log_item2_t: "Rastreabilidade Fitossanit&aacute;ria Integral (SENASA)",
+    log_item2_d: "Cada lote possui c&oacute;digo de rastreabilidade georreferenciado, garantindo origem espec&iacute;fica no Vale de Uco, livre de pragas quarenten&aacute;rias e apto para os controles mais rigorosos.",
+    log_item3_t: "Op&ccedil;&otilde;es de Embalagem com Marca Pr&oacute;pria",
+    log_item3_d: "Caixa de papel&atilde;o ondulado de <strong>10 kg</strong> com design pr&oacute;prio exportador e caixa de papel&atilde;o ondulado de <strong>13,6 kg (30 libras)</strong> com design pr&oacute;prio (utilizada para a Europa).",
+    reefer_card_title: "Ficha T&eacute;cnica Cont&ecirc;iner Reefer 40 p&eacute;s",
+    reefer_card_sub: "Valores padr&atilde;o e par&acirc;metros configur&aacute;veis pelo comprador",
+    reefer_pal_lbl: "Capacidade de Pallets:",
+    reefer_pal_val: "20 pallets (110 caixas cada)",
+    reefer_box_lbl: "Caixas por Cont&ecirc;iner:",
+    reefer_box_val: "2.200 caixas de 10 kg",
+    reefer_load_lbl: "Carga L&iacute;quida Aprox.:",
+    reefer_cfg_title: "Par&acirc;metros configur&aacute;veis pelo comprador",
     reefer_temp_lbl: "Temperatura em Tr&acirc;nsito:",
     reefer_hum_lbl: "Umidade Relativa:",
     reefer_air_lbl: "Renova&ccedil;&atilde;o de Ar:",
-    reefer_pal_lbl: "Capacidade de Paletes:",
-    reefer_pal_val: "20 a 22 Paletes Padr&atilde;o",
-    reefer_box_lbl: "Caixas por Cont&ecirc;iner:",
-    reefer_box_val: "2.400 a 2.600 Caixas de 10kg",
-    reefer_load_lbl: "Carga L&iacute;quida Aprox.:",
+    reefer_ph_temp: "ex. -2 °C ou -3 °C",
+    reefer_ph_hum: "ex. 60%",
+    reefer_ph_air: "ex. 25",
 
-    // Calendar Section
+    // Calendar
     cal_pre: "Disponibilidade Anual",
-    cal_title: "Calend&aacute;rio de Colheita &amp; Exporta&ccedil;&atilde;o",
-    cal_sub: "Planeje suas compras com previsibilidade garantida e contrato de safra.",
-    cal_th_var: "Variedade",
-    cal_legend_harvest: "Colheita no Valle de Uco",
-    cal_legend_peak: "Pico de Safra &amp; Embarque",
-    cal_legend_export: "Despacho Programado em Frio",
-    cal_scroll_hint: "Deslize horizontalmente para ver o ano completo &rarr;",
+    cal_title: "Calend&aacute;rio Anual de Colheita &amp; Exporta&ccedil;&atilde;o",
+    cal_sub: "Planeje suas compras com previsibilidade garantida.",
+    cal_scroll_hint: "Deslize horizontalmente para ver o ano inteiro &rarr;",
+    cal_th_var: "Produto",
+    cal_th_stage: "Etapa",
+    m1: "Jan", m2: "Fev", m3: "Mar", m4: "Abr", m5: "Mai", m6: "Jun",
+    m7: "Jul", m8: "Ago", m9: "Set", m10: "Out", m11: "Nov", m12: "Dez",
+    cal_row_harvest: "Colheita",
+    cal_row_export: "Exporta&ccedil;&atilde;o",
+    cal_row_avail: "Disponibilidade",
+    cal_bar_harv: "Colheita",
+    cal_bar_exp: "Export",
+    cal_bar_avail: "Disp.",
+    cal_legend_harvest: "Colheita",
+    cal_legend_export: "Exporta&ccedil;&atilde;o / Disponibilidade de produto",
 
-    // Infrastructure Section
-    fac_pre: "Suporte Tecnol&oacute;gico",
-    fac_title: "Infraestrutura, Plantas &amp; Laborat&oacute;rio Pr&oacute;prio",
-    fac_sub: "Controle integral do ciclo produtivo: da biotecnologia da semente ao carregamento do cont&ecirc;iner.",
-    fac1_tag: "Biotecnologia na Origem",
-    fac1_name: "Laborat&oacute;rio em R&iacute;o Negro",
-    fac1_desc: "Unidade biotecnol&oacute;gica pr&oacute;pria na Patag&ocirc;nia argentina, dedicada &agrave; micropropaga&ccedil;&atilde;o meristem&aacute;tica e sele&ccedil;&atilde;o clonal. Garante 100% de sementes livres de v&iacute;rus e nemat&oacute;ides.",
+    // Infrastructure, Plants & Own Seed
+    fac_pre: "Respaldo Produtivo",
+    fac_title: "Infraestrutura, Plantas &amp; Semente Pr&oacute;pria",
+    fac_sub: "Controle integral do ciclo produtivo: da nossa pr&oacute;pria semente at&eacute; a embalagem e conserva&ccedil;&atilde;o final.",
+    fac1_tag: "Semente Pr&oacute;pria",
+    fac1_name: "Semente Gen&eacute;tica Pr&oacute;pria",
+    fac1_desc: "Selecionamos e reproduzimos nossa pr&oacute;pria semente a partir de gen&eacute;tica exclusiva, garantindo pureza, sanidade, for&ccedil;a e uniformidade em cada colheita desde a origem.",
     fac2_tag: "Processamento &amp; Sele&ccedil;&atilde;o",
-    fac2_name: "Packing House Tunuy&aacute;n",
-    fac2_desc: "Linhas mec&acirc;nicas de escova&ccedil;&atilde;o, corte de ra&iacute;zes e calibragem eletr&ocirc;nica de alta capacidade, preparando cont&ecirc;ineres di&aacute;rios em safra r&eacute;corde.",
-    fac3_tag: "C&acirc;maras Frigor&iacute;ficas San Carlos",
-    fac3_name: "Complexo Frigor&iacute;fico San Carlos",
-    fac3_desc: "C&acirc;maras frias de &uacute;ltima gera&ccedil;&atilde;o com controle preciso de umidade e ar for&ccedil;ado, mantendo a firmeza e croc&acirc;ncia do alho durante todo o per&iacute;odo de entre-safra.",
+    fac2_name: "Planta de Embalagem Tunuy&aacute;n",
+    fac2_desc: "Localizada em Tunuy&aacute;n, conta com linhas mec&acirc;nicas e manuais de escova&ccedil;&atilde;o, corte de ra&iacute;zes e calibragem para acondicionar e embalar cada lote em nossas caixas de marca pr&oacute;pria, pronto para exporta&ccedil;&atilde;o.",
+    fac3_tag: "Conserva&ccedil;&atilde;o P&oacute;s-Colheita",
+    fac3_name: "C&acirc;maras Frias Tunuy&aacute;n",
+    fac3_desc: "Nossas c&acirc;maras frias est&atilde;o localizadas unicamente em nossa planta de Tunuy&aacute;n, com controle de umidade relativa e fluxo de ar induzido, preservando a vitalidade e consist&ecirc;ncia do produto ap&oacute;s a colheita.",
+    gen_tag: "Semente Pr&oacute;pria",
+    gen_title: "Gen&eacute;tica pr&oacute;pria e rastreabilidade completa",
+    gen_lead: "Cada bulbo de alho que produzimos prov&eacute;m exclusivamente da nossa pr&oacute;pria gen&eacute;tica.",
+    gen_p0: "Respaldados por nove anos de pesquisa cont&iacute;nua em laborat&oacute;rio e um rigoroso desenvolvimento a campo, selecionamos e reproduzimos nossa pr&oacute;pria semente, garantindo uma pureza, for&ccedil;a e uniformidade do produto sem precedentes em cada colheita.",
+    gen_p1: "Ao controlar todo o ciclo produtivo, desde a gera&ccedil;&atilde;o da semente at&eacute; a colheita final, garantimos uniformidade, vigor e excel&ecirc;ncia do produto incompar&aacute;veis.",
+    gen_p2: "Cada envio leva nossa marca: um selo distintivo constru&iacute;do atrav&eacute;s de anos de trabalho dedicado, inova&ccedil;&atilde;o e qualidade sem concess&otilde;es.",
+    gen_community: "Temos orgulho de saber que, ao longo de todo este percurso, participam milhares de pessoas: fam&iacute;lias cujo sustento se constr&oacute;i junto ao crescimento da nossa empresa. Cada colheita e cada envio representam a verdadeira conquista coletiva de uma comunidade comprometida, que trabalha com paix&atilde;o e prop&oacute;sito.",
+
+    // Gallery
+    gal_pre: "Galeria BioCuyo",
+    gal_title: "Produto, Embalagem e Exporta&ccedil;&atilde;o",
+    gal_sub: "Imagens reais da nossa colheita, sele&ccedil;&atilde;o de bulbos, embalagem e campos no Vale de Uco.",
+    gal_cap1: "Embalagem exportadora de alho fresco",
+    gal_cap2: "Alho de excel&ecirc;ncia do Vale de Uco",
+    gal_cap3: "Firmeza e qualidade interna",
+    gal_cap4: "Sele&ccedil;&atilde;o e calibragem",
+    gal_cap5: "Colheita e armazenamento em bins",
+    gal_cap6: "Cebola h&iacute;brida de alta firmeza",
+    gal_cap7: "Cenoura de gen&eacute;tica h&iacute;brida",
+    gal_cap8: "Uniformidade de calibre e cor",
+    gal_cap9: "Vale de Uco, Mendoza &mdash; Origem",
 
     // Founder Quote
-    founder_quote: "Estamos muito orgulhosos de poder ser a segunda gera&ccedil;&atilde;o que continua com este legado e a primeira a se tornar exportadora direta. Nosso objetivo sempre foi manter a qualidade da nossa produ&ccedil;&atilde;o de alho no topo do mercado mundial.",
+    founder_quote: "Temos muito orgulho de ser a segunda gera&ccedil;&atilde;o que continua este legado e a primeira a se tornar exportadora direta. Nosso objetivo sempre foi manter a qualidade da nossa produ&ccedil;&atilde;o de alho no mais alto n&iacute;vel do mercado mundial.",
     founder_title: "Diretor Geral &bull; BioCuyo Exportaciones S.A.S.",
 
-    // Calculator Section
-    calc_pre: "Portal Comex Online",
-    calc_title: "Simulador de Cargas e Cota&ccedil;&atilde;o B2B",
-    calc_sub: "Estime a capacidade em Cont&ecirc;ineres Reefer de 40ft, caixas de 10kg e solicite cota&ccedil;&atilde;o formal CIF / FOB / DAP para nossa equipe de Comex.",
-    calc_lbl_var: "Variedade de Alho",
-    calc_opt_v1: "Alho Roxo Isabella (Preferido no Brasil)",
-    calc_opt_v2: "Alho Branco Argentino (Europa / EUA)",
-    calc_opt_v3: "Alho Vermelho \u00cdtalo 2015",
+    // Calculator
+    calc_pre: "Comex Online",
+    calc_title: "Cotador e Simula&ccedil;&atilde;o de Embarque",
+    calc_sub: "Selecione produto, embalagem e Incoterm para simular seu embarque e enviar sua solicita&ccedil;&atilde;o diretamente ao nosso WhatsApp comercial.",
+    calc_block_load: "Configura&ccedil;&atilde;o do Embarque",
+    calc_block_reefer: "Par&acirc;metros Reefer solicitados <span class=\"quote-optional\">(opcional)</span>",
+    calc_block_buyer: "Dados do Comprador",
+    calc_lbl_var: "Produto",
+    calc_opt_v1: "Alho roxo",
+    calc_opt_v2: "Alho colorado",
+    calc_opt_v3: "Cebola amarela",
+    calc_opt_v4: "Cebola roxa",
     calc_lbl_pack: "Formato de Embalagem",
-    calc_opt_p1: "Caixas de Papel\u00e3o 10 Kg (Exporta\u00e7\u00e3o Padr\u00e3o)",
-    calc_opt_p2: "Malhas Ventiladas 10 Kg",
-    calc_opt_p3: "Sacarias Ventiladas 25 Kg",
     calc_lbl_vol: "Volume Estimado (Toneladas)",
-    calc_lbl_inco: "Incoterm Solicitado",
-    calc_lbl_dest: "Pa\u00eds / Empresa Importadora",
-    calc_ph_dest: "Ex: Rede de Supermercados / Atacadista (S\u00e3o Paulo, Brasil)",
-    calc_out_cont: "Capacidade de Embarque:",
-    calc_out_boxes: "Unidades L\u00edquidas:",
-    calc_out_weight: "Peso Bruto Estimado:",
-    calc_btn_whatsapp: "Solicitar Cota&ccedil;&atilde;o Formal via WhatsApp Comex",
+    calc_lbl_inco: "Incoterm",
+    calc_opt_fca: "FCA Mendoza",
+    calc_lbl_origin: "Origem",
+    calc_lbl_port: "Porto de Destino *",
+    calc_ph_port: "Digite o porto de destino (ex. Santos, Itajaí, Roterdã)",
+    calc_lbl_company: "Nome da Empresa Importadora *",
+    calc_ph_company: "Ex: Importadora Brasil Ltda.",
+    calc_lbl_contact: "Contato Comercial (Nome e Sobrenome) *",
+    calc_ph_contact: "Ex: Carlos Silva",
+    calc_lbl_email: "Email *",
+    calc_ph_email: "contato@empresa.com.br",
+    calc_lbl_phone: "Telefone de Contato *",
+    calc_ph_phone: "+55 11 99999-9999",
+    calc_out_cont: "Cont&ecirc;iner:",
+    calc_out_boxes: "Capacidade:",
+    calc_out_weight: "Produto Aproximado:",
+    calc_btn_whatsapp: "Solicitar Cota&ccedil;&atilde;o Formal por WhatsApp Comex",
 
-    // Contact Section
+    // Contact
     contact_pre: "Com&eacute;rcio Exterior",
     contact_title: "Fale com Nossa Equipe de Exporta&ccedil;&atilde;o",
-    contact_sub: "Estamos &agrave; sua disposi&ccedil;&atilde;o para coordenar contratos de fornecimento anual e despachos internacionais.",
-    contact_card_title: "Sede Central &amp; Opera&ccedil;&otilde;es",
+    contact_sub: "Estamos &agrave; disposi&ccedil;&atilde;o para coordenar programas de abastecimento anual e embarques internacionais.",
+    contact_card_title: "Sede &amp; Opera&ccedil;&otilde;es",
     contact_lbl_loc: "Localiza&ccedil;&atilde;o:",
-    contact_val_loc: "Valle de Uco, Tunuy&aacute;n &amp; San Carlos, Mendoza, Argentina.",
+    contact_val_loc: "Vale de Uco, Tunuy&aacute;n &amp; San Carlos, Mendoza, Argentina.",
     contact_lbl_tel: "Telefone / WhatsApp Comex:",
-    contact_val_tel: "+54 9 261 555-5555 (Atendimento B2B em ES / EN / PT)",
+    contact_val_tel: "+54 9 261 555-5555 (Atendimento em ES / EN / PT)",
     contact_lbl_mail: "Email Com&eacute;rcio Exterior:",
     contact_lbl_origin: "Produ&ccedil;&atilde;o na Origem:",
+    contact_val_origin: "Em alian&ccedil;a com",
     contact_form_title: "Mensagem Direta",
     contact_ph_name: "Nome completo / Cargo",
-    contact_ph_mail: "E-mail corporativo",
-    contact_ph_comp: "Empresa e Pa\u00eds de destino",
-    contact_ph_msg: "Especifique variedade de alho, calibres, embalagem e volume desejado...",
-    contact_btn_send: "Enviar Mensagem ao Com\u00e9rcio Exterior",
+    contact_ph_mail: "Email corporativo",
+    contact_ph_comp: "Empresa e País de destino",
+    contact_ph_msg: "Especifique produto, calibres e volume de interesse...",
+    contact_btn_send: "Enviar Mensagem ao Com&eacute;rcio Exterior",
+    contact_alert: "Obrigado pela sua mensagem. O departamento de Comércio Exterior da BioCuyo Exportaciones entrará em contato em breve.",
 
     // Footer
-    footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; Mais de 35 anos cultivando excel&ecirc;ncia no Valle de Uco, Mendoza. Exporta&ccedil;&atilde;o direta de alho fresco com rastreabilidade garantida, seguran&ccedil;a alimentar e cadeia de frio ininterrupta.",
+    footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; Mais de 35 anos cultivando excel&ecirc;ncia no Vale de Uco, Mendoza. Exporta&ccedil;&atilde;o direta de alho fresco com semente gen&eacute;tica pr&oacute;pria, rastreabilidade garantida e inocuidade internacional.",
     footer_col_nav: "Navega&ccedil;&atilde;o",
     footer_col_eco: "Ecossistema",
     footer_col_comex: "Contato Comex",
@@ -623,6 +774,15 @@ const FULL_TRANSLATIONS = {
 
 let currentLang = 'es';
 
+function t(key) {
+  const dict = FULL_TRANSLATIONS[currentLang] || FULL_TRANSLATIONS.es;
+  return dict[key] !== undefined ? dict[key] : (FULL_TRANSLATIONS.es[key] || key);
+}
+
+function numberLocale() {
+  return currentLang === 'en' ? 'en-US' : (currentLang === 'pt' ? 'pt-BR' : 'es-AR');
+}
+
 function initFullLanguageSwitcher() {
   const langBtns = document.querySelectorAll('.lang-btn');
   const savedLang = localStorage.getItem('biocuyo_lang') || 'es';
@@ -630,7 +790,7 @@ function initFullLanguageSwitcher() {
 
   langBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
-      const selected = e.target.getAttribute('data-lang');
+      const selected = e.currentTarget.getAttribute('data-lang');
       if (selected && FULL_TRANSLATIONS[selected]) {
         applyFullLanguage(selected);
         localStorage.setItem('biocuyo_lang', selected);
@@ -640,16 +800,14 @@ function initFullLanguageSwitcher() {
 }
 
 function applyFullLanguage(lang) {
-  currentLang = lang;
-  const dict = FULL_TRANSLATIONS[lang] || FULL_TRANSLATIONS.es;
-  document.documentElement.setAttribute('lang', lang);
+  currentLang = FULL_TRANSLATIONS[lang] ? lang : 'es';
+  const dict = FULL_TRANSLATIONS[currentLang];
+  document.documentElement.setAttribute('lang', currentLang);
 
-  // 1. Update active button state
   document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
   });
 
-  // 2. Translate all [data-i18n] text elements
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (dict[key] !== undefined) {
@@ -657,7 +815,6 @@ function applyFullLanguage(lang) {
     }
   });
 
-  // 3. Translate all [data-i18n-ph] input placeholders
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
     const key = el.getAttribute('data-i18n-ph');
     if (dict[key] !== undefined) {
@@ -665,79 +822,221 @@ function applyFullLanguage(lang) {
     }
   });
 
-  // 4. Update the WhatsApp calculator link for the selected language
-  if (typeof updateCalculatorOutput === 'function') {
-    updateCalculatorOutput();
+  if (typeof refreshCalculator === 'function') {
+    refreshCalculator(false);
   }
 }
 
 /* ==========================================================================
-   4. B2B COMEX SHIPMENT CALCULATOR
+   4. CONDITIONAL COMEX SHIPMENT CALCULATOR
    ========================================================================== */
-function initComexCalculator() {
-  const varietySelect = document.getElementById('calcVariety');
-  const packingSelect = document.getElementById('calcPackaging');
-  const volumeInput = document.getElementById('calcVolume');
-  const incotermSelect = document.getElementById('calcIncoterm');
-  const destinationInput = document.getElementById('calcDestination');
+const PRODUCT_RULES = {
+  ajo: {
+    tons: 22,
+    units: 2200,
+    unitLabel: { es: 'cajas', en: 'boxes', pt: 'caixas' },
+    weightSummary: {
+      es: '22 toneladas aproximadas',
+      en: 'Approx. 22 metric tons',
+      pt: '22 toneladas aproximadas'
+    },
+    packaging: [
+      { value: 'caja10', es: 'Caja de cartón de 10 kg', en: '10 kg carton box', pt: 'Caixa de papelão de 10 kg' },
+      { value: 'caja13', es: 'Caja de cartón de 13,6 kg (30 libras)', en: '13.6 kg (30 lb) carton box', pt: 'Caixa de papelão de 13,6 kg (30 libras)' }
+    ]
+  },
+  cebolla: {
+    tons: 24,
+    units: 1200,
+    unitLabel: { es: 'bolsas', en: 'bags', pt: 'sacos' },
+    weightSummary: {
+      es: '24 toneladas de producto',
+      en: '24 metric tons of product',
+      pt: '24 toneladas de produto'
+    },
+    packaging: [
+      { value: 'bolsa20', es: 'Bolsa rejilla de 20 kg', en: '20 kg mesh bag', pt: 'Saco de rede de 20 kg' }
+    ]
+  }
+};
 
-  [varietySelect, packingSelect, volumeInput, incotermSelect, destinationInput].forEach(el => {
-    el?.addEventListener('input', updateCalculatorOutput);
-    el?.addEventListener('change', updateCalculatorOutput);
-  });
-
-  updateCalculatorOutput();
+function getProductType() {
+  const v = document.getElementById('calcVariety')?.value || 'ajo_morado';
+  return v.startsWith('cebolla') ? 'cebolla' : 'ajo';
 }
 
-function updateCalculatorOutput() {
-  const volumeInput = document.getElementById('calcVolume');
-  const packingSelect = document.getElementById('calcPackaging');
+function initComexCalculator() {
+  const form = document.getElementById('comexCalcForm');
+  if (!form) return;
+
   const varietySelect = document.getElementById('calcVariety');
   const incotermSelect = document.getElementById('calcIncoterm');
-  const destinationInput = document.getElementById('calcDestination');
 
-  const metricContainers = document.getElementById('outputContainers');
-  const metricBoxes = document.getElementById('outputBoxes');
-  const metricWeight = document.getElementById('outputGrossWeight');
-  const quoteBtn = document.getElementById('calcQuoteBtn');
+  varietySelect?.addEventListener('change', () => refreshCalculator(true));
+  incotermSelect?.addEventListener('change', () => refreshCalculator(false));
 
-  const tons = parseFloat(volumeInput?.value) || 25;
-  const packType = packingSelect?.value || 'box10';
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    sendQuotation();
+  });
 
-  const reeferCapacityTons = 25;
-  const containersCount = Math.max(1, Math.round((tons / reeferCapacityTons) * 10) / 10);
+  refreshCalculator(true);
+}
 
-  let boxesPerTon = 100;
-  if (packType === 'mesh10') boxesPerTon = 100;
-  if (packType === 'bag25') boxesPerTon = 40;
+function refreshCalculator(resetPackaging = false) {
+  const packingSelect = document.getElementById('calcPackaging');
+  const volumeInput = document.getElementById('calcVolume');
+  const incotermSelect = document.getElementById('calcIncoterm');
+  const originGroup = document.getElementById('calcOriginGroup');
+  const portGroup = document.getElementById('calcPortGroup');
+  const portInput = document.getElementById('calcPort');
+  if (!packingSelect) return;
 
-  const totalBoxes = Math.round(tons * boxesPerTon);
-  const grossWeightTons = Math.round(tons * 1.07 * 10) / 10;
+  const type = getProductType();
+  const rules = PRODUCT_RULES[type];
 
-  // Localized units
-  const boxUnit = currentLang === 'en' ? 'Cartons' : (currentLang === 'pt' ? 'Caixas' : 'Cajas');
-  const tonUnit = currentLang === 'en' ? 'Gross Tons' : (currentLang === 'pt' ? 'Toneladas Brutas' : 'Toneladas Brutas');
-
-  if (metricContainers) metricContainers.textContent = `${containersCount} FCL (40ft Reefer)`;
-  if (metricBoxes) metricBoxes.textContent = `${totalBoxes.toLocaleString()} ${boxUnit}`;
-  if (metricWeight) metricWeight.textContent = `${grossWeightTons} ${tonUnit}`;
-
-  if (quoteBtn) {
-    const variety = varietySelect?.options[varietySelect.selectedIndex]?.text || 'Ajo Morado';
-    const incoterm = incotermSelect?.value || 'FOB';
-    const destination = destinationInput?.value || (currentLang === 'pt' ? 'Brasil' : 'International');
-
-    let msg = '';
-    if (currentLang === 'en') {
-      msg = `Hello BioCuyo Export Desk, I request an official quotation:\n• Variety: ${variety}\n• Volume: ${tons} Metric Tons (${containersCount} x 40ft Reefer Containers)\n• Packaging: ${packingSelect?.options[packingSelect.selectedIndex]?.text}\n• Incoterm: ${incoterm}\n• Destination: ${destination}`;
-    } else if (currentLang === 'pt') {
-      msg = `Ol\u00e1 BioCuyo Comex, solicito cota\u00e7\u00e3o formal:\n• Variedade: ${variety}\n• Volume: ${tons} Toneladas (${containersCount} Cont\u00eaineres 40ft Reefer)\n• Embalagem: ${packingSelect?.options[packingSelect.selectedIndex]?.text}\n• Incoterm: ${incoterm}\n• Destino: ${destination}`;
-    } else {
-      msg = `Hola BioCuyo Exportaciones Comex, requiero cotizaci\u00f3n formal:\n• Variedad: ${variety}\n• Volumen: ${tons} Toneladas (${containersCount} Contenedores 40ft Reefer)\n• Empaque: ${packingSelect?.options[packingSelect.selectedIndex]?.text}\n• Incoterm: ${incoterm}\n• Destino: ${destination}`;
-    }
-
-    quoteBtn.href = `https://wa.me/5492615555555?text=${encodeURIComponent(msg)}`;
+  // Rebuild allowed packaging options
+  const previous = resetPackaging ? null : packingSelect.value;
+  packingSelect.innerHTML = '';
+  rules.packaging.forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p.value;
+    opt.textContent = p[currentLang] || p.es;
+    packingSelect.appendChild(opt);
+  });
+  if (previous && rules.packaging.some(p => p.value === previous)) {
+    packingSelect.value = previous;
   }
+
+  // Fixed non-editable estimated volume
+  const tonsWord = currentLang === 'en' ? 'tons' : 'toneladas';
+  if (volumeInput) volumeInput.value = `${rules.tons} ${tonsWord}`;
+
+  // Incoterm rule: FCA => fixed origin Mendoza & hide port; FOB/CIF => show free-text destination port
+  const isFCA = (incotermSelect?.value || 'FCA') === 'FCA';
+  if (originGroup) originGroup.hidden = !isFCA;
+  if (portGroup) portGroup.hidden = isFCA;
+  if (portInput) portInput.required = !isFCA;
+
+  // Dynamic summary box
+  const loc = numberLocale();
+  const containerLabel = currentLang === 'en'
+    ? '40 ft Container'
+    : (currentLang === 'pt' ? 'Contêiner de 40 pés' : 'Contenedor de 40 pies');
+  const elCont = document.getElementById('outputContainers');
+  const elBoxes = document.getElementById('outputBoxes');
+  const elWeight = document.getElementById('outputGrossWeight');
+
+  if (elCont) elCont.textContent = containerLabel;
+  if (elBoxes) elBoxes.textContent = `${rules.units.toLocaleString(loc)} ${rules.unitLabel[currentLang] || rules.unitLabel.es}`;
+  if (elWeight) elWeight.textContent = rules.weightSummary[currentLang] || rules.weightSummary.es;
+}
+
+function sendQuotation() {
+  const form = document.getElementById('comexCalcForm');
+  const required = Array.from(form.querySelectorAll('[required]')).filter(el => !el.closest('[hidden]'));
+  for (const el of required) {
+    if (!el.checkValidity()) {
+      el.reportValidity();
+      el.focus();
+      return;
+    }
+  }
+
+  const val = id => (document.getElementById(id)?.value || '').trim();
+  const selText = id => {
+    const s = document.getElementById(id);
+    return s?.options[s.selectedIndex]?.text || '';
+  };
+
+  const type = getProductType();
+  const rules = PRODUCT_RULES[type];
+  const incoterm = val('calcIncoterm');
+  const isFCA = incoterm === 'FCA';
+  const units = `${rules.units.toLocaleString(numberLocale())} ${rules.unitLabel[currentLang] || rules.unitLabel.es}`;
+
+  const L = {
+    es: {
+      hi: 'Hola BioCuyo Exportaciones, solicito cotización formal:',
+      prod: 'Producto', pack: 'Formato de empaque', load: 'Resumen de embarque',
+      inco: 'Incoterm', origin: 'Origen', port: 'Puerto de destino',
+      temp: 'Temperatura en tránsito', hum: 'Humedad relativa', air: 'Renovación de aire',
+      company: 'Empresa importadora', contact: 'Referente comercial', email: 'Email', phone: 'Teléfono',
+      cont: 'Contenedor de 40 pies'
+    },
+    en: {
+      hi: 'Hello BioCuyo Exportaciones, I request a formal quotation:',
+      prod: 'Product', pack: 'Packaging format', load: 'Shipment summary',
+      inco: 'Incoterm', origin: 'Origin', port: 'Destination port',
+      temp: 'Transit temperature', hum: 'Relative humidity', air: 'Air exchange',
+      company: 'Importing company', contact: 'Sales contact', email: 'Email', phone: 'Phone',
+      cont: '40 ft container'
+    },
+    pt: {
+      hi: 'Olá BioCuyo Exportaciones, solicito cotação formal:',
+      prod: 'Produto', pack: 'Formato de embalagem', load: 'Resumo de embarque',
+      inco: 'Incoterm', origin: 'Origem', port: 'Porto de destino',
+      temp: 'Temperatura em trânsito', hum: 'Umidade relativa', air: 'Renovação de ar',
+      company: 'Empresa importadora', contact: 'Contato comercial', email: 'Email', phone: 'Telefone',
+      cont: 'Contêiner de 40 pés'
+    }
+  }[currentLang] || {};
+
+  const weightSummary = rules.weightSummary[currentLang] || rules.weightSummary.es;
+  const lines = [
+    L.hi,
+    `• ${L.prod}: ${selText('calcVariety')}`,
+    `• ${L.pack}: ${selText('calcPackaging')}`,
+    `• ${L.load}: ${L.cont}, ${units}, ${weightSummary}`,
+    `• ${L.inco}: ${isFCA ? 'FCA Mendoza' : incoterm}`,
+    isFCA ? `• ${L.origin}: Mendoza, Argentina` : `• ${L.port}: ${val('calcPort')}`
+  ];
+
+  const temp = val('calcTemp') || val('reeferTemp');
+  const hum = val('calcHum') || val('reeferHum');
+  const air = val('calcAir') || val('reeferAir');
+  if (temp) lines.push(`• ${L.temp}: ${temp}`);
+  if (hum) lines.push(`• ${L.hum}: ${hum}`);
+  if (air) lines.push(`• ${L.air}: ${air}`);
+
+  lines.push('');
+  lines.push(`• ${L.company}: ${val('calcCompany')}`);
+  lines.push(`• ${L.contact}: ${val('calcContact')}`);
+  lines.push(`• ${L.email}: ${val('calcEmail')}`);
+  lines.push(`• ${L.phone}: ${val('calcPhone')}`);
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+/* Sync configurable Reefer inputs between Logistics Spec Card and Quotation Form */
+function initReeferSync() {
+  const pairs = [
+    ['reeferTemp', 'calcTemp'],
+    ['reeferHum', 'calcHum'],
+    ['reeferAir', 'calcAir']
+  ];
+  pairs.forEach(([aId, bId]) => {
+    const a = document.getElementById(aId);
+    const b = document.getElementById(bId);
+    if (!a || !b) return;
+    a.addEventListener('input', () => { b.value = a.value; });
+    b.addEventListener('input', () => { a.value = b.value; });
+  });
+}
+
+/* Pre-select product when clicking "Solicitar Cotización" from product cards */
+function initProductQuickSelect() {
+  document.querySelectorAll('[data-select-product]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetVal = btn.getAttribute('data-select-product');
+      const select = document.getElementById('calcVariety');
+      if (select && targetVal) {
+        select.value = targetVal;
+        refreshCalculator(true);
+      }
+    });
+  });
 }
 
 /* ==========================================================================
@@ -753,6 +1052,7 @@ function initCounters() {
         const el = entry.target;
         const target = parseFloat(el.getAttribute('data-target'));
         const prefix = el.getAttribute('data-prefix') || '';
+        const loc = numberLocale();
         let start = 0;
         const duration = 1800;
         const stepTime = 25;
@@ -762,11 +1062,10 @@ function initCounters() {
         const timer = setInterval(() => {
           start += increment;
           if (start >= target) {
-            el.textContent = `${prefix}${target.toLocaleString()}`;
+            el.textContent = `${prefix}${target.toLocaleString(loc)}`;
             clearInterval(timer);
           } else {
-            const displayVal = Math.floor(start);
-            el.textContent = `${prefix}${displayVal.toLocaleString()}`;
+            el.textContent = `${prefix}${Math.floor(start).toLocaleString(loc)}`;
           }
         }, stepTime);
 
@@ -776,4 +1075,51 @@ function initCounters() {
   }, { threshold: 0.2 });
 
   counters.forEach(c => observer.observe(c));
+}
+
+/* ==========================================================================
+   6. GALLERY LIGHTBOX
+   ========================================================================== */
+function initGalleryLightbox() {
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  const caption = document.getElementById('lightboxCaption');
+  const closeBtn = document.getElementById('lightboxClose');
+  if (!box || !img) return;
+
+  const close = () => {
+    box.hidden = true;
+    img.src = '';
+    if (caption) caption.textContent = '';
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    const thumb = item.querySelector('img');
+    const figcap = item.querySelector('figcaption');
+    if (!thumb) return;
+    item.addEventListener('click', () => {
+      img.src = thumb.src;
+      img.alt = thumb.alt;
+      if (caption) caption.textContent = figcap?.textContent || thumb.alt || '';
+      box.hidden = false;
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  closeBtn?.addEventListener('click', close);
+  box.addEventListener('click', (e) => { if (e.target === box) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+}
+
+/* ==========================================================================
+   7. CONTACT FORM
+   ========================================================================== */
+function initContactForm() {
+  const form = document.getElementById('contactForm');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert(t('contact_alert'));
+    form.reset();
+  });
 }
