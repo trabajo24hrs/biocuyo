@@ -9,6 +9,21 @@ const WHATSAPP_NUMBER = '5492622506118';
 // Email destino de los formularios web (pruebas: pagaclaude886@gmail.com | producción: sales@biocuyo.company)
 const CONTACT_EMAIL = 'pagaclaude886@gmail.com';
 
+// URL del Web App de Google Apps Script para guardar cada consulta en Google Sheets (Base de Datos de Clientes)
+// Pegar aquí la URL terminada en /exec que genera Google Sheets -> Extensiones -> Apps Script -> Implementar
+const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwcyChtMuD8hG2BdC-_yulRORKwypGfCtQObRXL3nWWNq3xfjdURs0U1of4_SOLa8KS/exec';
+
+function sendToGoogleSheets(payload) {
+  if (!SHEETS_WEBHOOK_URL) return;
+  fetch(SHEETS_WEBHOOK_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    keepalive: true,
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).catch(() => {});
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initNavigation();
@@ -1152,6 +1167,24 @@ function sendQuotation() {
   lines.push(`• ${L.email}: ${val('calcEmail')}`);
   lines.push(`• ${L.phone}: ${val('calcPhone')}`);
 
+  // Guardar fila en Google Sheets (pestaña "Cotizaciones") si está configurado
+  sendToGoogleSheets({
+    tipo: 'cotizacion',
+    empresa: val('calcCompany'),
+    referente: val('calcContact'),
+    email: val('calcEmail'),
+    telefono: val('calcPhone'),
+    producto: selText('calcVariety'),
+    empaque: selText('calcPackaging'),
+    resumen: `${L.cont}, ${units}, ${weightSummary}`,
+    incoterm: isFCA ? 'FCA Mendoza' : incoterm,
+    puerto: isFCA ? 'Mendoza, Argentina' : val('calcPort'),
+    temperatura: temp || '-',
+    humedad: hum || '-',
+    aire: air || '-',
+    idioma: currentLang.toUpperCase()
+  });
+
   // Enviar copia de respaldo por email (base de datos de compradores) sin bloquear WhatsApp
   if (CONTACT_EMAIL) {
     const fd = new FormData();
@@ -1312,7 +1345,17 @@ function initContactForm() {
     fd.append('Empresa_y_Pais', company);
     fd.append('Mensaje', message);
 
-    // 1. Dispara el envío en segundo plano (keepalive garantiza entrega aunque cierren la pestaña)
+    // 1a. Guardar fila en Google Sheets (pestaña "Mensajes") si está configurado
+    sendToGoogleSheets({
+      tipo: 'mensaje',
+      nombre: name,
+      email,
+      empresa: company,
+      mensaje: message,
+      idioma: currentLang.toUpperCase()
+    });
+
+    // 1b. Dispara el envío por email en segundo plano (keepalive garantiza entrega aunque cierren la pestaña)
     fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
       method: 'POST',
       keepalive: true,
