@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initNavigation();
   initComexCalculator();
-  initReeferSync();
   initProductQuickSelect();
   initFullLanguageSwitcher();
   initCounters();
@@ -247,8 +246,11 @@ const FULL_TRANSLATIONS = {
     reefer_load_lbl: "Carga Neta Aprox.:",
     reefer_cfg_title: "Par&aacute;metros configurables por el comprador",
     reefer_temp_lbl: "Temperatura en Tr&aacute;nsito:",
+    reefer_temp_val: "A definir (ej. -2 &deg;C o -3 &deg;C)",
     reefer_hum_lbl: "Humedad Relativa:",
+    reefer_hum_val: "A definir (ej. 60%)",
     reefer_air_lbl: "Renovaci&oacute;n de Aire:",
+    reefer_air_val: "A definir (ej. 25)",
     reefer_ph_temp: "ej. -2 °C o -3 °C",
     reefer_ph_hum: "ej. 60%",
     reefer_ph_air: "ej. 25",
@@ -508,8 +510,11 @@ const FULL_TRANSLATIONS = {
     reefer_load_lbl: "Approx. Net Load:",
     reefer_cfg_title: "Buyer-configurable parameters",
     reefer_temp_lbl: "Transit Temperature:",
+    reefer_temp_val: "On request (e.g. -2 &deg;C or -3 &deg;C)",
     reefer_hum_lbl: "Relative Humidity:",
+    reefer_hum_val: "On request (e.g. 60%)",
     reefer_air_lbl: "Air Exchange:",
+    reefer_air_val: "On request (e.g. 25)",
     reefer_ph_temp: "e.g. -2 °C or -3 °C",
     reefer_ph_hum: "e.g. 60%",
     reefer_ph_air: "e.g. 25",
@@ -769,8 +774,11 @@ const FULL_TRANSLATIONS = {
     reefer_load_lbl: "Carga L&iacute;quida Aprox.:",
     reefer_cfg_title: "Par&acirc;metros configur&aacute;veis pelo comprador",
     reefer_temp_lbl: "Temperatura em Tr&acirc;nsito:",
+    reefer_temp_val: "A definir (ex. -2 &deg;C ou -3 &deg;C)",
     reefer_hum_lbl: "Umidade Relativa:",
+    reefer_hum_val: "A definir (ex. 60%)",
     reefer_air_lbl: "Renova&ccedil;&atilde;o de Ar:",
+    reefer_air_val: "A definir (ex. 25)",
     reefer_ph_temp: "ex. -2 °C ou -3 °C",
     reefer_ph_hum: "ex. 60%",
     reefer_ph_air: "ex. 25",
@@ -1122,9 +1130,9 @@ function sendQuotation() {
     isFCA ? `• ${L.origin}: Mendoza, Argentina` : `• ${L.port}: ${val('calcPort')}`
   ];
 
-  const temp = val('calcTemp') || val('reeferTemp');
-  const hum = val('calcHum') || val('reeferHum');
-  const air = val('calcAir') || val('reeferAir');
+  const temp = val('calcTemp');
+  const hum = val('calcHum');
+  const air = val('calcAir');
   if (temp) lines.push(`• ${L.temp}: ${temp}`);
   if (hum) lines.push(`• ${L.hum}: ${hum}`);
   if (air) lines.push(`• ${L.air}: ${air}`);
@@ -1137,22 +1145,6 @@ function sendQuotation() {
 
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
   window.open(url, '_blank', 'noopener');
-}
-
-/* Sync configurable Reefer inputs between Logistics Spec Card and Quotation Form */
-function initReeferSync() {
-  const pairs = [
-    ['reeferTemp', 'calcTemp'],
-    ['reeferHum', 'calcHum'],
-    ['reeferAir', 'calcAir']
-  ];
-  pairs.forEach(([aId, bId]) => {
-    const a = document.getElementById(aId);
-    const b = document.getElementById(bId);
-    if (!a || !b) return;
-    a.addEventListener('input', () => { b.value = a.value; });
-    b.addEventListener('input', () => { a.value = b.value; });
-  });
 }
 
 /* Pre-select product when clicking "Solicitar Cotización" from product cards */

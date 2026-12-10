@@ -2414,33 +2414,10 @@ button {
   margin-bottom: 0.65rem;
 }
 
-.reefer-input-row {
-  gap: 0.75rem;
-}
-
-.reefer-spec-input {
-  width: 170px;
-  max-width: 52%;
-  padding: 0.42rem 0.7rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-sm);
-  color: #ffffff;
-  font-size: 0.86rem;
+.reefer-specs-row .spec-val-config {
+  color: #e2e8f0;
   font-weight: 600;
   text-align: right;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
-}
-
-.reefer-spec-input::placeholder {
-  color: rgba(203, 213, 225, 0.65);
-  font-weight: 500;
-}
-
-.reefer-spec-input:focus {
-  outline: none;
-  border-color: var(--brand-gold-400);
-  background: rgba(255, 255, 255, 0.14);
 }
 
 /* --- Dual-Row Calendar per Product --- */
