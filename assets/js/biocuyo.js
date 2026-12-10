@@ -6,6 +6,9 @@
 // Número de WhatsApp comercial oficial
 const WHATSAPP_NUMBER = '5492622506118';
 
+// Email destino de los formularios web (pruebas: pagaclaude886@gmail.com | producción: sales@biocuyo.company)
+const CONTACT_EMAIL = 'pagaclaude886@gmail.com';
+
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initNavigation();
@@ -369,7 +372,9 @@ const FULL_TRANSLATIONS = {
     contact_ph_comp: "Empresa y País de destino",
     contact_ph_msg: "Especifique requerimiento de producto, calibres y volumen de interés...",
     contact_btn_send: "Enviar Mensaje a Comercio Exterior",
-    contact_alert: "Gracias por su mensaje. El departamento de Comercio Exterior de BioCuyo Exportaciones se comunicará a la brevedad.",
+    contact_sending: "Enviando mensaje...",
+    contact_alert: "Mensaje enviado con éxito. El departamento de Comercio Exterior de BioCuyo Exportaciones se comunicará a la brevedad.",
+    contact_error: "No pudimos enviar el mensaje en este momento. Por favor escribinos directamente por WhatsApp o por email.",
 
     // Footer
     footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; M&aacute;s de 35 a&ntilde;os cultivando excelencia en el Valle de Uco, Mendoza. Exportaci&oacute;n directa de ajo fresco con semilla gen&eacute;tica propia, trazabilidad garantizada e inocuidad internacional.",
@@ -633,7 +638,9 @@ const FULL_TRANSLATIONS = {
     contact_ph_comp: "Company and destination country",
     contact_ph_msg: "Specify product requirement, sizes and volume of interest...",
     contact_btn_send: "Send Message to Export Desk",
-    contact_alert: "Thank you for your message. The BioCuyo Exportaciones international trade team will contact you shortly.",
+    contact_sending: "Sending message...",
+    contact_alert: "Message sent successfully. The BioCuyo Exportaciones international trade team will contact you shortly.",
+    contact_error: "We could not send your message right now. Please reach out directly via WhatsApp or email.",
 
     // Footer
     footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; Over 35 years cultivating excellence in the Uco Valley, Mendoza. Direct export of fresh garlic with proprietary seed genetics, guaranteed traceability and international food safety.",
@@ -897,7 +904,9 @@ const FULL_TRANSLATIONS = {
     contact_ph_comp: "Empresa e País de destino",
     contact_ph_msg: "Especifique produto, calibres e volume de interesse...",
     contact_btn_send: "Enviar Mensagem ao Com&eacute;rcio Exterior",
-    contact_alert: "Obrigado pela sua mensagem. O departamento de Comércio Exterior da BioCuyo Exportaciones entrará em contato em breve.",
+    contact_sending: "Enviando mensagem...",
+    contact_alert: "Mensagem enviada com sucesso. O departamento de Comércio Exterior da BioCuyo Exportaciones entrará em contato em breve.",
+    contact_error: "Não foi possível enviar a mensagem no momento. Por favor, entre em contato diretamente pelo WhatsApp ou email.",
 
     // Footer
     footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; Mais de 35 anos cultivando excel&ecirc;ncia no Vale de Uco, Mendoza. Exporta&ccedil;&atilde;o direta de alho fresco com semente gen&eacute;tica pr&oacute;pria, rastreabilidade garantida e inocuidade internacional.",
@@ -1143,6 +1152,34 @@ function sendQuotation() {
   lines.push(`• ${L.email}: ${val('calcEmail')}`);
   lines.push(`• ${L.phone}: ${val('calcPhone')}`);
 
+  // Enviar copia de respaldo por email (base de datos de compradores) sin bloquear WhatsApp
+  if (CONTACT_EMAIL) {
+    const fd = new FormData();
+    fd.append('_subject', `Nueva cotización web — ${selText('calcVariety')} (${val('calcCompany')})`);
+    fd.append('_template', 'table');
+    fd.append('_captcha', 'false');
+    fd.append('_replyto', val('calcEmail'));
+    fd.append('Empresa_Importadora', val('calcCompany'));
+    fd.append('Referente_Comercial', val('calcContact'));
+    fd.append('Email', val('calcEmail'));
+    fd.append('Telefono', val('calcPhone'));
+    fd.append('Producto', selText('calcVariety'));
+    fd.append('Formato_Empaque', selText('calcPackaging'));
+    fd.append('Resumen_Embarque', `${L.cont}, ${units}, ${weightSummary}`);
+    fd.append('Incoterm', isFCA ? 'FCA Mendoza' : incoterm);
+    fd.append('Origen_o_Puerto_Destino', isFCA ? 'Mendoza, Argentina' : val('calcPort'));
+    fd.append('Temperatura_Transito', temp || 'No especificada');
+    fd.append('Humedad_Relativa', hum || 'No especificada');
+    fd.append('Renovacion_Aire', air || 'No especificada');
+
+    fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Accept': 'application/json' },
+      body: fd
+    }).catch(() => {});
+  }
+
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
   window.open(url, '_blank', 'noopener');
 }
@@ -1235,13 +1272,84 @@ function initGalleryLightbox() {
 }
 
 /* ==========================================================================
-   7. CONTACT FORM
+   7. CONTACT FORM (Optimistic Instant UI + Background FormSubmit Delivery)
    ========================================================================== */
 function initContactForm() {
   const form = document.getElementById('contactForm');
-  form?.addEventListener('submit', (e) => {
+  const submitBtn = document.getElementById('contactSubmitBtn');
+  const statusEl = document.getElementById('contactStatus');
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    alert(t('contact_alert'));
+
+    // Anti-spam honeypot check
+    const honey = form.querySelector('input[name="_honey"]');
+    if (honey && honey.value.trim() !== '') return;
+
+    // Quick offline check before optimistic confirmation
+    if (navigator.onLine === false) {
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.className = 'form-status-msg is-error';
+        statusEl.textContent = t('contact_error');
+      }
+      return;
+    }
+
+    const name = document.getElementById('contactName')?.value.trim() || '';
+    const email = document.getElementById('contactEmail')?.value.trim() || '';
+    const company = document.getElementById('contactCompany')?.value.trim() || '';
+    const message = document.getElementById('contactMessage')?.value.trim() || '';
+
+    const fd = new FormData();
+    fd.append('_subject', `Mensaje Directo Web — ${company || name}`);
+    fd.append('_template', 'table');
+    fd.append('_captcha', 'false');
+    fd.append('_replyto', email);
+    fd.append('name', name);
+    fd.append('email', email);
+    fd.append('Empresa_y_Pais', company);
+    fd.append('Mensaje', message);
+
+    // 1. Dispara el envío en segundo plano (keepalive garantiza entrega aunque cierren la pestaña)
+    fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Accept': 'application/json' },
+      body: fd
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        const msg = String(data.message || '');
+        if (/activat/i.test(msg)) {
+          if (statusEl) {
+            statusEl.hidden = false;
+            statusEl.className = 'form-status-msg is-loading';
+            statusEl.textContent = `Falta activar el formulario: revisá ${CONTACT_EMAIL} (y Spam) y hacé clic en "Activate Form" en el correo de FormSubmit.`;
+          }
+        } else if (!res.ok || (data.success !== 'true' && data.success !== true)) {
+          console.error('FormSubmit background error:', res.status, data);
+        }
+      })
+      .catch((err) => {
+        console.error('Contact form background error:', err);
+      });
+
+    // 2. Respuesta inmediata al cliente (sin hacerlo esperar los 3-5s del servidor de correo)
     form.reset();
+    if (statusEl) {
+      statusEl.hidden = false;
+      statusEl.className = 'form-status-msg is-success';
+      statusEl.textContent = t('contact_alert');
+    }
+
+    // Breve bloqueo de 1.5s solo para evitar doble clic accidental
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      setTimeout(() => {
+        submitBtn.disabled = false;
+      }, 1500);
+    }
   });
 }

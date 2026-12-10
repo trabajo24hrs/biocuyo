@@ -28,7 +28,7 @@
     rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/biocuyo.css?v=3.5">
+  <link rel="stylesheet" href="assets/css/biocuyo.css?v=3.9">
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
@@ -1334,18 +1334,21 @@
             </h3>
             <form id="contactForm">
               <div class="contact-form-inner">
-                <input type="text" class="form-control" placeholder="Nombre completo / Cargo"
-                  data-i18n-ph="contact_ph_name" required>
-                <input type="email" class="form-control" placeholder="Correo electr&oacute;nico corporativo"
-                  data-i18n-ph="contact_ph_mail" required>
-                <input type="text" class="form-control" placeholder="Empresa y Pa&iacute;s de destino"
-                  data-i18n-ph="contact_ph_comp" required>
-                <textarea class="form-control" rows="4"
+                <input type="text" name="_honey" style="display: none;" tabindex="-1" autocomplete="off">
+                <input type="text" name="name" id="contactName" class="form-control"
+                  placeholder="Nombre completo / Cargo" data-i18n-ph="contact_ph_name" required>
+                <input type="email" name="email" id="contactEmail" class="form-control"
+                  placeholder="Correo electr&oacute;nico corporativo" data-i18n-ph="contact_ph_mail" required>
+                <input type="text" name="company" id="contactCompany" class="form-control"
+                  placeholder="Empresa y Pa&iacute;s de destino" data-i18n-ph="contact_ph_comp" required>
+                <textarea name="message" id="contactMessage" class="form-control" rows="4"
                   placeholder="Especifique requerimiento de producto, calibres y volumen de inter&eacute;s..."
                   data-i18n-ph="contact_ph_msg" required></textarea>
-                <button type="submit" class="btn btn-primary btn-submit-contact" data-i18n="contact_btn_send">
+                <button type="submit" id="contactSubmitBtn" class="btn btn-primary btn-submit-contact"
+                  data-i18n="contact_btn_send">
                   Enviar Mensaje a Comercio Exterior
                 </button>
+                <div class="form-status-msg" id="contactStatus" role="status" aria-live="polite" hidden></div>
               </div>
             </form>
           </div>
@@ -1467,7 +1470,7 @@
   </a>
 
   <!-- Scripts -->
-  <script src="assets/js/biocuyo.js?v=3.5"></script>
+  <script src="assets/js/biocuyo.js?v=3.9"></script>
 </body>
 
 </html>
