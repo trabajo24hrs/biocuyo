@@ -6,27 +6,135 @@
 // Número de WhatsApp comercial oficial
 const WHATSAPP_NUMBER = '5492622506118';
 
-// Email destino de los formularios web (pruebas: pagaclaude886@gmail.com | producción: sales@biocuyo.company)
-const CONTACT_EMAIL = 'pagaclaude886@gmail.com';
+// Endpoints internos de Cloudflare Pages Functions (ningún secreto ni webhook vive en el navegador)
+const API_CONFIG_URL = '/api/config';
+const API_SUBMIT_URL = '/api/submit';
 
-// URL del Web App de Google Apps Script para guardar cada consulta en Google Sheets (Base de Datos de Clientes)
-// Pegar aquí la URL terminada en /exec que genera Google Sheets -> Extensiones -> Apps Script -> Implementar
-const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwcyChtMuD8hG2BdC-_yulRORKwypGfCtQObRXL3nWWNq3xfjdURs0U1of4_SOLa8KS/exec';
+// Estado global de Cloudflare Turnstile (modo invisible / interaction-only)
+const turnstileState = {
+  enabled: false,
+  siteKey: '',
+  widgets: { quote: null, contact: null },
+  tokens: { quote: '', contact: '' }
+};
 
-function sendToGoogleSheets(payload) {
-  if (!SHEETS_WEBHOOK_URL) return;
-  fetch(SHEETS_WEBHOOK_URL, {
+function initTurnstile() {
+  if (window.location.protocol === 'file:') return;
+
+  fetch(API_CONFIG_URL, { cache: 'no-store' })
+    .then(res => (res.ok ? res.json() : null))
+    .then(cfg => {
+      const siteKey = cfg && typeof cfg.turnstileSiteKey === 'string' ? cfg.turnstileSiteKey.trim() : '';
+      if (!siteKey) return;
+      turnstileState.enabled = true;
+      turnstileState.siteKey = siteKey;
+      loadTurnstileScript();
+    })
+    .catch(() => {
+      // Entorno local sin Cloudflare Pages Functions
+    });
+}
+
+function loadTurnstileScript() {
+  if (window.turnstile) {
+    renderTurnstileWidgets();
+    return;
+  }
+  if (document.querySelector('script[data-cf-turnstile]')) return;
+
+  const script = document.createElement('script');
+  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.async = true;
+  script.defer = true;
+  script.setAttribute('data-cf-turnstile', '1');
+  script.onload = () => renderTurnstileWidgets();
+  document.head.appendChild(script);
+}
+
+function renderTurnstileWidgets() {
+  if (!window.turnstile || !turnstileState.siteKey) return;
+  const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+
+  const slots = [
+    { key: 'quote', el: document.getElementById('quoteTurnstile') },
+    { key: 'contact', el: document.getElementById('contactTurnstile') }
+  ];
+
+  slots.forEach(({ key, el }) => {
+    if (!el || turnstileState.widgets[key] !== null) return;
+    turnstileState.widgets[key] = window.turnstile.render(el, {
+      sitekey: turnstileState.siteKey,
+      theme,
+      appearance: 'interaction-only',
+      'refresh-expired': 'auto',
+      callback: (token) => {
+        turnstileState.tokens[key] = token || '';
+      },
+      'expired-callback': () => {
+        turnstileState.tokens[key] = '';
+      },
+      'error-callback': () => {
+        turnstileState.tokens[key] = '';
+      }
+    });
+  });
+}
+
+function getReadyTurnstileToken(key) {
+  if (turnstileState.tokens[key]) return turnstileState.tokens[key];
+  const widgetId = turnstileState.widgets[key];
+  if (window.turnstile && widgetId !== null) {
+    const token = window.turnstile.getResponse(widgetId) || '';
+    if (token) {
+      turnstileState.tokens[key] = token;
+      return token;
+    }
+  }
+  return '';
+}
+
+async function waitForTurnstileToken(key, timeoutMs = 4000) {
+  const ready = getReadyTurnstileToken(key);
+  if (ready) return ready;
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 120));
+    const token = getReadyTurnstileToken(key);
+    if (token) return token;
+  }
+  return '';
+}
+
+function resetTurnstile(key) {
+  turnstileState.tokens[key] = '';
+  const widgetId = turnstileState.widgets[key];
+  if (window.turnstile && widgetId !== null) {
+    try {
+      window.turnstile.reset(widgetId);
+    } catch {
+      // Ignore reset errors if widget was unmounted
+    }
+  }
+}
+
+async function submitToSecureApi(payload, options = {}) {
+  const res = await fetch(API_SUBMIT_URL, {
     method: 'POST',
-    mode: 'no-cors',
-    keepalive: true,
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    keepalive: Boolean(options.keepalive),
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
     body: JSON.stringify(payload)
-  }).catch(() => {});
+  });
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok && data.ok === true, status: res.status, data };
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initNavigation();
+  initTurnstile();
   initComexCalculator();
   initProductQuickSelect();
   initFullLanguageSwitcher();
@@ -390,6 +498,8 @@ const FULL_TRANSLATIONS = {
     contact_sending: "Enviando mensaje...",
     contact_alert: "Mensaje enviado con éxito. El departamento de Comercio Exterior de BioCuyo Exportaciones se comunicará a la brevedad.",
     contact_error: "No pudimos enviar el mensaje en este momento. Por favor escribinos directamente por WhatsApp o por email.",
+    form_verify_pending: "Completá la verificación de seguridad y volvé a intentarlo.",
+    form_rate_limit: "Se realizaron demasiados envíos recientes. Por favor aguardá unos minutos o escribinos directamente por WhatsApp.",
 
     // Footer
     footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; M&aacute;s de 35 a&ntilde;os cultivando excelencia en el Valle de Uco, Mendoza. Exportaci&oacute;n directa de ajo fresco con semilla gen&eacute;tica propia, trazabilidad garantizada e inocuidad internacional.",
@@ -656,6 +766,8 @@ const FULL_TRANSLATIONS = {
     contact_sending: "Sending message...",
     contact_alert: "Message sent successfully. The BioCuyo Exportaciones international trade team will contact you shortly.",
     contact_error: "We could not send your message right now. Please reach out directly via WhatsApp or email.",
+    form_verify_pending: "Please complete the security verification and try again.",
+    form_rate_limit: "Too many recent requests. Please wait a few minutes or contact us directly via WhatsApp.",
 
     // Footer
     footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; Over 35 years cultivating excellence in the Uco Valley, Mendoza. Direct export of fresh garlic with proprietary seed genetics, guaranteed traceability and international food safety.",
@@ -922,6 +1034,8 @@ const FULL_TRANSLATIONS = {
     contact_sending: "Enviando mensagem...",
     contact_alert: "Mensagem enviada com sucesso. O departamento de Comércio Exterior da BioCuyo Exportaciones entrará em contato em breve.",
     contact_error: "Não foi possível enviar a mensagem no momento. Por favor, entre em contato diretamente pelo WhatsApp ou email.",
+    form_verify_pending: "Conclua a verificação de segurança e tente novamente.",
+    form_rate_limit: "Muitos envios recentes. Aguarde alguns minutos ou entre em contato diretamente pelo WhatsApp.",
 
     // Footer
     footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; Mais de 35 anos cultivando excel&ecirc;ncia no Vale de Uco, Mendoza. Exporta&ccedil;&atilde;o direta de alho fresco com semente gen&eacute;tica pr&oacute;pria, rastreabilidade garantida e inocuidade internacional.",
@@ -1096,11 +1210,32 @@ function refreshCalculator(resetPackaging = false) {
 
 function sendQuotation() {
   const form = document.getElementById('comexCalcForm');
+  const statusEl = document.getElementById('calcStatus');
+  if (statusEl) statusEl.hidden = true;
+
+  // Anti-spam honeypot check
+  const honey = form.querySelector('input[name="_honey"]');
+  if (honey && honey.value.trim() !== '') return;
+
   const required = Array.from(form.querySelectorAll('[required]')).filter(el => !el.closest('[hidden]'));
   for (const el of required) {
     if (!el.checkValidity()) {
       el.reportValidity();
       el.focus();
+      return;
+    }
+  }
+
+  // Turnstile token check (synchronous so window.open is never blocked by mobile pop-up blockers)
+  let turnstileToken = '';
+  if (turnstileState.enabled) {
+    turnstileToken = getReadyTurnstileToken('quote');
+    if (!turnstileToken) {
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.className = 'form-status-msg is-loading';
+        statusEl.textContent = t('form_verify_pending');
+      }
       return;
     }
   }
@@ -1167,50 +1302,41 @@ function sendQuotation() {
   lines.push(`• ${L.email}: ${val('calcEmail')}`);
   lines.push(`• ${L.phone}: ${val('calcPhone')}`);
 
-  // Guardar fila en Google Sheets (pestaña "Cotizaciones") si está configurado
-  sendToGoogleSheets({
-    tipo: 'cotizacion',
-    empresa: val('calcCompany'),
-    referente: val('calcContact'),
-    email: val('calcEmail'),
-    telefono: val('calcPhone'),
-    producto: selText('calcVariety'),
-    empaque: selText('calcPackaging'),
-    resumen: `${L.cont}, ${units}, ${weightSummary}`,
-    incoterm: isFCA ? 'FCA Mendoza' : incoterm,
-    puerto: isFCA ? 'Mendoza, Argentina' : val('calcPort'),
-    temperatura: temp || '-',
-    humedad: hum || '-',
-    aire: air || '-',
-    idioma: currentLang.toUpperCase()
-  });
+  // Registrar cotización en servidor seguro (Cloudflare Pages Function -> Sheets + Email corporativo)
+  if (window.location.protocol !== 'file:') {
+    submitToSecureApi(
+      {
+        tipo: 'cotizacion',
+        _honey: '',
+        turnstileToken,
+        empresa: val('calcCompany'),
+        referente: val('calcContact'),
+        email: val('calcEmail'),
+        telefono: val('calcPhone'),
+        producto: selText('calcVariety'),
+        empaque: selText('calcPackaging'),
+        resumen: `${L.cont}, ${units}, ${weightSummary}`,
+        incoterm: isFCA ? 'FCA Mendoza' : incoterm,
+        puerto: isFCA ? 'Mendoza, Argentina' : val('calcPort'),
+        temperatura: temp || '-',
+        humedad: hum || '-',
+        aire: air || '-',
+        idioma: currentLang.toUpperCase()
+      },
+      { keepalive: true }
+    )
+      .then((result) => {
+        if (result.status === 429 && statusEl) {
+          statusEl.hidden = false;
+          statusEl.className = 'form-status-msg is-error';
+          statusEl.textContent = t('form_rate_limit');
+        }
+      })
+      .catch(() => {});
 
-  // Enviar copia de respaldo por email (base de datos de compradores) sin bloquear WhatsApp
-  if (CONTACT_EMAIL) {
-    const fd = new FormData();
-    fd.append('_subject', `Nueva cotización web — ${selText('calcVariety')} (${val('calcCompany')})`);
-    fd.append('_template', 'table');
-    fd.append('_captcha', 'false');
-    fd.append('_replyto', val('calcEmail'));
-    fd.append('Empresa_Importadora', val('calcCompany'));
-    fd.append('Referente_Comercial', val('calcContact'));
-    fd.append('Email', val('calcEmail'));
-    fd.append('Telefono', val('calcPhone'));
-    fd.append('Producto', selText('calcVariety'));
-    fd.append('Formato_Empaque', selText('calcPackaging'));
-    fd.append('Resumen_Embarque', `${L.cont}, ${units}, ${weightSummary}`);
-    fd.append('Incoterm', isFCA ? 'FCA Mendoza' : incoterm);
-    fd.append('Origen_o_Puerto_Destino', isFCA ? 'Mendoza, Argentina' : val('calcPort'));
-    fd.append('Temperatura_Transito', temp || 'No especificada');
-    fd.append('Humedad_Relativa', hum || 'No especificada');
-    fd.append('Renovacion_Aire', air || 'No especificada');
-
-    fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-      method: 'POST',
-      keepalive: true,
-      headers: { 'Accept': 'application/json' },
-      body: fd
-    }).catch(() => {});
+    if (turnstileState.enabled) {
+      resetTurnstile('quote');
+    }
   }
 
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
@@ -1305,7 +1431,7 @@ function initGalleryLightbox() {
 }
 
 /* ==========================================================================
-   7. CONTACT FORM (Optimistic Instant UI + Background FormSubmit Delivery)
+   7. CONTACT FORM (Verified Server Delivery via Cloudflare Pages Function)
    ========================================================================== */
 function initContactForm() {
   const form = document.getElementById('contactForm');
@@ -1313,20 +1439,22 @@ function initContactForm() {
   const statusEl = document.getElementById('contactStatus');
   if (!form) return;
 
-  form.addEventListener('submit', (e) => {
+  const setStatus = (type, text) => {
+    if (!statusEl) return;
+    statusEl.hidden = false;
+    statusEl.className = `form-status-msg is-${type}`;
+    statusEl.textContent = text;
+  };
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     // Anti-spam honeypot check
     const honey = form.querySelector('input[name="_honey"]');
     if (honey && honey.value.trim() !== '') return;
 
-    // Quick offline check before optimistic confirmation
     if (navigator.onLine === false) {
-      if (statusEl) {
-        statusEl.hidden = false;
-        statusEl.className = 'form-status-msg is-error';
-        statusEl.textContent = t('contact_error');
-      }
+      setStatus('error', t('contact_error'));
       return;
     }
 
@@ -1335,64 +1463,53 @@ function initContactForm() {
     const company = document.getElementById('contactCompany')?.value.trim() || '';
     const message = document.getElementById('contactMessage')?.value.trim() || '';
 
-    const fd = new FormData();
-    fd.append('_subject', `Mensaje Directo Web — ${company || name}`);
-    fd.append('_template', 'table');
-    fd.append('_captcha', 'false');
-    fd.append('_replyto', email);
-    fd.append('name', name);
-    fd.append('email', email);
-    fd.append('Empresa_y_Pais', company);
-    fd.append('Mensaje', message);
+    if (submitBtn) submitBtn.disabled = true;
+    setStatus('loading', t('contact_sending'));
 
-    // 1a. Guardar fila en Google Sheets (pestaña "Mensajes") si está configurado
-    sendToGoogleSheets({
-      tipo: 'mensaje',
-      nombre: name,
-      email,
-      empresa: company,
-      mensaje: message,
-      idioma: currentLang.toUpperCase()
-    });
-
-    // 1b. Dispara el envío por email en segundo plano (keepalive garantiza entrega aunque cierren la pestaña)
-    fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-      method: 'POST',
-      keepalive: true,
-      headers: { 'Accept': 'application/json' },
-      body: fd
-    })
-      .then(async (res) => {
-        const data = await res.json().catch(() => ({}));
-        const msg = String(data.message || '');
-        if (/activat/i.test(msg)) {
-          if (statusEl) {
-            statusEl.hidden = false;
-            statusEl.className = 'form-status-msg is-loading';
-            statusEl.textContent = `Falta activar el formulario: revisá ${CONTACT_EMAIL} (y Spam) y hacé clic en "Activate Form" en el correo de FormSubmit.`;
-          }
-        } else if (!res.ok || (data.success !== 'true' && data.success !== true)) {
-          console.error('FormSubmit background error:', res.status, data);
+    let tokenConsumed = false;
+    try {
+      let turnstileToken = '';
+      if (turnstileState.enabled) {
+        turnstileToken = await waitForTurnstileToken('contact', 4000);
+        if (!turnstileToken) {
+          setStatus('loading', t('form_verify_pending'));
+          return;
         }
-      })
-      .catch((err) => {
-        console.error('Contact form background error:', err);
+      }
+
+      tokenConsumed = true;
+      const result = await submitToSecureApi({
+        tipo: 'mensaje',
+        _honey: '',
+        turnstileToken,
+        nombre: name,
+        email,
+        empresa: company,
+        mensaje: message,
+        idioma: currentLang.toUpperCase()
       });
 
-    // 2. Respuesta inmediata al cliente (sin hacerlo esperar los 3-5s del servidor de correo)
-    form.reset();
-    if (statusEl) {
-      statusEl.hidden = false;
-      statusEl.className = 'form-status-msg is-success';
-      statusEl.textContent = t('contact_alert');
-    }
-
-    // Breve bloqueo de 1.5s solo para evitar doble clic accidental
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      setTimeout(() => {
-        submitBtn.disabled = false;
-      }, 1500);
+      if (result.ok) {
+        form.reset();
+        setStatus('success', t('contact_alert'));
+      } else if (result.status === 429) {
+        setStatus('error', t('form_rate_limit'));
+      } else if (result.status === 403 && result.data?.error === 'captcha_failed') {
+        setStatus('loading', t('form_verify_pending'));
+      } else {
+        setStatus('error', t('contact_error'));
+      }
+    } catch {
+      setStatus('error', t('contact_error'));
+    } finally {
+      if (turnstileState.enabled && tokenConsumed) {
+        resetTurnstile('contact');
+      }
+      if (submitBtn) {
+        setTimeout(() => {
+          submitBtn.disabled = false;
+        }, 1200);
+      }
     }
   });
 }

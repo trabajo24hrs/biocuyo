@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>BioCuyo Exportaciones S.A.S. | Ajo, Cebolla y Zanahoria Pr&eacute;mium &bull; Valle de Uco, Mendoza</title>
   <meta name="description"
     content="BioCuyo Exportaciones S.A.S. &mdash; Nuestro legado al mundo desde el Valle de Uco. Exportamos m&aacute;s de 360.000 cajas de ajo fresco premium al a&ntilde;o, con semilla gen&eacute;tica propia, trazabilidad integral y log&iacute;stica internacional directa.">
@@ -26,9 +27,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
-
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/biocuyo.css?v=4.1">
+  <link rel="stylesheet" href="assets/css/biocuyo.css?v=5.0">
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
@@ -539,7 +539,8 @@
               <table class="variety-specs-table">
                 <tr>
                   <td data-i18n="spec_lbl_dest">Destino Principal:</td>
-                  <td data-i18n="var3_dest">Nacional / Industria local (con potencial de exportaci&oacute;n a Brasil)</td>
+                  <td data-i18n="var3_dest">Nacional / Industria local (con potencial de exportaci&oacute;n a Brasil)
+                  </td>
                 </tr>
               </table>
               <a href="#contacto" class="btn btn-primary btn-sm" data-i18n="btn_contact_spec">Consultar
@@ -613,7 +614,8 @@
             <!-- Ensayos El Cepillo + Programa Zanahoria -->
             <div class="varietal-card">
               <div class="varietal-card-top">
-                <span class="varietal-badge varietal-badge-green" data-i18n="prog_c3_badge">ENSAYOS &laquo;EL CEPILLO&raquo; &amp; ZANAHORIA</span>
+                <span class="varietal-badge varietal-badge-green" data-i18n="prog_c3_badge">ENSAYOS &laquo;EL
+                  CEPILLO&raquo; &amp; ZANAHORIA</span>
                 <span class="varietal-origin">Finca Pettina</span>
               </div>
               <p class="varietal-desc" data-i18n="prog_c3_desc">
@@ -1098,8 +1100,8 @@
             <figcaption data-i18n="gal_cap8">Uniformidad de calibre y color</figcaption>
           </figure>
           <figure class="gallery-item">
-            <img src="assets/images/hero-valle-uco.jpg"
-              alt="Atardecer sobre la Cordillera de los Andes y campos de ajo" loading="lazy">
+            <img src="assets/images/hero-valle-uco.jpg" alt="Atardecer sobre la Cordillera de los Andes y campos de ajo"
+              loading="lazy">
             <figcaption data-i18n="gal_cap9">Valle de Uco, Mendoza &mdash; Origen</figcaption>
           </figure>
         </div>
@@ -1145,6 +1147,7 @@
 
         <div class="quotation-card">
           <form id="comexCalcForm" novalidate>
+            <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="quote-section-heading" data-i18n="calc_block_load">Configuraci&oacute;n del Embarque</div>
             <div class="quotation-form-grid">
               <div class="form-group">
@@ -1185,7 +1188,7 @@
 
               <div class="form-group span-2" id="calcPortGroup" hidden>
                 <label class="form-label" for="calcPort" data-i18n="calc_lbl_port">Puerto de Destino *</label>
-                <input type="text" class="form-control" id="calcPort"
+                <input type="text" class="form-control" id="calcPort" maxlength="120"
                   placeholder="Escriba el puerto de destino (ej. Santos, Rotterdam, Manzanillo)"
                   data-i18n-ph="calc_ph_port">
               </div>
@@ -1196,19 +1199,18 @@
             </div>
             <div class="quotation-form-grid">
               <div class="form-group">
-                <label class="form-label" for="calcTemp" data-i18n="reefer_temp_lbl">Temperatura en Tr&aacute;nsito:</label>
-                <input type="text" class="form-control" id="calcTemp" placeholder="ej. -2 °C o -3 °C"
+                <label class="form-label" for="calcTemp" data-i18n="reefer_temp_lbl">Temperatura en
+                  Tr&aacute;nsito:</label>
+                <input type="text" class="form-control" id="calcTemp" maxlength="40" placeholder="ej. -2 °C o -3 °C"
                   data-i18n-ph="reefer_ph_temp">
               </div>
               <div class="form-group">
                 <label class="form-label" for="calcHum" data-i18n="reefer_hum_lbl">Humedad Relativa:</label>
-                <input type="text" class="form-control" id="calcHum" placeholder="ej. 60%"
-                  data-i18n-ph="reefer_ph_hum">
+                <input type="text" class="form-control" id="calcHum" maxlength="40" placeholder="ej. 60%" data-i18n-ph="reefer_ph_hum">
               </div>
               <div class="form-group">
                 <label class="form-label" for="calcAir" data-i18n="reefer_air_lbl">Renovaci&oacute;n de Aire:</label>
-                <input type="text" class="form-control" id="calcAir" placeholder="ej. 25"
-                  data-i18n-ph="reefer_ph_air">
+                <input type="text" class="form-control" id="calcAir" maxlength="40" placeholder="ej. 25" data-i18n-ph="reefer_ph_air">
               </div>
             </div>
 
@@ -1217,24 +1219,24 @@
               <div class="form-group">
                 <label class="form-label" for="calcCompany" data-i18n="calc_lbl_company">Nombre de la Empresa
                   Importadora *</label>
-                <input type="text" class="form-control" id="calcCompany" required autocomplete="organization"
+                <input type="text" class="form-control" id="calcCompany" maxlength="120" required autocomplete="organization"
                   placeholder="Ej: Importadora del Sur S.A." data-i18n-ph="calc_ph_company">
               </div>
               <div class="form-group">
                 <label class="form-label" for="calcContact" data-i18n="calc_lbl_contact">Referente Comercial (Nombre y
                   Apellido) *</label>
-                <input type="text" class="form-control" id="calcContact" required autocomplete="name"
+                <input type="text" class="form-control" id="calcContact" maxlength="120" required autocomplete="name"
                   placeholder="Ej: Juan P&eacute;rez" data-i18n-ph="calc_ph_contact">
               </div>
               <div class="form-group">
                 <label class="form-label" for="calcEmail" data-i18n="calc_lbl_email">Email *</label>
-                <input type="email" class="form-control" id="calcEmail" required autocomplete="email"
+                <input type="email" class="form-control" id="calcEmail" maxlength="120" required autocomplete="email"
                   placeholder="correo@empresa.com" data-i18n-ph="calc_ph_email">
               </div>
               <div class="form-group">
                 <label class="form-label" for="calcPhone" data-i18n="calc_lbl_phone">Tel&eacute;fono de Contacto
                   *</label>
-                <input type="tel" class="form-control" id="calcPhone" required autocomplete="tel"
+                <input type="tel" class="form-control" id="calcPhone" maxlength="40" required autocomplete="tel"
                   placeholder="+55 11 99999-9999" data-i18n-ph="calc_ph_phone">
               </div>
             </div>
@@ -1255,6 +1257,8 @@
               </div>
             </div>
 
+            <div class="turnstile-slot" id="quoteTurnstile"></div>
+
             <div style="text-align: center;">
               <button type="submit" id="calcQuoteBtn" class="btn btn-gold">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1264,6 +1268,7 @@
                 </svg>
                 <span data-i18n="calc_btn_whatsapp">Solicitar Cotizaci&oacute;n Formal por WhatsApp Comex</span>
               </button>
+              <div class="form-status-msg" id="calcStatus" role="status" aria-live="polite" hidden></div>
             </div>
           </form>
         </div>
@@ -1305,7 +1310,8 @@
                 <strong data-i18n="contact_lbl_tel">Tel&eacute;fonos / WhatsApp Comex:</strong><br>
                 <a href="tel:+542622506118" class="contact-inline-link">+54 2622 50 6118</a> /
                 <a href="tel:+542622679626" class="contact-inline-link">+54 2622 67 9626</a>
-                <span class="contact-lang-note" data-i18n="contact_val_tel_note">(Atenci&oacute;n en ES / EN / PT)</span>
+                <span class="contact-lang-note" data-i18n="contact_val_tel_note">(Atenci&oacute;n en ES / EN /
+                  PT)</span>
               </div>
             </div>
 
@@ -1334,16 +1340,17 @@
             </h3>
             <form id="contactForm">
               <div class="contact-form-inner">
-                <input type="text" name="_honey" style="display: none;" tabindex="-1" autocomplete="off">
-                <input type="text" name="name" id="contactName" class="form-control"
+                <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="text" name="name" id="contactName" class="form-control" maxlength="120"
                   placeholder="Nombre completo / Cargo" data-i18n-ph="contact_ph_name" required>
-                <input type="email" name="email" id="contactEmail" class="form-control"
+                <input type="email" name="email" id="contactEmail" class="form-control" maxlength="120"
                   placeholder="Correo electr&oacute;nico corporativo" data-i18n-ph="contact_ph_mail" required>
-                <input type="text" name="company" id="contactCompany" class="form-control"
+                <input type="text" name="company" id="contactCompany" class="form-control" maxlength="120"
                   placeholder="Empresa y Pa&iacute;s de destino" data-i18n-ph="contact_ph_comp" required>
-                <textarea name="message" id="contactMessage" class="form-control" rows="4"
+                <textarea name="message" id="contactMessage" class="form-control" rows="4" maxlength="2000"
                   placeholder="Especifique requerimiento de producto, calibres y volumen de inter&eacute;s..."
                   data-i18n-ph="contact_ph_msg" required></textarea>
+                <div class="turnstile-slot" id="contactTurnstile"></div>
                 <button type="submit" id="contactSubmitBtn" class="btn btn-primary btn-submit-contact"
                   data-i18n="contact_btn_send">
                   Enviar Mensaje a Comercio Exterior
@@ -1470,7 +1477,7 @@
   </a>
 
   <!-- Scripts -->
-  <script src="assets/js/biocuyo.js?v=4.1"></script>
+  <script src="assets/js/biocuyo.js?v=5.0"></script>
 </body>
 
 </html>
