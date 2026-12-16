@@ -53,7 +53,7 @@ function loadTurnstileScript() {
 
 function renderTurnstileWidgets() {
   if (!window.turnstile || !turnstileState.siteKey) return;
-  const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const theme = 'light';
 
   const slots = [
     { key: 'quote', el: document.getElementById('quoteTurnstile') },
@@ -132,8 +132,8 @@ async function submitToSecureApi(payload, options = {}) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initTheme();
   initNavigation();
+  initScrollReveals();
   initTurnstile();
   initComexCalculator();
   initProductQuickSelect();
@@ -144,42 +144,37 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   1. THEME SWITCHER (Dark / Light Mode)
+   1. ENKO SCROLL REVEALS
    ========================================================================== */
-function initTheme() {
-  const toggleBtn = document.getElementById('themeToggleBtn');
-  const html = document.documentElement;
+function initScrollReveals() {
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if (!revealEls.length) return;
 
-  const savedTheme = localStorage.getItem('biocuyo_theme') || 'dark';
-  html.setAttribute('data-theme', savedTheme);
-  updateThemeIcon(savedTheme);
+  if (!('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
 
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      const current = html.getAttribute('data-theme') || 'dark';
-      const nextTheme = current === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', nextTheme);
-      localStorage.setItem('biocuyo_theme', nextTheme);
-      updateThemeIcon(nextTheme);
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = parseInt(entry.target.getAttribute('data-delay') || '0', 10);
+        setTimeout(() => entry.target.classList.add('is-visible'), delay);
+        obs.unobserve(entry.target);
+      }
     });
-  }
-}
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
 
-function updateThemeIcon(theme) {
-  const icon = document.getElementById('themeIcon');
-  if (!icon) return;
-  if (theme === 'dark') {
-    icon.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
-  } else {
-    icon.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
-  }
+  revealEls.forEach(el => observer.observe(el));
 }
 
 /* ==========================================================================
-   2. NAVIGATION & MOBILE DRAWER
+   2. NAVIGATION, SCROLL PROGRESS, PARALLAX & ENKO FULLSCREEN MENU
    ========================================================================== */
 function initNavigation() {
   const header = document.querySelector('.site-header');
+  const progressBar = document.getElementById('scrollProgressBar');
+  const heroImg = document.getElementById('heroParallaxImg');
   const mobileToggle = document.getElementById('mobileToggleBtn');
   const drawer = document.getElementById('mobileDrawer');
   const backdrop = document.getElementById('drawerBackdrop');
@@ -195,11 +190,21 @@ function initNavigation() {
 
   function updateOnScroll() {
     const y = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+
     header?.classList.toggle('scrolled', y > 40);
     backToTopBtn?.classList.toggle('visible', y > 450);
 
+    if (progressBar && docH > 0) {
+      progressBar.style.width = `${Math.min((y / docH) * 100, 100)}%`;
+    }
+
+    if (heroImg && y < window.innerHeight * 1.2) {
+      heroImg.style.transform = `translate3d(0, ${y * 0.14}px, 0)`;
+    }
+
     // Highlight active section in sticky navbar
-    const scrollPos = y + 140;
+    const scrollPos = y + 150;
     let activeLink = sections[0]?.link;
     for (const item of sections) {
       if (item.el.offsetTop <= scrollPos) {
@@ -218,19 +223,32 @@ function initNavigation() {
 
   function openDrawer() {
     drawer?.classList.add('open');
+    drawer?.setAttribute('aria-hidden', 'false');
+    mobileToggle?.setAttribute('aria-expanded', 'true');
     backdrop?.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
 
   function closeDrawer() {
     drawer?.classList.remove('open');
+    drawer?.setAttribute('aria-hidden', 'true');
+    mobileToggle?.setAttribute('aria-expanded', 'false');
     backdrop?.classList.remove('active');
     document.body.style.overflow = '';
   }
 
-  mobileToggle?.addEventListener('click', openDrawer);
+  mobileToggle?.addEventListener('click', () => {
+    if (drawer?.classList.contains('open')) {
+      closeDrawer();
+    } else {
+      openDrawer();
+    }
+  });
   closeBtn?.addEventListener('click', closeDrawer);
   backdrop?.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer?.classList.contains('open')) closeDrawer();
+  });
 
   navLinks.forEach(link => {
     link.addEventListener('click', () => {
@@ -1416,12 +1434,19 @@ function initGalleryLightbox() {
     const thumb = item.querySelector('img');
     const figcap = item.querySelector('figcaption');
     if (!thumb) return;
-    item.addEventListener('click', () => {
+    const openItem = () => {
       img.src = thumb.src;
       img.alt = thumb.alt;
       if (caption) caption.textContent = figcap?.textContent || thumb.alt || '';
       box.hidden = false;
       document.body.style.overflow = 'hidden';
+    };
+    item.addEventListener('click', openItem);
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openItem();
+      }
     });
   });
 
