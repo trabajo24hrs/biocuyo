@@ -21,7 +21,7 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/biocuyo-logo.png">
 
-  <!-- Enko-inspired Clean Modern Typography: DM Sans (Optical) + IBM Plex Mono -->
+  <!-- Typography: DM Sans (Optical) + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -29,7 +29,7 @@
     rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/biocuyo.css?v=6.0">
+  <link rel="stylesheet" href="assets/css/biocuyo.css?v=7.0">
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
@@ -66,12 +66,49 @@
   </script>
 </head>
 
-<body>
+<body class="cinema-loading">
 
-  <!-- Reading Progress Hairline -->
+  <!-- ========================================================================
+       00. CINEMA OPENING CURTAIN (FILM REEL INTRO)
+       ======================================================================== -->
+  <div class="cinema-preloader" id="cinemaPreloader" aria-hidden="true">
+    <div class="cinema-preloader-top">
+      <span class="mono-label">BIOCUYO EXPORTACIONES S.A.S.</span>
+      <span class="mono-label">VALLE DE UCO · MENDOZA · ARGENTINA</span>
+    </div>
+    <div class="cinema-preloader-core">
+      <img src="assets/images/biocuyo-logo.png" alt="BioCuyo" class="cinema-preloader-logo">
+      <div class="cinema-scrubber-bar">
+        <div class="cinema-scrubber-fill" id="preloaderFill"></div>
+      </div>
+      <div class="cinema-preloader-caption">
+        <span class="mono-label">REEL 01 · ORIGEN Y EXPORTACIÓN</span>
+        <span class="cinema-timecode" id="preloaderTimecode">00:00</span>
+      </div>
+    </div>
+    <div class="cinema-preloader-bottom">
+      <span class="mono-label">33°35'S · 69°08'W</span>
+      <span class="mono-label">GLOBALG.A.P. CERTIFIED</span>
+    </div>
+  </div>
+
+  <!-- Top Cinema Timeline Scrubber -->
   <div class="scroll-progress-track" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
   </div>
+
+  <!-- Right-Side Minimal Film Chapter Timeline HUD (Desktop) -->
+  <nav class="cinema-chapter-rail" id="cinemaChapterRail" aria-label="Capítulos de navegación">
+    <a href="#inicio" class="chapter-dot active" data-chapter="01" data-title="Inicio"><span class="chapter-label">01 Inicio</span></a>
+    <a href="#integracion" class="chapter-dot" data-chapter="02" data-title="Legado"><span class="chapter-label">02 Legado</span></a>
+    <a href="#valle-uco" class="chapter-dot" data-chapter="03" data-title="Terruño"><span class="chapter-label">03 Terruño</span></a>
+    <a href="#variedades" class="chapter-dot" data-chapter="04" data-title="Productos"><span class="chapter-label">04 Productos</span></a>
+    <a href="#infraestructura" class="chapter-dot" data-chapter="05" data-title="Genética"><span class="chapter-label">05 Genética</span></a>
+    <a href="#logistica" class="chapter-dot" data-chapter="06" data-title="Logística"><span class="chapter-label">06 Logística</span></a>
+    <a href="#calendario" class="chapter-dot" data-chapter="07" data-title="Calendario"><span class="chapter-label">07 Calendario</span></a>
+    <a href="#galeria" class="chapter-dot" data-chapter="08" data-title="Galería"><span class="chapter-label">08 Reel</span></a>
+    <a href="#cotizador" class="chapter-dot" data-chapter="09" data-title="Cotizar"><span class="chapter-label">09 Cotizar</span></a>
+  </nav>
 
   <!-- ========================================================================
        1. ENKO-STYLE MINIMALIST PERSISTENT NAVIGATION + FULLSCREEN MENU TRIGGER
@@ -80,10 +117,10 @@
     <div class="container nav-wrapper">
       <a href="#inicio" class="brand-logo-wrap" aria-label="BioCuyo Exportaciones Inicio">
         <img src="assets/images/biocuyo-logo.png" alt="BioCuyo Exportaciones SAS" class="brand-logo-img logo-on-hero">
-        <img src="assets/images/biocuyo-logo-dark.png" alt="BioCuyo Exportaciones SAS" class="brand-logo-img logo-on-light">
+        <img src="assets/images/biocuyo-logo-dark.png" alt="BioCuyo Exportaciones SAS"
+          class="brand-logo-img logo-on-light">
       </a>
 
-      <!-- Clean Spacious Desktop Nav -->
       <nav class="nav-menu" id="desktopNav" aria-label="Navegación principal">
         <a href="#integracion" data-i18n="nav_about">Nosotros</a>
         <a href="#variedades" data-i18n="nav_varieties">Productos</a>
@@ -94,7 +131,6 @@
         <a href="#contacto" data-i18n="nav_contact">Contacto</a>
       </nav>
 
-      <!-- Right Controls: Language + Primary Green CTA + Signature Enko MENU Trigger -->
       <div class="header-actions">
         <div class="lang-selector" aria-label="Seleccionar idioma">
           <button type="button" class="lang-btn active" data-lang="es" title="Español">ES</button>
@@ -125,8 +161,10 @@
       <div class="enko-overlay-top">
         <div class="overlay-ecosystem-pills">
           <span class="mono-label" data-i18n="top_group_label">Grupo Pettina Agroexportador:</span>
-          <a href="#inicio" class="overlay-eco-link is-current" data-i18n="top_link_biocuyo"><strong>BioCuyo Exportaciones S.A.S.</strong> (Comex)</a>
-          <a href="../agropetina/index.html" class="overlay-eco-link" data-i18n="top_link_agro">Agropettina S.A.S. (Producción en Origen)</a>
+          <a href="#inicio" class="overlay-eco-link is-current" data-i18n="top_link_biocuyo"><strong>BioCuyo
+              Exportaciones S.A.S.</strong> (Comex)</a>
+          <a href="../agropetina/index.html" class="overlay-eco-link" data-i18n="top_link_agro">Agropettina S.A.S.
+            (Producción en Origen)</a>
         </div>
         <button type="button" class="overlay-close-btn" id="drawerCloseBtn" aria-label="Cerrar menú">
           <span>CLOSE</span>
@@ -137,12 +175,18 @@
       <div class="enko-overlay-grid">
         <ul class="drawer-links">
           <li><a href="#inicio"><span class="mono-idx">01</span><span data-i18n="nav_home">Inicio</span></a></li>
-          <li><a href="#integracion"><span class="mono-idx">02</span><span data-i18n="nav_about">Nosotros</span></a></li>
-          <li><a href="#valle-uco"><span class="mono-idx">03</span><span data-i18n="nav_valley">Valle de Uco</span></a></li>
-          <li><a href="#variedades"><span class="mono-idx">04</span><span data-i18n="nav_varieties">Productos</span></a></li>
-          <li><a href="#infraestructura"><span class="mono-idx">05</span><span data-i18n="nav_facilities">Plantas &amp; Semilla</span></a></li>
-          <li><a href="#logistica"><span class="mono-idx">06</span><span data-i18n="nav_logistics">Logística</span></a></li>
-          <li><a href="#calendario"><span class="mono-idx">07</span><span data-i18n="nav_calendar">Calendario</span></a></li>
+          <li><a href="#integracion"><span class="mono-idx">02</span><span data-i18n="nav_about">Nosotros</span></a>
+          </li>
+          <li><a href="#valle-uco"><span class="mono-idx">03</span><span data-i18n="nav_valley">Valle de Uco</span></a>
+          </li>
+          <li><a href="#variedades"><span class="mono-idx">04</span><span data-i18n="nav_varieties">Productos</span></a>
+          </li>
+          <li><a href="#infraestructura"><span class="mono-idx">05</span><span data-i18n="nav_facilities">Plantas &amp;
+                Semilla</span></a></li>
+          <li><a href="#logistica"><span class="mono-idx">06</span><span data-i18n="nav_logistics">Logística</span></a>
+          </li>
+          <li><a href="#calendario"><span class="mono-idx">07</span><span data-i18n="nav_calendar">Calendario</span></a>
+          </li>
           <li><a href="#galeria"><span class="mono-idx">08</span><span data-i18n="nav_gallery">Galería</span></a></li>
           <li><a href="#cotizador"><span class="mono-idx">09</span><span data-i18n="nav_quote">Cotizador</span></a></li>
           <li><a href="#contacto"><span class="mono-idx">10</span><span data-i18n="nav_contact">Contacto</span></a></li>
@@ -160,7 +204,8 @@
 
           <div class="overlay-info-card">
             <span class="mono-label accent-mint">ORIGEN &amp; SEDE</span>
-            <p data-i18n="contact_val_loc">La Argentina 1309, Tunuyán — Valle de Uco (Tunuyán &amp; San Carlos), Mendoza, Argentina.</p>
+            <p data-i18n="contact_val_loc">La Argentina 1309, Tunuyán — Valle de Uco (Tunuyán &amp; San Carlos),
+              Mendoza, Argentina.</p>
             <a href="mailto:sales@biocuyo.company" class="overlay-contact-link">sales@biocuyo.company</a>
             <a href="tel:+542622506118" class="overlay-contact-link">+54 2622 50 6118</a>
           </div>
@@ -181,92 +226,86 @@
 
   <main>
     <!-- ========================================================================
-         2. HERO — ENKO DAYLIGHT LANDSCAPE & MONUMENTAL MISSION STATEMENT
+         SCENE 01 — PINNED CINEMATIC HERO (CAMERA DOLLY-IN + TITLE CARDS)
          ======================================================================== -->
-    <section class="hero-enko" id="inicio">
-      <div class="hero-media-wrap" aria-hidden="true">
-        <img
-          src="assets/images/hero-valle-uco.jpg"
-          alt="Cultivo de ajo frente a la Cordillera de los Andes, Valle de Uco, Mendoza"
-          class="hero-bg-img"
-          id="heroParallaxImg"
-        >
-        <div class="hero-scrim"></div>
-      </div>
-
-      <div class="container hero-stage">
-        <div class="hero-top-meta" data-reveal>
-          <span class="hero-pill">
-            <span class="pulse-dot"></span>
-            <span data-i18n="hero_eyebrow">Mendoza • Argentina</span>
-          </span>
-          <a href="../agropetina/index.html" class="hero-sister-pill" title="Ir a Agropettina - Producción en Origen">
-            <span data-i18n="top_link_agro">Agropettina S.A.S. (Producción en Origen)</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+    <section class="hero-cinema-track" id="inicio">
+      <div class="hero-cinema-sticky" id="heroCinemaSticky">
+        <div class="hero-media-frame" id="heroMediaFrame">
+          <img
+            src="assets/images/hero-valle-uco.jpg"
+            alt="Cultivo de ajo frente a la Cordillera de los Andes, Valle de Uco, Mendoza"
+            class="hero-bg-img"
+            id="heroParallaxImg"
+          >
+          <div class="hero-scrim" id="heroScrim"></div>
         </div>
 
-        <div class="hero-copy-block">
-          <h1 class="hero-headline" data-reveal data-delay="80">
-            <span data-i18n="hero_headline">Nuestro legado al mundo desde el Valle de Uco</span>
-          </h1>
+        <!-- Act 1: Opening Title Sequence -->
+        <div class="container hero-stage" id="heroActOne">
+          <div class="hero-top-meta">
+            <span class="hero-pill">
+              <span class="pulse-dot"></span>
+              <span data-i18n="hero_eyebrow">Mendoza • Argentina</span>
+            </span>
+            <a href="../agropetina/index.html" class="hero-sister-pill" title="Ir a Agropettina - Producción en Origen">
+              <span data-i18n="top_link_agro">Agropettina S.A.S. (Producción en Origen)</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
 
-          <div class="hero-subrow" data-reveal data-delay="160">
-            <p class="hero-lead" data-i18n="hero_lead">
-              Exportamos más de <strong>360.000 cajas de ajo fresco premium al año</strong>, trazabilidad integral de origen, calidad en empaque y logística internacional directa.
-            </p>
+          <div class="hero-copy-block">
+            <h1 class="hero-headline">
+              <span data-i18n="hero_headline">Nuestro legado al mundo desde el Valle de Uco</span>
+            </h1>
 
-            <div class="hero-cta-cluster">
-              <div class="hero-cta-group">
-                <a href="#cotizador" class="btn btn-enko">
-                  <span data-i18n="hero_btn_quote">Cotizar FCA / FOB / CIF</span>
-                  <span class="btn-arrow" aria-hidden="true">→</span>
-                </a>
-                <a href="#logistica" class="btn btn-glass-light">
-                  <span data-i18n="hero_btn_specs">Ver Ficha Logística</span>
+            <div class="hero-subrow">
+              <p class="hero-lead" data-i18n="hero_lead">
+                Exportamos más de <strong>360.000 cajas de ajo fresco premium al año</strong>, trazabilidad integral de origen, calidad en empaque y logística internacional directa.
+              </p>
+
+              <div class="hero-cta-cluster">
+                <div class="hero-cta-group">
+                  <a href="#cotizador" class="btn btn-enko">
+                    <span data-i18n="hero_btn_quote">Cotizar FCA / FOB / CIF</span>
+                    <span class="btn-arrow" aria-hidden="true">→</span>
+                  </a>
+                  <a href="#logistica" class="btn btn-glass-light">
+                    <span data-i18n="hero_btn_specs">Ver Ficha Logística</span>
+                  </a>
+                </div>
+
+                <a href="#integracion" class="hero-scroll-cue" aria-label="Desplazar hacia abajo">
+                  <span class="mono-label">PLAY · SCROLL</span>
+                  <span class="scroll-cue-line"></span>
                 </a>
               </div>
-
-              <a href="#integracion" class="hero-scroll-cue" aria-label="Desplazar hacia abajo">
-                <span class="mono-label">SCROLL</span>
-                <span class="scroll-cue-line"></span>
-              </a>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Crisp Pure-White Anchored Metrics Strip (Seamless entry into white canvas) -->
-      <div class="hero-metrics-dock">
-        <div class="container">
-          <div class="hero-metrics-grid">
-            <div class="metric-cell">
+        <!-- Act 2: Documentary Scale Overlay (fades in as camera pushes through the mountains) -->
+        <div class="container hero-act-two" id="heroActTwo">
+          <span class="enko-tag on-dark">ESCALA EXPORTADORA · VALLE DE UCO</span>
+          <div class="hero-cinema-metrics">
+            <div class="cinema-metric-item">
               <span class="mono-idx">01</span>
-              <div class="metric-number">
-                <span class="counter" data-target="360000" data-prefix="+">+360.000</span>
-              </div>
-              <div class="metric-label" data-i18n="stat_kg">Cajas al Año</div>
+              <div class="cinema-metric-num"><span class="counter" data-target="360000" data-prefix="+">+360.000</span></div>
+              <div class="cinema-metric-lbl" data-i18n="stat_kg">Cajas al Año</div>
             </div>
-            <div class="metric-cell">
+            <div class="cinema-metric-item">
               <span class="mono-idx">02</span>
-              <div class="metric-number">
-                <span class="counter" data-target="350">350</span>
-              </div>
-              <div class="metric-label" data-i18n="stat_ha">Hectáreas Propias</div>
+              <div class="cinema-metric-num"><span class="counter" data-target="350">350</span></div>
+              <div class="cinema-metric-lbl" data-i18n="stat_ha">Hectáreas Propias</div>
             </div>
-            <div class="metric-cell">
+            <div class="cinema-metric-item">
               <span class="mono-idx">03</span>
-              <div class="metric-number">
-                <span class="counter" data-target="35" data-prefix="+">+35</span>
-              </div>
-              <div class="metric-label" data-i18n="stat_years_label">Años de Trayectoria</div>
+              <div class="cinema-metric-num"><span class="counter" data-target="35" data-prefix="+">+35</span></div>
+              <div class="cinema-metric-lbl" data-i18n="stat_years_label">Años de Trayectoria</div>
             </div>
-            <div class="metric-cell">
+            <div class="cinema-metric-item">
               <span class="mono-idx">04</span>
-              <div class="metric-number">
-                <span class="counter" data-target="100">100</span><span class="metric-unit">%</span>
-              </div>
-              <div class="metric-label" data-i18n="stat_virus">Semilla Genética Propia</div>
+              <div class="cinema-metric-num"><span class="counter" data-target="100">100</span><span class="metric-unit">%</span></div>
+              <div class="cinema-metric-lbl" data-i18n="stat_virus">Semilla Genética Propia</div>
             </div>
           </div>
         </div>
@@ -274,13 +313,12 @@
     </section>
 
     <!-- ========================================================================
-         3. VERTICAL INTEGRATION, STORY & GLOBALG.A.P. (PURE WHITE #FFFFFF)
+         SCENE 02 — WORD-BY-WORD SCRUBBED MANIFESTO + STORY & GLOBALG.A.P.
          ======================================================================== -->
-    <section class="section-enko surface-white" id="integracion">
+    <section class="section-enko surface-white scene-sheet" id="integracion">
       <div class="container">
-        <!-- Giant Enko-style Mission Statement -->
-        <div class="mission-split" data-reveal>
-          <div class="mission-eyebrow-col">
+        <div class="mission-split">
+          <div class="mission-eyebrow-col" data-reveal>
             <span class="enko-tag" data-i18n="synergy_badge">Integración Vertical Agroindustrial</span>
             <div class="synergy-partners-clean">
               <span>Agropettina</span>
@@ -290,22 +328,23 @@
           </div>
 
           <div class="mission-copy-col">
-            <h2 class="mission-display" data-i18n="synergy_title">
+            <h2 class="mission-display scrub-words" data-scrub-words data-i18n="synergy_title">
               Finca Propia (Agropettina) + Exportación Directa (BioCuyo)
             </h2>
-            <p class="mission-body" data-i18n="synergy_desc">
-              Sin intermediarios. Nuestra firma productora <strong>Agropettina S.A.S.</strong> cultiva 350 hectáreas en los mejores suelos del Valle de Uco, y <strong>BioCuyo Exportaciones S.A.S.</strong> gestiona el comercio exterior, la trazabilidad fitosanitaria y el despacho directo a los principales mercados del mundo.
+            <p class="mission-body" data-reveal data-i18n="synergy_desc">
+              Sin intermediarios. Nuestra firma productora <strong>Agropettina S.A.S.</strong> cultiva 350 hectáreas en
+              los mejores suelos del Valle de Uco, y <strong>BioCuyo Exportaciones S.A.S.</strong> gestiona el comercio
+              exterior, la trazabilidad fitosanitaria y el despacho directo a los principales mercados del mundo.
             </p>
-            <a href="../agropetina/index.html" class="link-editorial">
+            <a href="../agropetina/index.html" class="link-editorial" data-reveal data-delay="90">
               <span data-i18n="synergy_btn">Visitar Web de Agropettina</span>
               <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
 
-        <!-- Historia + GLOBALG.A.P. Architectural 2-Up Modules -->
         <div class="story-cert-grid">
-          <article class="enko-module module-mist" data-reveal>
+          <article class="enko-module module-mist" data-parallax-speed="-0.06" data-reveal>
             <div class="module-meta-row">
               <span class="mono-idx">01 / LEGADO</span>
               <span class="enko-tag-subtle" data-i18n="story_pre">Nuestra Historia • Desde 2018</span>
@@ -315,12 +354,15 @@
               Fundada en 2018 por la familia Pettina, construimos sobre años de notable crecimiento y dedicación.
             </p>
             <p class="module-text" data-i18n="story_p2">
-              Hemos asumido la responsabilidad de mantener los rigurosos estándares que siempre nos han caracterizado: garantizar una calidad superior de nuestros productos, brindar excelencia en nuestros servicios de exportación y construir relaciones significativas y duraderas con cada uno de nuestros clientes.
+              Hemos asumido la responsabilidad de mantener los rigurosos estándares que siempre nos han caracterizado:
+              garantizar una calidad superior de nuestros productos, brindar excelencia en nuestros servicios de
+              exportación y construir relaciones significativas y duraderas con cada uno de nuestros clientes.
             </p>
             <div class="story-motto" data-i18n="story_motto">«Cultivado con pasión, exportado con dedicación».</div>
           </article>
 
-          <article class="enko-module module-cert" data-reveal data-delay="100">
+          <article class="enko-module module-cert" data-parallax-speed="0.06" data-reveal data-delay="120">
+            <div class="module-top-laser"></div>
             <div class="module-meta-row">
               <span class="mono-idx">02 / INOCUIDAD</span>
               <span class="enko-tag-subtle" data-i18n="cert_pre">Certificación Internacional</span>
@@ -334,14 +376,17 @@
               </div>
               <div>
                 <h3 class="module-title" style="margin-bottom: 0.15rem;">GLOBALG.A.P.</h3>
-                <div class="cert-subtitle" data-i18n="cert_sub">La Alianza Global para las Buenas Prácticas Agrícolas</div>
+                <div class="cert-subtitle" data-i18n="cert_sub">La Alianza Global para las Buenas Prácticas Agrícolas
+                </div>
               </div>
             </div>
             <p class="module-text" data-i18n="cert_p1">
-              Desde nuestro ingreso a los mercados internacionales, nuestra prioridad ha sido garantizar que nuestros productos sean seguros, sostenibles y aptos para el consumo humano.
+              Desde nuestro ingreso a los mercados internacionales, nuestra prioridad ha sido garantizar que nuestros
+              productos sean seguros, sostenibles y aptos para el consumo humano.
             </p>
             <p class="module-text" style="margin-bottom: 0;" data-i18n="cert_p2">
-              Nuestra certificación <strong>GLOBALG.A.P.</strong> refleja este compromiso inquebrantable con los estándares internacionales de seguridad alimentaria.
+              Nuestra certificación <strong>GLOBALG.A.P.</strong> refleja este compromiso inquebrantable con los
+              estándares internacionales de seguridad alimentaria.
             </p>
           </article>
         </div>
@@ -349,68 +394,73 @@
     </section>
 
     <!-- ========================================================================
-         4. TERROIR — EL VALLE DE UCO (BOTANICAL MIST #F2F7F4)
+         SCENE 03 — PINNED FULL-BLEED TERROIR DOCUMENTARY CROSSFADE (3 ACTS)
          ======================================================================== -->
-    <section class="section-enko surface-mist" id="valle-uco">
-      <div class="container">
-        <div class="section-head-enko" data-reveal>
-          <div>
-            <span class="enko-tag" data-i18n="terroir_pre">Nuestro Terruño</span>
-            <h2 class="section-title" data-i18n="terroir_title">El poder de nuestro terruño: el Valle de Uco</h2>
+    <section class="terroir-cinema-track" id="valle-uco">
+      <div class="terroir-cinema-sticky" id="terroirCinemaSticky">
+        <!-- 3 Full-Bleed Crossfading Camera Plates -->
+        <div class="terroir-plates" aria-hidden="true">
+          <div class="terroir-plate is-active" data-plate="0">
+            <img src="assets/images/valle-uco-cordillera.jpg" alt="Cultivo de ajo al pie de la Cordillera de los Andes en el Valle de Uco">
           </div>
-          <div class="terroir-head-meta">
-            <span class="terroir-pill-green" data-i18n="terroir_badge">Principal región productora de ajo de Argentina</span>
-            <span class="terroir-pill-loc">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              El Cepillo, San Carlos, Mendoza
-            </span>
+          <div class="terroir-plate" data-plate="1">
+            <img src="assets/images/valle-uco-andes.jpg" alt="Cumbres nevadas de los Andes sobre el Valle de Uco">
           </div>
+          <div class="terroir-plate" data-plate="2">
+            <img src="assets/images/valle-uco-campo.jpg" alt="Producción agrícola en el Valle de Uco">
+          </div>
+          <div class="terroir-plate-scrim"></div>
         </div>
 
-        <div class="terroir-enko-grid">
-          <div class="terroir-photo-stack" data-reveal>
-            <figure class="terroir-frame terroir-frame-hero">
-              <img src="assets/images/valle-uco-cordillera.jpg" alt="Cultivo de ajo al pie de la Cordillera de los Andes en el Valle de Uco" loading="lazy">
-            </figure>
-            <div class="terroir-subphotos">
-              <figure class="terroir-frame">
-                <img src="assets/images/valle-uco-andes.jpg" alt="Cumbres nevadas de los Andes sobre el Valle de Uco" loading="lazy">
-              </figure>
-              <figure class="terroir-frame">
-                <img src="assets/images/valle-uco-campo.jpg" alt="Producción agrícola en el Valle de Uco" loading="lazy">
-              </figure>
+        <!-- Overlay Cinema HUD & Synchronized Acts -->
+        <div class="container terroir-cinema-content">
+          <div class="terroir-cinema-head">
+            <div>
+              <span class="enko-tag on-dark" data-i18n="terroir_pre">Nuestro Terruño</span>
+              <h2 class="section-title on-dark" data-i18n="terroir_title">El poder de nuestro terruño: el Valle de Uco</h2>
+            </div>
+            <div class="terroir-cinema-meta">
+              <span class="terroir-pill-on-dark" data-i18n="terroir_badge">Principal región productora de ajo de Argentina</span>
+              <span class="mono-label accent-mint">EL CEPILLO · SAN CARLOS · MENDOZA</span>
             </div>
           </div>
 
-          <div class="terroir-pillars-col" data-reveal data-delay="120">
-            <p class="terroir-intro" data-i18n="terroir_intro">
-              Ubicada a los pies de la Cordillera de los Andes, nuestra producción se desarrolla en el corazón del reconocido Valle de Uco, Mendoza. Esta región excepcional ofrece condiciones naturales únicas que definen directamente la calidad superior de nuestros productos:
+          <div class="terroir-cinema-stage">
+            <p class="terroir-cinema-intro" data-i18n="terroir_intro">
+              Ubicada a los pies de la Cordillera de los Andes, nuestra producción se desarrolla en el corazón del
+              reconocido Valle de Uco, Mendoza. Esta región excepcional ofrece condiciones naturales únicas que definen
+              directamente la calidad superior de nuestros productos:
             </p>
 
-            <ol class="terroir-list">
-              <li class="terroir-item">
-                <span class="terroir-num">01</span>
-                <div>
-                  <h3 class="terroir-item-title" data-i18n="terroir_1_t">Agua pura del deshielo andino</h3>
-                  <p class="terroir-item-desc" data-i18n="terroir_1_d">Agua naturalmente filtrada proveniente de las altas cumbres de los Andes, que garantiza un riego puro y sostenible.</p>
+            <ol class="terroir-acts-grid">
+              <li class="terroir-act-card is-active" data-terroir-act="0">
+                <div class="act-progress-bar"><span></span></div>
+                <div class="act-top-row">
+                  <span class="terroir-act-num">01</span>
+                  <span class="mono-label">ESCENA 01 / 03</span>
                 </div>
+                <h3 class="terroir-item-title" data-i18n="terroir_1_t">Agua pura del deshielo andino</h3>
+                <p class="terroir-item-desc" data-i18n="terroir_1_d">Agua naturalmente filtrada proveniente de las altas cumbres de los Andes, que garantiza un riego puro y sostenible.</p>
               </li>
-              <li class="terroir-item">
-                <span class="terroir-num">02</span>
-                <div>
-                  <h3 class="terroir-item-title" data-i18n="terroir_2_t">Microclima privilegiado</h3>
-                  <p class="terroir-item-desc" data-i18n="terroir_2_d">Más de 300 días de sol al año, acompañados de una notable amplitud térmica, que potencian el sabor, el color y la estructura natural de nuestros productos.</p>
+
+              <li class="terroir-act-card" data-terroir-act="1">
+                <div class="act-progress-bar"><span></span></div>
+                <div class="act-top-row">
+                  <span class="terroir-act-num">02</span>
+                  <span class="mono-label">ESCENA 02 / 03</span>
                 </div>
+                <h3 class="terroir-item-title" data-i18n="terroir_2_t">Microclima privilegiado</h3>
+                <p class="terroir-item-desc" data-i18n="terroir_2_d">Más de 300 días de sol al año, acompañados de una notable amplitud térmica, que potencian el sabor, el color y la estructura natural de nuestros productos.</p>
               </li>
-              <li class="terroir-item">
-                <span class="terroir-num">03</span>
-                <div>
-                  <h3 class="terroir-item-title" data-i18n="terroir_3_t">Excelencia de altura</h3>
-                  <p class="terroir-item-desc" data-i18n="terroir_3_d">Nuestros cultivos se desarrollan a grandes altitudes y se benefician de una intensa radiación ultravioleta y de suelos aluviales con excelente drenaje.</p>
+
+              <li class="terroir-act-card" data-terroir-act="2">
+                <div class="act-progress-bar"><span></span></div>
+                <div class="act-top-row">
+                  <span class="terroir-act-num">03</span>
+                  <span class="mono-label">ESCENA 03 / 03</span>
                 </div>
+                <h3 class="terroir-item-title" data-i18n="terroir_3_t">Excelencia de altura</h3>
+                <p class="terroir-item-desc" data-i18n="terroir_3_d">Nuestros cultivos se desarrollan a grandes altitudes y se benefician de una intensa radiación ultravioleta y de suelos aluviales con excelente drenaje.</p>
               </li>
             </ol>
           </div>
@@ -419,7 +469,7 @@
     </section>
 
     <!-- ========================================================================
-         5. EXPORT PORTFOLIO & VARIETAL PROGRAM (PURE WHITE #FFFFFF)
+         SCENE 04 — EXPORT PORTFOLIO (IRIS CURTAIN REVEALS & KEN BURNS)
          ======================================================================== -->
     <section class="section-enko surface-white" id="variedades">
       <div class="container">
@@ -434,10 +484,10 @@
         </div>
 
         <div class="varieties-grid">
-          <!-- Producto 1: Ajo -->
           <article class="variety-card" data-reveal>
-            <div class="variety-image-box">
-              <img src="assets/images/producto-ajo.jpg" alt="Ajo fresco de exportación - BioCuyo Exportaciones" class="variety-img" loading="lazy">
+            <div class="variety-image-box cinema-curtain" data-curtain>
+              <img src="assets/images/producto-ajo.jpg" alt="Ajo fresco de exportación - BioCuyo Exportaciones"
+                class="variety-img" loading="lazy">
               <span class="variety-tag" data-i18n="var1_badge">Producto Insignia</span>
             </div>
             <div class="variety-body">
@@ -447,7 +497,10 @@
               </div>
               <div class="variety-botanic" data-i18n="var1_botanic">Nuestro producto de excelencia.</div>
               <p class="variety-summary" data-i18n="var1_desc">
-                Potenciado por el clima privilegiado del Valle de Uco, ofrecemos dos variedades emblemáticas para cada necesidad: nuestro <strong>Ajo Spring Violeta</strong>, reconocido por su sabor ligero, equilibrado y exquisito; y nuestro <strong>Ajo Colorado</strong>, que cautiva por su intensidad, picor característico y un color vibrante que enamora.
+                Potenciado por el clima privilegiado del Valle de Uco, ofrecemos dos variedades emblemáticas para cada
+                necesidad: nuestro <strong>Ajo Spring Violeta</strong>, reconocido por su sabor ligero, equilibrado y
+                exquisito; y nuestro <strong>Ajo Colorado</strong>, que cautiva por su intensidad, picor característico
+                y un color vibrante que enamora.
               </p>
               <table class="variety-specs-table">
                 <tr>
@@ -470,10 +523,10 @@
             </div>
           </article>
 
-          <!-- Producto 2: Cebolla -->
-          <article class="variety-card" data-reveal data-delay="80">
-            <div class="variety-image-box">
-              <img src="assets/images/producto-cebolla.jpg" alt="Cebolla híbrida de exportación - BioCuyo Exportaciones" class="variety-img" loading="lazy">
+          <article class="variety-card" data-reveal data-delay="110">
+            <div class="variety-image-box cinema-curtain" data-curtain>
+              <img src="assets/images/producto-cebolla.jpg" alt="Cebolla híbrida de exportación - BioCuyo Exportaciones"
+                class="variety-img" loading="lazy">
               <span class="variety-tag" data-i18n="var2_badge">Calidad Híbrida</span>
             </div>
             <div class="variety-body">
@@ -483,7 +536,9 @@
               </div>
               <div class="variety-botanic" data-i18n="var2_botanic">Calidad híbrida en constante expansión.</div>
               <p class="variety-summary" data-i18n="var2_desc">
-                Nuestro segundo producto de mayor relevancia. Trabajamos exclusivamente con variedades híbridas que garantizan bulbos más uniformes, mayor firmeza y una excelente vida útil postcosecha. Lo que comenzó abasteciendo al mercado local hoy se consolida como una línea en pleno crecimiento y alta demanda.
+                Nuestro segundo producto de mayor relevancia. Trabajamos exclusivamente con variedades híbridas que
+                garantizan bulbos más uniformes, mayor firmeza y una excelente vida útil postcosecha. Lo que comenzó
+                abasteciendo al mercado local hoy se consolida como una línea en pleno crecimiento y alta demanda.
               </p>
               <table class="variety-specs-table">
                 <tr>
@@ -506,10 +561,10 @@
             </div>
           </article>
 
-          <!-- Producto 3: Zanahoria -->
-          <article class="variety-card" data-reveal data-delay="160">
-            <div class="variety-image-box">
-              <img src="assets/images/producto-zanahoria.jpg" alt="Zanahoria híbrida fresca - BioCuyo Exportaciones" class="variety-img" loading="lazy">
+          <article class="variety-card" data-reveal data-delay="220">
+            <div class="variety-image-box cinema-curtain" data-curtain>
+              <img src="assets/images/producto-zanahoria.jpg" alt="Zanahoria híbrida fresca - BioCuyo Exportaciones"
+                class="variety-img" loading="lazy">
               <span class="variety-tag" data-i18n="var3_badge">Proyección Regional</span>
             </div>
             <div class="variety-body">
@@ -519,7 +574,9 @@
               </div>
               <div class="variety-botanic" data-i18n="var3_botanic">Liderazgo nacional con proyección regional.</div>
               <p class="variety-summary" data-i18n="var3_desc">
-                Cultivadas a partir de genética híbrida seleccionada, nuestras zanahorias destacan por su color intenso, dulzor natural y una consistencia excepcional. Gracias a la buena experiencia en el mercado doméstico, hoy nos encontramos proyectando su exportación hacia países vecinos.
+                Cultivadas a partir de genética híbrida seleccionada, nuestras zanahorias destacan por su color intenso,
+                dulzor natural y una consistencia excepcional. Gracias a la buena experiencia en el mercado doméstico,
+                hoy nos encontramos proyectando su exportación hacia países vecinos.
               </p>
               <table class="variety-specs-table">
                 <tr>
@@ -535,22 +592,23 @@
           </article>
         </div>
 
-        <!-- Varietal Program & Scale Strip -->
         <div class="varietal-program-wrap" data-reveal>
           <div class="varietal-program-header">
             <span class="enko-tag" data-i18n="prog_pre">Programa Varietal &amp; Escala Comercial</span>
-            <h3 class="varietal-program-title" data-i18n="prog_title">Variedades Comerciales, Volúmenes y Ensayos a Campo</h3>
+            <h3 class="varietal-program-title" data-i18n="prog_title">Variedades Comerciales, Volúmenes y Ensayos a
+              Campo</h3>
           </div>
 
           <div class="varietal-program-grid">
-            <article class="varietal-card">
+            <article class="varietal-card" data-reveal>
               <div class="varietal-card-top">
                 <span class="varietal-badge">GOLDEN — CAMPERO</span>
                 <span class="varietal-origin">Nunhems / BASF</span>
               </div>
-              <div class="varietal-big-stat">2.000 t<small>/año</small></div>
+              <div class="varietal-big-stat"><span class="counter" data-target="2000">2.000</span> t<small>/año</small></div>
               <p class="varietal-desc" data-i18n="prog_c1_desc">
-                Alta uniformidad de bulbos y genética de centro único. Piel externa cobrizo dorado, estructura firme y gran potencial de almacenamiento para envíos internacionales.
+                Alta uniformidad de bulbos y genética de centro único. Piel externa cobrizo dorado, estructura firme y
+                gran potencial de almacenamiento para envíos internacionales.
               </p>
               <div class="varietal-meta-list">
                 <div class="varietal-meta-item">
@@ -568,14 +626,15 @@
               </div>
             </article>
 
-            <article class="varietal-card">
+            <article class="varietal-card" data-reveal data-delay="100">
               <div class="varietal-card-top">
                 <span class="varietal-badge varietal-badge-red">RED — RED ANGEL F1</span>
                 <span class="varietal-origin">Bejo</span>
               </div>
-              <div class="varietal-big-stat">350 t<small>/año</small></div>
+              <div class="varietal-big-stat"><span class="counter" data-target="350">350</span> t<small>/año</small></div>
               <p class="varietal-desc" data-i18n="prog_c2_desc">
-                Sistema radicular vigoroso y forma globosa redonda y uniforme. Destaca por su piel externa rojo intenso y brillante, intensa coloración interna y poscosecha confiable para exportación en fresco.
+                Sistema radicular vigoroso y forma globosa redonda y uniforme. Destaca por su piel externa rojo intenso
+                y brillante, intensa coloración interna y poscosecha confiable para exportación en fresco.
               </p>
               <div class="varietal-meta-list">
                 <div class="varietal-meta-item">
@@ -593,14 +652,17 @@
               </div>
             </article>
 
-            <article class="varietal-card">
+            <article class="varietal-card" data-reveal data-delay="200">
               <div class="varietal-card-top">
-                <span class="varietal-badge varietal-badge-green" data-i18n="prog_c3_badge">ENSAYOS «EL CEPILLO» &amp; ZANAHORIA</span>
+                <span class="varietal-badge varietal-badge-green" data-i18n="prog_c3_badge">ENSAYOS «EL CEPILLO» &amp;
+                  ZANAHORIA</span>
                 <span class="varietal-origin">Finca Pettina</span>
               </div>
-              <div class="varietal-big-stat">~3.000 t<small>/año</small></div>
+              <div class="varietal-big-stat"><span class="counter" data-target="3000" data-prefix="~">~3.000</span> t<small>/año</small></div>
               <p class="varietal-desc" data-i18n="prog_c3_desc">
-                En nuestros lotes de ensayo en <strong>El Cepillo</strong> validamos nuevas generaciones híbridas como <strong>Anillo, Sabroso y Oloroso</strong> (Nunhems), evaluando adaptación regional, rendimiento y poscosecha.
+                En nuestros lotes de ensayo en <strong>El Cepillo</strong> validamos nuevas generaciones híbridas como
+                <strong>Anillo, Sabroso y Oloroso</strong> (Nunhems), evaluando adaptación regional, rendimiento y
+                poscosecha.
               </p>
               <div class="varietal-meta-list">
                 <div class="varietal-meta-item">
@@ -619,122 +681,128 @@
     </section>
 
     <!-- ========================================================================
-         6. ENKO-STYLE BIOTECH & GENETICS PLATFORM CHAPTER (DEEP FOREST #07271B)
+         SCENE 05 — EXPANDING CINEMA PORTAL: GENETICS, PLANTS & LASER PIPELINE
          ======================================================================== -->
-    <section class="section-enko surface-forest" id="infraestructura">
-      <div class="container">
-        <div class="section-head-enko on-dark" data-reveal>
-          <div>
-            <span class="enko-tag on-dark" data-i18n="fac_pre">Respaldo Productivo</span>
-            <h2 class="section-title on-dark" data-i18n="fac_title">Infraestructura, Plantas &amp; Semilla Propia</h2>
-          </div>
-          <p class="section-lead on-dark" data-i18n="fac_sub">
-            Control integral del ciclo productivo: desde nuestra propia semilla hasta el empaque y conservación final.
-          </p>
-        </div>
-
-        <!-- 3-Column Infrastructure Modules -->
-        <div class="facilities-grid">
-          <article class="facility-card" data-reveal>
-            <div class="facility-img-wrap">
-              <img src="assets/images/semilla-propia.jpg" alt="Semilla de ajo de genética propia BioCuyo" class="facility-img" loading="lazy">
+    <div class="forest-portal-outer">
+      <section class="section-enko surface-forest" id="infraestructura">
+        <div class="container">
+          <div class="section-head-enko on-dark" data-reveal>
+            <div>
+              <span class="enko-tag on-dark" data-i18n="fac_pre">Respaldo Productivo</span>
+              <h2 class="section-title on-dark" data-i18n="fac_title">Infraestructura, Plantas &amp; Semilla Propia</h2>
             </div>
-            <div class="facility-content">
-              <span class="facility-tag" data-i18n="fac1_tag">Semilla Propia</span>
-              <h3 class="facility-name" data-i18n="fac1_name">Semilla Genética Propia</h3>
-              <p class="facility-desc" data-i18n="fac1_desc">
-                Seleccionamos y reproducimos nuestra propia semilla a partir de genética exclusiva, asegurando pureza, sanidad, fortaleza y uniformidad en cada cosecha desde el origen.
+            <p class="section-lead on-dark" data-i18n="fac_sub">
+              Control integral del ciclo productivo: desde nuestra propia semilla hasta el empaque y conservación final.
+            </p>
+          </div>
+
+          <div class="facilities-grid">
+            <article class="facility-card" data-reveal>
+              <div class="facility-img-wrap cinema-curtain" data-curtain>
+                <img src="assets/images/semilla-propia.jpg" alt="Semilla de ajo de genética propia BioCuyo" class="facility-img" loading="lazy">
+              </div>
+              <div class="facility-content">
+                <span class="facility-tag" data-i18n="fac1_tag">Semilla Propia</span>
+                <h3 class="facility-name" data-i18n="fac1_name">Semilla Genética Propia</h3>
+                <p class="facility-desc" data-i18n="fac1_desc">
+                  Seleccionamos y reproducimos nuestra propia semilla a partir de genética exclusiva, asegurando pureza, sanidad, fortaleza y uniformidad en cada cosecha desde el origen.
+                </p>
+              </div>
+            </article>
+
+            <article class="facility-card" data-reveal data-delay="110">
+              <div class="facility-img-wrap cinema-curtain" data-curtain>
+                <img src="assets/images/biocuyo-empaque.jpg" alt="Planta de empaque y selección en Tunuyán" class="facility-img" loading="lazy">
+              </div>
+              <div class="facility-content">
+                <span class="facility-tag" data-i18n="fac2_tag">Acondicionamiento</span>
+                <h3 class="facility-name" data-i18n="fac2_name">Planta de Empaque Tunuyán</h3>
+                <p class="facility-desc" data-i18n="fac2_desc">
+                  Ubicada en Tunuyán, cuenta con líneas mecánicas y manuales de cepillado, corte de raíces y calibrado para acondicionar y empacar cada lote en nuestras cajas con marca propia, listo para exportación.
+                </p>
+              </div>
+            </article>
+
+            <article class="facility-card" data-reveal data-delay="220">
+              <div class="facility-img-wrap cinema-curtain" data-curtain>
+                <img src="assets/images/ajo-cosecha-bins.jpg" alt="Cámaras de frío en Tunuyán" class="facility-img" loading="lazy">
+              </div>
+              <div class="facility-content">
+                <span class="facility-tag" data-i18n="fac3_tag">Conservación Poscosecha</span>
+                <h3 class="facility-name" data-i18n="fac3_name">Cámaras de Frío Tunuyán</h3>
+                <p class="facility-desc" data-i18n="fac3_desc">
+                  Nuestras cámaras de frío se encuentran ubicadas únicamente en nuestra planta de Tunuyán, con control de humedad relativa y flujo de aire inducido, preservando la vitalidad y consistencia del producto tras la cosecha.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Flagship Genetics Split with Drone-Flyover Soil Parallax -->
+          <div class="genetics-feature-card" data-reveal>
+            <div class="genetics-feature-media" id="geneticsDroneWrap">
+              <img src="assets/images/semilla-siembra.jpg" alt="Siembra de semilla propia de ajo en suelos del Valle de Uco" id="geneticsDroneImg" loading="lazy">
+            </div>
+            <div class="genetics-feature-body">
+              <span class="facility-tag" data-i18n="gen_tag">Semilla Propia</span>
+              <h3 class="genetics-feature-title" data-i18n="gen_title">Genética propia y trazabilidad completa</h3>
+              <p class="genetics-feature-lead" data-i18n="gen_lead">
+                Cada bulbo de ajo que producimos proviene exclusivamente de nuestra propia genética.
               </p>
-            </div>
-          </article>
-
-          <article class="facility-card" data-reveal data-delay="90">
-            <div class="facility-img-wrap">
-              <img src="assets/images/biocuyo-empaque.jpg" alt="Planta de empaque y selección en Tunuyán" class="facility-img" loading="lazy">
-            </div>
-            <div class="facility-content">
-              <span class="facility-tag" data-i18n="fac2_tag">Acondicionamiento</span>
-              <h3 class="facility-name" data-i18n="fac2_name">Planta de Empaque Tunuyán</h3>
-              <p class="facility-desc" data-i18n="fac2_desc">
-                Ubicada en Tunuyán, cuenta con líneas mecánicas y manuales de cepillado, corte de raíces y calibrado para acondicionar y empacar cada lote en nuestras cajas con marca propia, listo para exportación.
+              <p class="genetics-feature-text" data-i18n="gen_p0">
+                Respaldados por nueve años de investigación continua en laboratorio y un riguroso desarrollo a campo, seleccionamos y reproducimos nuestra propia semilla, garantizando una pureza, fortaleza y uniformidad del producto sin precedentes en cada cosecha.
               </p>
-            </div>
-          </article>
-
-          <article class="facility-card" data-reveal data-delay="180">
-            <div class="facility-img-wrap">
-              <img src="assets/images/ajo-cosecha-bins.jpg" alt="Cámaras de frío en Tunuyán" class="facility-img" loading="lazy">
-            </div>
-            <div class="facility-content">
-              <span class="facility-tag" data-i18n="fac3_tag">Conservación Poscosecha</span>
-              <h3 class="facility-name" data-i18n="fac3_name">Cámaras de Frío Tunuyán</h3>
-              <p class="facility-desc" data-i18n="fac3_desc">
-                Nuestras cámaras de frío se encuentran ubicadas únicamente en nuestra planta de Tunuyán, con control de humedad relativa y flujo de aire inducido, preservando la vitalidad y consistencia del producto tras la cosecha.
+              <p class="genetics-feature-text" data-i18n="gen_p1">
+                Al controlar todo el ciclo productivo, desde la generación de la semilla hasta la cosecha final, garantizamos una uniformidad, vigor y excelencia del producto inigualables.
               </p>
+              <p class="genetics-feature-text" data-i18n="gen_p2">
+                Cada envío lleva nuestra marca: un sello distintivo construido a través de años de trabajo dedicado, innovación y calidad sin concesiones.
+              </p>
+              <blockquote class="genetics-community-quote" data-i18n="gen_community">
+                Nos enorgullece saber que, a lo largo de todo este recorrido, participan miles de personas: familias cuyo sustento se construye junto al crecimiento de nuestra empresa. Cada cosecha y cada envío representan el verdadero logro colectivo de una comunidad comprometida, que trabaja con pasión y propósito.
+              </blockquote>
             </div>
-          </article>
-        </div>
+          </div>
 
-        <!-- Flagship Genetics Split Feature -->
-        <div class="genetics-feature-card" data-reveal>
-          <div class="genetics-feature-media">
-            <img src="assets/images/semilla-siembra.jpg" alt="Siembra de semilla propia de ajo en suelos del Valle de Uco" loading="lazy">
-          </div>
-          <div class="genetics-feature-body">
-            <span class="facility-tag" data-i18n="gen_tag">Semilla Propia</span>
-            <h3 class="genetics-feature-title" data-i18n="gen_title">Genética propia y trazabilidad completa</h3>
-            <p class="genetics-feature-lead" data-i18n="gen_lead">
-              Cada bulbo de ajo que producimos proviene exclusivamente de nuestra propia genética.
-            </p>
-            <p class="genetics-feature-text" data-i18n="gen_p0">
-              Respaldados por nueve años de investigación continua en laboratorio y un riguroso desarrollo a campo, seleccionamos y reproducimos nuestra propia semilla, garantizando una pureza, fortaleza y uniformidad del producto sin precedentes en cada cosecha.
-            </p>
-            <p class="genetics-feature-text" data-i18n="gen_p1">
-              Al controlar todo el ciclo productivo, desde la generación de la semilla hasta la cosecha final, garantizamos una uniformidad, vigor y excelencia del producto inigualables.
-            </p>
-            <p class="genetics-feature-text" data-i18n="gen_p2">
-              Cada envío lleva nuestra marca: un sello distintivo construido a través de años de trabajo dedicado, innovación y calidad sin concesiones.
-            </p>
-            <blockquote class="genetics-community-quote" data-i18n="gen_community">
-              Nos enorgullece saber que, a lo largo de todo este recorrido, participan miles de personas: familias cuyo sustento se construye junto al crecimiento de nuestra empresa. Cada cosecha y cada envío representan el verdadero logro colectivo de una comunidad comprometida, que trabaja con pasión y propósito.
-            </blockquote>
+          <!-- Scroll-Scrubbed Laser 5-Node Pipeline -->
+          <div class="process-steps-bar" id="processPipeline">
+            <div class="process-steps-head">
+              <span class="facility-tag" data-i18n="proc_pre">Trazabilidad de Punta a Punta</span>
+              <h3 class="process-steps-title" data-i18n="proc_title">Paso a paso: desde la semilla hasta el destino final</h3>
+            </div>
+            <div class="process-pipeline-wrap">
+              <div class="pipeline-rail-bg" aria-hidden="true">
+                <div class="pipeline-rail-laser" id="pipelineLaser"></div>
+              </div>
+              <ol class="process-steps-list">
+                <li class="process-step" data-node="0">
+                  <div class="step-node">01</div>
+                  <span class="process-step-name" data-i18n="proc_s1">Desarrollo genético</span>
+                </li>
+                <li class="process-step" data-node="1">
+                  <div class="step-node">02</div>
+                  <span class="process-step-name" data-i18n="proc_s2">Cultivo a campo</span>
+                </li>
+                <li class="process-step" data-node="2">
+                  <div class="step-node">03</div>
+                  <span class="process-step-name" data-i18n="proc_s3">Cosecha y almacenamiento</span>
+                </li>
+                <li class="process-step" data-node="3">
+                  <div class="step-node">04</div>
+                  <span class="process-step-name" data-i18n="proc_s4">Empaque y acondicionamiento</span>
+                </li>
+                <li class="process-step" data-node="4">
+                  <div class="step-node">05</div>
+                  <span class="process-step-name" data-i18n="proc_s5">Distribución internacional</span>
+                </li>
+              </ol>
+            </div>
           </div>
         </div>
-
-        <!-- Enko-Style 5-Node End-to-End Traceability Pipeline -->
-        <div class="process-steps-bar" data-reveal>
-          <div class="process-steps-head">
-            <span class="facility-tag" data-i18n="proc_pre">Trazabilidad de Punta a Punta</span>
-            <h3 class="process-steps-title" data-i18n="proc_title">Paso a paso: desde la semilla hasta el destino final</h3>
-          </div>
-          <ol class="process-steps-list">
-            <li class="process-step">
-              <div class="step-node">01</div>
-              <span class="process-step-name" data-i18n="proc_s1">Desarrollo genético</span>
-            </li>
-            <li class="process-step">
-              <div class="step-node">02</div>
-              <span class="process-step-name" data-i18n="proc_s2">Cultivo a campo</span>
-            </li>
-            <li class="process-step">
-              <div class="step-node">03</div>
-              <span class="process-step-name" data-i18n="proc_s3">Cosecha y almacenamiento</span>
-            </li>
-            <li class="process-step">
-              <div class="step-node">04</div>
-              <span class="process-step-name" data-i18n="proc_s4">Empaque y acondicionamiento</span>
-            </li>
-            <li class="process-step">
-              <div class="step-node">05</div>
-              <span class="process-step-name" data-i18n="proc_s5">Distribución internacional</span>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- ========================================================================
-         7. INTERNATIONAL LOGISTICS & REEFER 40' SPEC SHEET (PURE WHITE #FFFFFF)
+         SCENE 06 — LOGISTICS & CLINICAL REEFER SPEC SHEET
          ======================================================================== -->
     <section class="section-enko surface-white" id="logistica">
       <div class="container">
@@ -749,8 +817,8 @@
         </div>
 
         <div class="logistics-grid">
-          <div class="logistics-info-list" data-reveal>
-            <div class="logistics-item">
+          <div class="logistics-info-list">
+            <div class="logistics-item" data-reveal>
               <div class="logistics-icon-box" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                   <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
@@ -759,12 +827,13 @@
               <div>
                 <h3 class="logistics-item-title" data-i18n="log_item1_t">Incoterms Operativos: FOB, CIF y FCA</h3>
                 <p class="logistics-item-desc" data-i18n="log_item1_d">
-                  Operamos despachos marítimos desde el puerto de Buenos Aires y San Antonio, Chile, así como tránsitos terrestres refrigerados puerta a puerta para todo el mundo.
+                  Operamos despachos marítimos desde el puerto de Buenos Aires y San Antonio, Chile, así como tránsitos
+                  terrestres refrigerados puerta a puerta para todo el mundo.
                 </p>
               </div>
             </div>
 
-            <div class="logistics-item">
+            <div class="logistics-item" data-reveal data-delay="90">
               <div class="logistics-icon-box" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -772,14 +841,16 @@
                 </svg>
               </div>
               <div>
-                <h3 class="logistics-item-title" data-i18n="log_item2_t">Trazabilidad Fitosanitaria Integral (SENASA)</h3>
+                <h3 class="logistics-item-title" data-i18n="log_item2_t">Trazabilidad Fitosanitaria Integral (SENASA)
+                </h3>
                 <p class="logistics-item-desc" data-i18n="log_item2_d">
-                  Cada lote cuenta con código de trazabilidad georreferenciado, garantizando origen específico en Valle de Uco, libre de plagas cuarentenarias y apto para los controles más rigurosos.
+                  Cada lote cuenta con código de trazabilidad georreferenciado, garantizando origen específico en Valle
+                  de Uco, libre de plagas cuarentenarias y apto para los controles más rigurosos.
                 </p>
               </div>
             </div>
 
-            <div class="logistics-item">
+            <div class="logistics-item" data-reveal data-delay="180">
               <div class="logistics-icon-box" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -791,18 +862,19 @@
               <div>
                 <h3 class="logistics-item-title" data-i18n="log_item3_t">Opciones de Embalaje con Marca Propia</h3>
                 <p class="logistics-item-desc" data-i18n="log_item3_d">
-                  Caja de cartón corrugado de <strong>10 kg</strong> con diseño propio exportador y caja de cartón corrugado de <strong>13,6 kg (30 libras)</strong> con diseño propio (utilizada para Europa).
+                  Caja de cartón corrugado de <strong>10 kg</strong> con diseño propio exportador y caja de cartón
+                  corrugado de <strong>13,6 kg (30 libras)</strong> con diseño propio (utilizada para Europa).
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Precision Clinical Reefer Spec Sheet -->
-          <div class="logistics-specs-card" data-reveal data-delay="120">
+          <div class="logistics-specs-card" data-parallax-speed="0.05" data-reveal data-delay="120">
             <div class="specs-card-header">
               <span class="mono-idx">SPEC SHEET · 40' HC REEFER</span>
               <h3 class="specs-card-title" data-i18n="reefer_card_title">Ficha Técnica Contenedor Reefer 40 pies</h3>
-              <div class="specs-card-subtitle" data-i18n="reefer_card_sub">Valores estándar y parámetros configurables por el comprador</div>
+              <div class="specs-card-subtitle" data-i18n="reefer_card_sub">Valores estándar y parámetros configurables
+                por el comprador</div>
             </div>
 
             <div class="reefer-specs-rows">
@@ -821,7 +893,8 @@
             </div>
 
             <div class="reefer-config-block">
-              <div class="reefer-config-heading" data-i18n="reefer_cfg_title">Parámetros configurables por el comprador</div>
+              <div class="reefer-config-heading" data-i18n="reefer_cfg_title">Parámetros configurables por el comprador
+              </div>
               <div class="reefer-specs-row">
                 <span class="spec-name" data-i18n="reefer_temp_lbl">Temperatura en Tránsito:</span>
                 <span class="spec-val spec-val-config" data-i18n="reefer_temp_val">A definir (ej. -2 °C o -3 °C)</span>
@@ -849,7 +922,7 @@
     </section>
 
     <!-- ========================================================================
-         8. ANNUAL HARVEST & EXPORT CALENDAR (BOTANICAL MIST #F2F7F4)
+         SCENE 07 — ANNUAL CALENDAR WITH ANIMATED WATERFALL BARS
          ======================================================================== -->
     <section class="section-enko surface-mist" id="calendario">
       <div class="container">
@@ -863,7 +936,7 @@
           </p>
         </div>
 
-        <div class="calendar-matrix-wrapper" data-reveal>
+        <div class="calendar-matrix-wrapper" id="calendarMatrix" data-reveal>
           <div class="calendar-scroll-hint">
             <span data-i18n="cal_scroll_hint">Desliza horizontalmente para ver todo el año →</span>
           </div>
@@ -889,7 +962,6 @@
                 </tr>
               </thead>
               <tbody>
-                <!-- AJO -->
                 <tr class="cal-row-harvest">
                   <td class="var-title cal-product-cell" rowspan="2" data-i18n="var1_name">Ajo</td>
                   <td class="stage-label" data-i18n="cal_row_harvest">Cosecha</td>
@@ -922,7 +994,6 @@
                   <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
                 </tr>
 
-                <!-- CEBOLLA -->
                 <tr class="cal-row-harvest">
                   <td class="var-title cal-product-cell" rowspan="2" data-i18n="var2_name">Cebolla</td>
                   <td class="stage-label" data-i18n="cal_row_harvest">Cosecha</td>
@@ -955,7 +1026,6 @@
                   <td><span class="cal-dash">·</span></td>
                 </tr>
 
-                <!-- ZANAHORIA -->
                 <tr class="cal-row-harvest">
                   <td class="var-title cal-product-cell" rowspan="2" data-i18n="var3_name">Zanahoria</td>
                   <td class="stage-label" data-i18n="cal_row_harvest">Cosecha</td>
@@ -1006,84 +1076,106 @@
     </section>
 
     <!-- ========================================================================
-         9. EDITORIAL GALLERY (PURE WHITE #FFFFFF)
+         SCENE 08 — PINNED HORIZONTAL CINEMA FILMSTRIP GALLERY (SCROLLS LEFT→RIGHT)
          ======================================================================== -->
-    <section class="section-enko surface-white" id="galeria">
-      <div class="container">
-        <div class="section-head-enko" data-reveal>
+    <section class="gallery-reel-track" id="galeria">
+      <div class="gallery-reel-sticky" id="galleryReelSticky">
+        <div class="container gallery-reel-head">
           <div>
             <span class="enko-tag" data-i18n="gal_pre">Galería BioCuyo</span>
             <h2 class="section-title" data-i18n="gal_title">Producto, Empaque y Exportación</h2>
           </div>
-          <p class="section-lead" data-i18n="gal_sub">
-            Imágenes reales de nuestra cosecha, selección de bulbos, empaque y campos en el Valle de Uco.
-          </p>
+          <div class="reel-hud">
+            <p class="section-lead" data-i18n="gal_sub">
+              Imágenes reales de nuestra cosecha, selección de bulbos, empaque y campos en el Valle de Uco.
+            </p>
+            <div class="reel-scrubber-row">
+              <span class="mono-idx" id="reelCounter">FRAME 01 / 09</span>
+              <div class="reel-track-bar">
+                <div class="reel-track-fill" id="reelProgressFill"></div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="gallery-grid" data-reveal>
-          <figure class="gallery-item is-wide" tabindex="0">
-            <img src="assets/images/biocuyo-empaque.jpg" alt="Cajas de exportación con ajo seleccionado" loading="lazy">
-            <figcaption data-i18n="gal_cap1">Empaque exportador de ajo fresco</figcaption>
-          </figure>
-          <figure class="gallery-item" tabindex="0">
-            <img src="assets/images/producto-ajo.jpg" alt="Ajo morado recién cosechado en Valle de Uco" loading="lazy">
-            <figcaption data-i18n="gal_cap2">Ajo de excelencia del Valle de Uco</figcaption>
-          </figure>
-          <figure class="gallery-item" tabindex="0">
-            <img src="assets/images/ajo-corte.jpg" alt="Corte transversal de bulbo de ajo" loading="lazy">
-            <figcaption data-i18n="gal_cap3">Firmeza y calidad interna</figcaption>
-          </figure>
-          <figure class="gallery-item" tabindex="0">
-            <img src="assets/images/ajo-bulbos.jpg" alt="Bulbos de ajo calibrados" loading="lazy">
-            <figcaption data-i18n="gal_cap4">Selección y calibrado</figcaption>
-          </figure>
-          <figure class="gallery-item" tabindex="0">
-            <img src="assets/images/ajo-cosecha-bins.jpg" alt="Ajo acopiado en bins tras la cosecha" loading="lazy">
-            <figcaption data-i18n="gal_cap5">Cosecha y acopio en bins</figcaption>
-          </figure>
-          <figure class="gallery-item" tabindex="0">
-            <img src="assets/images/producto-cebolla.jpg" alt="Cebollas híbridas seleccionadas" loading="lazy">
-            <figcaption data-i18n="gal_cap6">Cebolla híbrida de alta firmeza</figcaption>
-          </figure>
-          <figure class="gallery-item" tabindex="0">
-            <img src="assets/images/producto-zanahoria.jpg" alt="Zanahorias híbridas recién cosechadas" loading="lazy">
-            <figcaption data-i18n="gal_cap7">Zanahoria de genética híbrida</figcaption>
-          </figure>
-          <figure class="gallery-item" tabindex="0">
-            <img src="assets/images/ajo-mano.jpg" alt="Ajo morado seleccionado a mano" loading="lazy">
-            <figcaption data-i18n="gal_cap8">Uniformidad de calibre y color</figcaption>
-          </figure>
-          <figure class="gallery-item is-full" tabindex="0">
-            <img src="assets/images/hero-valle-uco.jpg" alt="Atardecer sobre la Cordillera de los Andes y campos de ajo" loading="lazy">
-            <figcaption data-i18n="gal_cap9">Valle de Uco, Mendoza — Origen</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         10. FOUNDER LEGACY QUOTE (DEEP FOREST #07271B)
-         ======================================================================== -->
-    <section class="founder-quote-section">
-      <div class="container founder-quote-wrap" data-reveal>
-        <div class="founder-img-box">
-          <img src="assets/images/valle-uco-cielo.jpg" alt="Campos de BioCuyo en Valle de Uco, Mendoza" class="founder-img" loading="lazy">
-        </div>
-        <div class="quote-content">
-          <span class="enko-tag on-dark">SEGUNDA GENERACIÓN · EXPORTADORES DIRECTOS</span>
-          <blockquote class="quote-statement" data-i18n="founder_quote">
-            Estamos muy orgullosos de poder ser la segunda generación que continúa con este legado y la primera en convertirse en exportadores directos. Nuestro objetivo ha sido siempre mantener la calidad de nuestra producción de ajo en lo más alto del mercado mundial.
-          </blockquote>
-          <div class="founder-sig">
-            <div class="founder-author-name">Fabricio Pettina</div>
-            <div class="founder-author-title" data-i18n="founder_title">Director General • BioCuyo Exportaciones S.A.S.</div>
+        <div class="gallery-reel-viewport">
+          <div class="gallery-reel-strip" id="galleryReelStrip">
+            <figure class="gallery-item reel-frame" tabindex="0">
+              <span class="reel-frame-num">01</span>
+              <img src="assets/images/biocuyo-empaque.jpg" alt="Cajas de exportación con ajo seleccionado">
+              <figcaption data-i18n="gal_cap1">Empaque exportador de ajo fresco</figcaption>
+            </figure>
+            <figure class="gallery-item reel-frame" tabindex="0">
+              <span class="reel-frame-num">02</span>
+              <img src="assets/images/producto-ajo.jpg" alt="Ajo morado recién cosechado en Valle de Uco">
+              <figcaption data-i18n="gal_cap2">Ajo de excelencia del Valle de Uco</figcaption>
+            </figure>
+            <figure class="gallery-item reel-frame" tabindex="0">
+              <span class="reel-frame-num">03</span>
+              <img src="assets/images/ajo-corte.jpg" alt="Corte transversal de bulbo de ajo">
+              <figcaption data-i18n="gal_cap3">Firmeza y calidad interna</figcaption>
+            </figure>
+            <figure class="gallery-item reel-frame" tabindex="0">
+              <span class="reel-frame-num">04</span>
+              <img src="assets/images/ajo-bulbos.jpg" alt="Bulbos de ajo calibrados">
+              <figcaption data-i18n="gal_cap4">Selección y calibrado</figcaption>
+            </figure>
+            <figure class="gallery-item reel-frame" tabindex="0">
+              <span class="reel-frame-num">05</span>
+              <img src="assets/images/ajo-cosecha-bins.jpg" alt="Ajo acopiado en bins tras la cosecha">
+              <figcaption data-i18n="gal_cap5">Cosecha y acopio en bins</figcaption>
+            </figure>
+            <figure class="gallery-item reel-frame" tabindex="0">
+              <span class="reel-frame-num">06</span>
+              <img src="assets/images/producto-cebolla.jpg" alt="Cebollas híbridas seleccionadas">
+              <figcaption data-i18n="gal_cap6">Cebolla híbrida de alta firmeza</figcaption>
+            </figure>
+            <figure class="gallery-item reel-frame" tabindex="0">
+              <span class="reel-frame-num">07</span>
+              <img src="assets/images/producto-zanahoria.jpg" alt="Zanahorias híbridas recién cosechadas">
+              <figcaption data-i18n="gal_cap7">Zanahoria de genética híbrida</figcaption>
+            </figure>
+            <figure class="gallery-item reel-frame" tabindex="0">
+              <span class="reel-frame-num">08</span>
+              <img src="assets/images/ajo-mano.jpg" alt="Ajo morado seleccionado a mano">
+              <figcaption data-i18n="gal_cap8">Uniformidad de calibre y color</figcaption>
+            </figure>
+            <figure class="gallery-item reel-frame is-finale" tabindex="0">
+              <span class="reel-frame-num">09</span>
+              <img src="assets/images/hero-valle-uco.jpg" alt="Atardecer sobre la Cordillera de los Andes y campos de ajo">
+              <figcaption data-i18n="gal_cap9">Valle de Uco, Mendoza — Origen</figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================================
-         11. COMEX QUOTATION CALCULATOR (BOTANICAL MIST #F2F7F4)
+         SCENE 09 — FOUNDER LEGACY CLOSING QUOTE (KEN BURNS + WORD SCRUB)
+         ======================================================================== -->
+    <section class="founder-quote-section">
+      <div class="container founder-quote-wrap">
+        <div class="founder-img-box cinema-curtain" data-curtain>
+          <img src="assets/images/valle-uco-cielo.jpg" alt="Campos de BioCuyo en Valle de Uco, Mendoza" class="founder-img" id="founderParallaxImg" loading="lazy">
+        </div>
+        <div class="quote-content">
+          <span class="enko-tag on-dark">SEGUNDA GENERACIÓN · EXPORTADORES DIRECTOS</span>
+          <blockquote class="quote-statement scrub-words on-dark" data-scrub-words data-i18n="founder_quote">
+            Estamos muy orgullosos de poder ser la segunda generación que continúa con este legado y la primera en
+            convertirse en exportadores directos. Nuestro objetivo ha sido siempre mantener la calidad de nuestra
+            producción de ajo en lo más alto del mercado mundial.
+          </blockquote>
+          <div class="founder-sig" data-reveal>
+            <div class="founder-author-name">Fabricio Pettina</div>
+            <div class="founder-author-title" data-i18n="founder_title">Director General • BioCuyo Exportaciones S.A.S.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCENE 10 — COMEX QUOTATION CALCULATOR
          ======================================================================== -->
     <section class="section-enko surface-mist" id="cotizador">
       <div class="container">
@@ -1093,7 +1185,8 @@
             <h2 class="section-title" data-i18n="calc_title">Cotizador y Simulación de Embarque</h2>
           </div>
           <p class="section-lead" data-i18n="calc_sub">
-            Seleccione producto, empaque e Incoterm para simular su embarque y enviar su solicitud directamente a nuestro WhatsApp comercial.
+            Seleccione producto, empaque e Incoterm para simular su embarque y enviar su solicitud directamente a
+            nuestro WhatsApp comercial.
           </p>
         </div>
 
@@ -1120,7 +1213,8 @@
 
               <div class="form-group">
                 <label class="form-label" for="calcVolume" data-i18n="calc_lbl_vol">Volumen Estimado (Toneladas)</label>
-                <input type="text" class="form-control is-locked" id="calcVolume" value="22 toneladas" readonly tabindex="-1">
+                <input type="text" class="form-control is-locked" id="calcVolume" value="22 toneladas" readonly
+                  tabindex="-1">
               </div>
 
               <div class="form-group">
@@ -1134,7 +1228,8 @@
 
               <div class="form-group span-2" id="calcOriginGroup">
                 <label class="form-label" for="calcOrigin" data-i18n="calc_lbl_origin">Origen</label>
-                <input type="text" class="form-control is-locked" id="calcOrigin" value="Mendoza, Argentina" readonly tabindex="-1">
+                <input type="text" class="form-control is-locked" id="calcOrigin" value="Mendoza, Argentina" readonly
+                  tabindex="-1">
               </div>
 
               <div class="form-group span-2" id="calcPortGroup" hidden>
@@ -1145,31 +1240,37 @@
               </div>
             </div>
 
-            <div class="quote-section-heading" data-i18n="calc_block_reefer">Parámetros Reefer solicitados <span class="quote-optional">(opcional)</span></div>
+            <div class="quote-section-heading" data-i18n="calc_block_reefer">Parámetros Reefer solicitados <span
+                class="quote-optional">(opcional)</span></div>
             <div class="quotation-form-grid">
               <div class="form-group">
                 <label class="form-label" for="calcTemp" data-i18n="reefer_temp_lbl">Temperatura en Tránsito:</label>
-                <input type="text" class="form-control" id="calcTemp" maxlength="40" placeholder="ej. -2 °C o -3 °C" data-i18n-ph="reefer_ph_temp">
+                <input type="text" class="form-control" id="calcTemp" maxlength="40" placeholder="ej. -2 °C o -3 °C"
+                  data-i18n-ph="reefer_ph_temp">
               </div>
               <div class="form-group">
                 <label class="form-label" for="calcHum" data-i18n="reefer_hum_lbl">Humedad Relativa:</label>
-                <input type="text" class="form-control" id="calcHum" maxlength="40" placeholder="ej. 60%" data-i18n-ph="reefer_ph_hum">
+                <input type="text" class="form-control" id="calcHum" maxlength="40" placeholder="ej. 60%"
+                  data-i18n-ph="reefer_ph_hum">
               </div>
               <div class="form-group">
                 <label class="form-label" for="calcAir" data-i18n="reefer_air_lbl">Renovación de Aire:</label>
-                <input type="text" class="form-control" id="calcAir" maxlength="40" placeholder="ej. 25" data-i18n-ph="reefer_ph_air">
+                <input type="text" class="form-control" id="calcAir" maxlength="40" placeholder="ej. 25"
+                  data-i18n-ph="reefer_ph_air">
               </div>
             </div>
 
             <div class="quote-section-heading" data-i18n="calc_block_buyer">Datos del Comprador</div>
             <div class="quotation-form-grid quotation-form-grid-2">
               <div class="form-group">
-                <label class="form-label" for="calcCompany" data-i18n="calc_lbl_company">Nombre de la Empresa Importadora *</label>
-                <input type="text" class="form-control" id="calcCompany" maxlength="120" required autocomplete="organization"
-                  placeholder="Ej: Importadora del Sur S.A." data-i18n-ph="calc_ph_company">
+                <label class="form-label" for="calcCompany" data-i18n="calc_lbl_company">Nombre de la Empresa
+                  Importadora *</label>
+                <input type="text" class="form-control" id="calcCompany" maxlength="120" required
+                  autocomplete="organization" placeholder="Ej: Importadora del Sur S.A." data-i18n-ph="calc_ph_company">
               </div>
               <div class="form-group">
-                <label class="form-label" for="calcContact" data-i18n="calc_lbl_contact">Referente Comercial (Nombre y Apellido) *</label>
+                <label class="form-label" for="calcContact" data-i18n="calc_lbl_contact">Referente Comercial (Nombre y
+                  Apellido) *</label>
                 <input type="text" class="form-control" id="calcContact" maxlength="120" required autocomplete="name"
                   placeholder="Ej: Juan Pérez" data-i18n-ph="calc_ph_contact">
               </div>
@@ -1185,7 +1286,6 @@
               </div>
             </div>
 
-            <!-- Live Forest Summary Strip -->
             <div class="quotation-output-box">
               <div class="output-metric">
                 <span class="output-metric-label" data-i18n="calc_out_cont">Contenedor:</span>
@@ -1216,7 +1316,7 @@
     </section>
 
     <!-- ========================================================================
-         12. GLOBAL CONTACT & OFFICES (PURE WHITE #FFFFFF)
+         SCENE 11 — GLOBAL CONTACT
          ======================================================================== -->
     <section class="section-enko surface-white" id="contacto">
       <div class="container">
@@ -1237,7 +1337,8 @@
             <div class="contact-rows">
               <div class="contact-row">
                 <span class="contact-row-label" data-i18n="contact_lbl_loc">Ubicación:</span>
-                <span class="contact-row-val" data-i18n="contact_val_loc">La Argentina 1309, Tunuyán — Valle de Uco (Tunuyán &amp; San Carlos), Mendoza, Argentina.</span>
+                <span class="contact-row-val" data-i18n="contact_val_loc">La Argentina 1309, Tunuyán — Valle de Uco
+                  (Tunuyán &amp; San Carlos), Mendoza, Argentina.</span>
               </div>
 
               <div class="contact-row">
@@ -1251,7 +1352,8 @@
 
               <div class="contact-row">
                 <span class="contact-row-label" data-i18n="contact_lbl_mail">Email Comercio Exterior:</span>
-                <a href="mailto:sales@biocuyo.company" class="contact-inline-link contact-row-val">sales@biocuyo.company</a>
+                <a href="mailto:sales@biocuyo.company"
+                  class="contact-inline-link contact-row-val">sales@biocuyo.company</a>
               </div>
 
               <div class="contact-row">
@@ -1293,9 +1395,9 @@
   </main>
 
   <!-- ========================================================================
-       13. ENKO-STYLE DEEP FOREST FOOTER (#07271B)
+       CLOSING CREDITS — MONUMENTAL DEEP FOREST FOOTER
        ======================================================================== -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="siteFooter">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand-col">
@@ -1303,7 +1405,8 @@
             <img src="assets/images/biocuyo-logo.png" alt="BioCuyo Exportaciones S.A.S." class="footer-logo-img">
           </a>
           <p class="footer-brand-desc" data-i18n="footer_desc">
-            BioCuyo Exportaciones S.A.S. — Más de 35 años cultivando excelencia en el Valle de Uco, Mendoza. Exportación directa de ajo fresco con semilla genética propia, trazabilidad garantizada e inocuidad internacional.
+            BioCuyo Exportaciones S.A.S. — Más de 35 años cultivando excelencia en el Valle de Uco, Mendoza. Exportación
+            directa de ajo fresco con semilla genética propia, trazabilidad garantizada e inocuidad internacional.
           </p>
           <div class="footer-socials">
             <a href="https://www.instagram.com/agropettina/" target="_blank" rel="noopener" class="footer-social-pill">
@@ -1347,11 +1450,13 @@
         </div>
       </div>
 
-      <div class="footer-wordmark" aria-hidden="true">BIOCUYO</div>
+      <div class="footer-wordmark" id="footerWordmark" aria-hidden="true">BIOCUYO</div>
 
       <div class="footer-bottom-bar">
-        <span data-i18n="footer_rights">© 2026 <strong>BioCuyo Exportaciones S.A.S.</strong> — Todos los Derechos Reservados.</span>
-        <span class="footer-tech-note" data-i18n="footer_tech">Desarrollado con Arquitectura Web Estática Ultrarrápida y Cero Costo de Servidor.</span>
+        <span data-i18n="footer_rights">© 2026 <strong>BioCuyo Exportaciones S.A.S.</strong> — Todos los Derechos
+          Reservados.</span>
+        <span class="footer-tech-note" data-i18n="footer_tech">Desarrollado con Arquitectura Web Estática Ultrarrápida y
+          Cero Costo de Servidor.</span>
       </div>
     </div>
   </footer>
@@ -1364,21 +1469,24 @@
   </div>
 
   <!-- Back to Top -->
-  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Volver al inicio" title="Volver al inicio">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Volver al inicio"
+    title="Volver al inicio">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="round" stroke-linejoin="round">
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </button>
 
   <!-- Minimal Floating WhatsApp Pill -->
-  <a href="https://wa.me/5492622506118" target="_blank" rel="noopener" class="mobile-float-whatsapp" aria-label="WhatsApp Comercio Exterior">
+  <a href="https://wa.me/5492622506118" target="_blank" rel="noopener" class="mobile-float-whatsapp"
+    aria-label="WhatsApp Comercio Exterior">
     <span class="pulse-dot"></span>
     <span data-i18n="whatsapp_float">Comex WhatsApp</span>
     <span aria-hidden="true">↗</span>
   </a>
 
   <!-- Scripts -->
-  <script src="assets/js/biocuyo.js?v=6.0"></script>
+  <script src="assets/js/biocuyo.js?v=7.0"></script>
 </body>
 
 </html>

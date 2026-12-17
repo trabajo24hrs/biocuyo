@@ -132,8 +132,11 @@ async function submitToSecureApi(payload, options = {}) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initCinemaPreloader();
   initNavigation();
   initScrollReveals();
+  initCinemaCurtains();
+  initCalendarWaterfall();
   initTurnstile();
   initComexCalculator();
   initProductQuickSelect();
@@ -141,10 +144,65 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initGalleryLightbox();
   initContactForm();
+  initCinemaScrollEngine();
 });
 
 /* ==========================================================================
-   1. ENKO SCROLL REVEALS
+   0. CINEMA OPENING CURTAIN (FILM REEL INTRO)
+   ========================================================================== */
+function initCinemaPreloader() {
+  const preloader = document.getElementById('cinemaPreloader');
+  const fill = document.getElementById('preloaderFill');
+  const tc = document.getElementById('preloaderTimecode');
+
+  if (!preloader) {
+    document.body.classList.remove('cinema-loading');
+    return;
+  }
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    preloader.classList.add('is-done');
+    document.body.classList.remove('cinema-loading');
+    return;
+  }
+
+  const duration = 880;
+  const start = performance.now();
+  let done = false;
+
+  function finish() {
+    if (done) return;
+    done = true;
+    if (fill) fill.style.width = '100%';
+    if (tc) tc.textContent = '00:03';
+    setTimeout(() => {
+      preloader.classList.add('is-done');
+      document.body.classList.remove('cinema-loading');
+    }, 150);
+  }
+
+  function step(now) {
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    if (fill) fill.style.width = `${Math.round(eased * 100)}%`;
+    if (tc) {
+      const frames = Math.min(3, Math.floor(eased * 3.2));
+      tc.textContent = `00:0${frames}`;
+    }
+    if (p < 1) {
+      requestAnimationFrame(step);
+    } else {
+      finish();
+    }
+  }
+
+  requestAnimationFrame(step);
+  setTimeout(finish, 1800);
+}
+
+/* ==========================================================================
+   1. ENKO SCROLL REVEALS, CURTAINS & WATERFALL CALENDAR
    ========================================================================== */
 function initScrollReveals() {
   const revealEls = document.querySelectorAll('[data-reveal]');
@@ -168,13 +226,329 @@ function initScrollReveals() {
   revealEls.forEach(el => observer.observe(el));
 }
 
+function initCinemaCurtains() {
+  const curtains = document.querySelectorAll('[data-curtain]');
+  if (!curtains.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    curtains.forEach(el => el.classList.add('is-unveiled'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-unveiled');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  curtains.forEach(el => observer.observe(el));
+}
+
+function initCalendarWaterfall() {
+  const bars = document.querySelectorAll('#calendarMatrix .season-bar');
+  bars.forEach((bar, i) => {
+    bar.style.transitionDelay = `${Math.min(i * 26, 720)}ms`;
+  });
+}
+
+/* Word-by-Word Scrub Splitter (re-called automatically on ES / EN / PT switch) */
+function splitScrubWords() {
+  document.querySelectorAll('[data-scrub-words]').forEach(el => {
+    const rawText = (el.textContent || '').trim();
+    if (!rawText) return;
+    const words = rawText.split(/\s+/);
+    el.innerHTML = words.map(w => `<span class="w-scrub">${w}</span>`).join(' ');
+  });
+}
+
 /* ==========================================================================
-   2. NAVIGATION, SCROLL PROGRESS, PARALLAX & ENKO FULLSCREEN MENU
+   1B. 60FPS SCROLL-SCRUBBED CINEMA ENGINE (LERP INTERPOLATION)
    ========================================================================== */
-function initNavigation() {
+function initCinemaScrollEngine() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  splitScrubWords();
+  if (reduced) {
+    document.querySelectorAll('.w-scrub').forEach(w => w.classList.add('is-lit'));
+    document.querySelectorAll('.process-step').forEach(s => s.classList.add('is-lit'));
+    return;
+  }
+
   const header = document.querySelector('.site-header');
   const progressBar = document.getElementById('scrollProgressBar');
-  const heroImg = document.getElementById('heroParallaxImg');
+  const chapterDots = Array.from(document.querySelectorAll('.chapter-dot'));
+  const chapterTargets = chapterDots
+    .map(dot => ({ dot, el: document.querySelector(dot.getAttribute('href')) }))
+    .filter(item => item.el);
+
+  // Scene 01: Hero Pinned Track
+  const heroTrack = document.getElementById('inicio');
+  const heroMediaFrame = document.getElementById('heroMediaFrame');
+  const heroBgImg = document.getElementById('heroParallaxImg');
+  const heroActOne = document.getElementById('heroActOne');
+  const heroActTwo = document.getElementById('heroActTwo');
+  let heroCountersTriggered = false;
+
+  // Scene 03: Terroir 3-Act Crossfade
+  const terroirTrack = document.getElementById('valle-uco');
+  const terroirPlates = Array.from(document.querySelectorAll('.terroir-plate'));
+  const terroirCards = Array.from(document.querySelectorAll('.terroir-act-card'));
+  let activeTerroirIdx = 0;
+
+  // Clickable Terroir Act Cards (works both desktop & mobile!)
+  terroirCards.forEach((card, idx) => {
+    card.addEventListener('click', () => {
+      if (window.innerWidth > 900 && terroirTrack) {
+        const trackTop = terroirTrack.offsetTop;
+        const maxScroll = Math.max(1, terroirTrack.offsetHeight - window.innerHeight);
+        const targetY = trackTop + maxScroll * ((idx + 0.18) / 3);
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      } else {
+        setTerroirAct(idx, 1);
+      }
+    });
+  });
+
+  function setTerroirAct(idx, localProgress) {
+    activeTerroirIdx = idx;
+    terroirPlates.forEach((plate, i) => {
+      const isAct = i === idx;
+      plate.classList.toggle('is-active', isAct);
+      const img = plate.querySelector('img');
+      if (img && isAct) {
+        img.style.transform = `scale(${1.03 + localProgress * 0.13})`;
+      }
+    });
+    terroirCards.forEach((card, i) => {
+      card.classList.toggle('is-active', i === idx);
+      const fill = card.querySelector('.act-progress-bar span');
+      if (fill) {
+        const pct = i < idx ? 100 : (i === idx ? Math.round(localProgress * 100) : 0);
+        fill.style.width = `${pct}%`;
+      }
+    });
+  }
+
+  // Scene 05: Expanding Forest Portal + Drone Flyover + Laser Pipeline
+  const forestSection = document.getElementById('infraestructura');
+  const droneWrap = document.getElementById('geneticsDroneWrap');
+  const droneImg = document.getElementById('geneticsDroneImg');
+  const pipeline = document.getElementById('processPipeline');
+  const pipelineLaser = document.getElementById('pipelineLaser');
+  const pipelineNodes = Array.from(document.querySelectorAll('#processPipeline .process-step'));
+
+  // Scene 08: Horizontal Cinema Filmstrip Gallery
+  const reelTrack = document.getElementById('galeria');
+  const reelStrip = document.getElementById('galleryReelStrip');
+  const reelCounter = document.getElementById('reelCounter');
+  const reelProgressFill = document.getElementById('reelProgressFill');
+  const reelImgs = Array.from(document.querySelectorAll('.reel-frame img'));
+
+  // Scene 09 & Closing: Founder Parallax, Card Parallax & Footer Wordmark
+  const founderSection = document.querySelector('.founder-quote-section');
+  const founderImg = document.getElementById('founderParallaxImg');
+  const footer = document.getElementById('siteFooter');
+  const footerWordmark = document.getElementById('footerWordmark');
+  const parallaxCards = Array.from(document.querySelectorAll('[data-parallax-speed]'));
+  const darkScenes = [heroTrack, terroirTrack, forestSection, founderSection, footer].filter(Boolean);
+
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  let smoothY = window.scrollY;
+
+  function renderFrame() {
+    const targetY = window.scrollY;
+    smoothY += (targetY - smoothY) * 0.11;
+    if (Math.abs(targetY - smoothY) < 0.15) smoothY = targetY;
+
+    const vh = window.innerHeight;
+    const vw = window.innerWidth;
+    const isDesktopCinema = vw > 900;
+    const docH = Math.max(1, document.documentElement.scrollHeight - vh);
+
+    // Global Cinema Timeline Bar
+    if (progressBar) {
+      progressBar.style.width = `${clamp01(smoothY / docH) * 100}%`;
+    }
+
+    // Adaptive Dark/Light Header detection over dark cinema chapters
+    if (header) {
+      const inDark = darkScenes.some(sec => {
+        const r = sec.getBoundingClientRect();
+        return r.top <= 52 && r.bottom > 52;
+      });
+      header.classList.toggle('scrolled', smoothY > 40);
+      header.classList.toggle('on-dark-scene', smoothY > 40 && inDark);
+    }
+
+    // Chapter Timeline Dots HUD
+    if (chapterTargets.length) {
+      const probe = smoothY + vh * 0.35;
+      let activeDot = chapterTargets[0].dot;
+      for (const item of chapterTargets) {
+        if (item.el.offsetTop <= probe) activeDot = item.dot;
+      }
+      chapterDots.forEach(d => d.classList.toggle('active', d === activeDot));
+    }
+
+    // SCENE 01 — HERO CAMERA DOLLY-IN & ACT CROSSFADE
+    if (isDesktopCinema && heroTrack && heroMediaFrame && heroBgImg) {
+      const maxHeroScroll = Math.max(1, heroTrack.offsetHeight - vh);
+      const p = clamp01((smoothY - heroTrack.offsetTop) / maxHeroScroll);
+
+      // Continuous Ken Burns push-in
+      heroBgImg.style.transform = `translate3d(0, ${-p * 34}px, 0) scale(${1.02 + p * 0.22})`;
+
+      // Act 1 exit (0.0 -> 0.42)
+      const act1Out = clamp01(p / 0.42);
+      if (heroActOne) {
+        heroActOne.style.opacity = String(1 - act1Out);
+        heroActOne.style.transform = `translate3d(0, ${-act1Out * 58}px, 0) scale(${1 + act1Out * 0.05})`;
+        heroActOne.style.pointerEvents = act1Out > 0.75 ? 'none' : 'auto';
+      }
+
+      // Act 2 documentary metrics entrance (0.34 -> 0.72) & gentle exit (0.86 -> 1.0)
+      if (heroActTwo) {
+        const act2In = clamp01((p - 0.32) / 0.34);
+        const act2Out = clamp01((p - 0.84) / 0.16);
+        const op = act2In * (1 - act2Out * 0.8);
+        heroActTwo.style.opacity = String(op);
+        heroActTwo.style.transform = `translate3d(0, ${(1 - act2In) * 42 - act2Out * 28}px, 0) scale(${0.95 + act2In * 0.05})`;
+        if (act2In > 0.2 && !heroCountersTriggered) {
+          heroCountersTriggered = true;
+          triggerHeroCountersNow();
+        }
+      }
+
+      // Soft cinema frame mask as next white chapter slides up (0.72 -> 1.0)
+      const frameP = clamp01((p - 0.72) / 0.28);
+      const insetV = (frameP * 2.5).toFixed(2);
+      const insetH = (frameP * 3.5).toFixed(2);
+      const rad = Math.round(frameP * 28);
+      heroMediaFrame.style.clipPath = frameP > 0.01 ? `inset(${insetV}% ${insetH}% round ${rad}px)` : 'none';
+    } else if (!isDesktopCinema) {
+      if (heroMediaFrame) heroMediaFrame.style.clipPath = '';
+      if (heroActOne) { heroActOne.style.opacity = ''; heroActOne.style.transform = ''; heroActOne.style.pointerEvents = ''; }
+      if (heroActTwo) { heroActTwo.style.opacity = ''; heroActTwo.style.transform = ''; }
+      if (forestSection) forestSection.style.clipPath = '';
+      parallaxCards.forEach(c => { c.style.transform = ''; });
+    }
+
+    // SCENE 02 & 09 — WORD-BY-WORD SCRUBBED MANIFESTOS
+    document.querySelectorAll('[data-scrub-words]').forEach(container => {
+      const words = container.querySelectorAll('.w-scrub');
+      if (!words.length) return;
+      const rect = container.getBoundingClientRect();
+      const prog = clamp01((vh * 0.86 - rect.top) / (rect.height + vh * 0.36));
+      const litCount = Math.floor(prog * (words.length + 1));
+      words.forEach((w, i) => w.classList.toggle('is-lit', i < litCount));
+    });
+
+    // SCENE 03 — TERROIR PINNED 3-ACT DOCUMENTARY CROSSFADE
+    if (isDesktopCinema && terroirTrack && terroirPlates.length) {
+      const maxT = Math.max(1, terroirTrack.offsetHeight - vh);
+      const p = clamp01((smoothY - terroirTrack.offsetTop) / maxT);
+      const scaled = p * 3;
+      const idx = Math.min(2, Math.floor(scaled));
+      const localP = idx === 2 ? clamp01(scaled - 2) : clamp01(scaled - idx);
+      setTerroirAct(idx, localP);
+    }
+
+    // SCENE 05 — EXPANDING DEEP FOREST CINEMA PORTAL
+    if (isDesktopCinema && forestSection) {
+      const rect = forestSection.getBoundingClientRect();
+      const entry = clamp01((vh - rect.top) / (vh * 0.65));
+      const sideInset = ((1 - entry) * 4.2).toFixed(2);
+      const rad = Math.round((1 - entry) * 32);
+      forestSection.style.clipPath = entry < 0.99 ? `inset(0 ${sideInset}% round ${rad}px)` : 'none';
+    }
+
+    // SCENE 05B — DRONE FLYOVER PARALLAX ON SOIL FURROWS
+    if (droneWrap && droneImg) {
+      const rect = droneWrap.getBoundingClientRect();
+      if (rect.top < vh && rect.bottom > 0) {
+        const prog = clamp01((vh - rect.top) / (vh + rect.height));
+        droneImg.style.transform = `translate3d(0, ${(prog - 0.5) * -16}%, 0) scale(${1.04 + prog * 0.06})`;
+      }
+    }
+
+    // SCENE 05C — SCROLL-SCRUBBED LASER PIPELINE (01 -> 05)
+    if (pipeline && pipelineLaser) {
+      const rect = pipeline.getBoundingClientRect();
+      const prog = clamp01((vh * 0.85 - rect.top) / (vh * 0.52));
+      pipelineLaser.style.width = `${prog * 100}%`;
+      pipelineNodes.forEach((node, i) => {
+        node.classList.toggle('is-lit', prog >= i * 0.21);
+      });
+    }
+
+    // SCENE 08 — PINNED HORIZONTAL CINEMA FILMSTRIP GALLERY
+    if (isDesktopCinema && reelTrack && reelStrip) {
+      const maxR = Math.max(1, reelTrack.offsetHeight - vh);
+      const p = clamp01((smoothY - reelTrack.offsetTop) / maxR);
+      const maxShift = Math.max(0, reelStrip.scrollWidth - vw);
+      reelStrip.style.transform = `translate3d(${-p * maxShift}px, 0, 0)`;
+
+      // Inner counter-parallax on each photograph inside its moving frame
+      const innerShift = (p - 0.5) * 14;
+      reelImgs.forEach(img => {
+        img.style.transform = `translate3d(${innerShift}%, 0, 0)`;
+      });
+
+      const currentFrame = Math.min(9, Math.max(1, Math.round(p * 8) + 1));
+      if (reelCounter) reelCounter.textContent = `FRAME 0${currentFrame} / 09`;
+      if (reelProgressFill) reelProgressFill.style.width = `${11 + p * 89}%`;
+    }
+
+    // SCENE 09 — FOUNDER IMAGE PARALLAX
+    if (founderSection && founderImg) {
+      const rect = founderSection.getBoundingClientRect();
+      if (rect.top < vh && rect.bottom > 0) {
+        const prog = clamp01((vh - rect.top) / (vh + rect.height));
+        founderImg.style.transform = `translate3d(0, ${(prog - 0.5) * -12}%, 0) scale(${1.03 + prog * 0.06})`;
+      }
+    }
+
+    // OPPOSED DEPTH PARALLAX ON CARDS (Desktop)
+    if (isDesktopCinema) {
+      parallaxCards.forEach(card => {
+        const speed = parseFloat(card.getAttribute('data-parallax-speed') || '0');
+        const rect = card.getBoundingClientRect();
+        if (rect.top < vh * 1.15 && rect.bottom > -vh * 0.15) {
+          const offset = ((rect.top + rect.height * 0.5) - vh * 0.5) * speed;
+          card.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+        }
+      });
+    }
+
+    // FOOTER WORDMARK CLOSING CREDITS LIFT
+    if (footer && footerWordmark) {
+      const rect = footer.getBoundingClientRect();
+      if (rect.top < vh) {
+        const prog = clamp01((vh - rect.top) / (rect.height + vh * 0.25));
+        footerWordmark.style.transform = `translate3d(0, ${(1 - prog) * 38}px, 0) scale(${0.94 + prog * 0.06})`;
+      }
+    }
+
+    requestAnimationFrame(renderFrame);
+  }
+
+  requestAnimationFrame(renderFrame);
+}
+
+function triggerHeroCountersNow() {
+  document.querySelectorAll('#heroActTwo .counter[data-target]').forEach(el => {
+    if (el.dataset.counted === '1') return;
+    el.dataset.counted = '1';
+    runCounterElement(el);
+  });
+}
+
+/* ==========================================================================
+   2. NAVIGATION & ENKO FULLSCREEN MENU
+   ========================================================================== */
+function initNavigation() {
   const mobileToggle = document.getElementById('mobileToggleBtn');
   const drawer = document.getElementById('mobileDrawer');
   const backdrop = document.getElementById('drawerBackdrop');
@@ -183,28 +557,15 @@ function initNavigation() {
   const desktopLinks = Array.from(document.querySelectorAll('#desktopNav a[href^="#"]'));
   const backToTopBtn = document.getElementById('backToTopBtn');
 
-  // Map each desktop nav link to its target section for scroll spy
   const sections = desktopLinks
     .map(link => ({ link, el: document.querySelector(link.getAttribute('href')) }))
     .filter(item => item.el);
 
-  function updateOnScroll() {
+  function updateNavSpy() {
     const y = window.scrollY;
-    const docH = document.documentElement.scrollHeight - window.innerHeight;
-
-    header?.classList.toggle('scrolled', y > 40);
     backToTopBtn?.classList.toggle('visible', y > 450);
 
-    if (progressBar && docH > 0) {
-      progressBar.style.width = `${Math.min((y / docH) * 100, 100)}%`;
-    }
-
-    if (heroImg && y < window.innerHeight * 1.2) {
-      heroImg.style.transform = `translate3d(0, ${y * 0.14}px, 0)`;
-    }
-
-    // Highlight active section in sticky navbar
-    const scrollPos = y + 150;
+    const scrollPos = y + 160;
     let activeLink = sections[0]?.link;
     for (const item of sections) {
       if (item.el.offsetTop <= scrollPos) {
@@ -214,8 +575,8 @@ function initNavigation() {
     desktopLinks.forEach(l => l.classList.toggle('active', l === activeLink));
   }
 
-  window.addEventListener('scroll', updateOnScroll, { passive: true });
-  updateOnScroll();
+  window.addEventListener('scroll', updateNavSpy, { passive: true });
+  updateNavSpy();
 
   backToTopBtn?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1119,6 +1480,9 @@ function applyFullLanguage(lang) {
   if (typeof refreshCalculator === 'function') {
     refreshCalculator(false);
   }
+  if (typeof splitScrubWords === 'function') {
+    splitScrubWords();
+  }
 }
 
 /* ==========================================================================
@@ -1350,7 +1714,7 @@ function sendQuotation() {
           statusEl.textContent = t('form_rate_limit');
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
     if (turnstileState.enabled) {
       resetTurnstile('quote');
@@ -1378,6 +1742,27 @@ function initProductQuickSelect() {
 /* ==========================================================================
    5. STATS COUNTER ANIMATION
    ========================================================================== */
+function runCounterElement(el) {
+  const target = parseFloat(el.getAttribute('data-target'));
+  const prefix = el.getAttribute('data-prefix') || '';
+  const loc = numberLocale();
+  const duration = 1500;
+  const startTime = performance.now();
+
+  function tick(now) {
+    const p = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(2, -10 * p);
+    const current = Math.floor(eased * target);
+    el.textContent = `${prefix}${current.toLocaleString(loc)}`;
+    if (p < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      el.textContent = `${prefix}${target.toLocaleString(loc)}`;
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
 function initCounters() {
   const counters = document.querySelectorAll('.counter[data-target]');
   if (!counters.length) return;
@@ -1386,31 +1771,22 @@ function initCounters() {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const el = entry.target;
-        const target = parseFloat(el.getAttribute('data-target'));
-        const prefix = el.getAttribute('data-prefix') || '';
-        const loc = numberLocale();
-        let start = 0;
-        const duration = 1800;
-        const stepTime = 25;
-        const totalSteps = duration / stepTime;
-        const increment = target / totalSteps;
-
-        const timer = setInterval(() => {
-          start += increment;
-          if (start >= target) {
-            el.textContent = `${prefix}${target.toLocaleString(loc)}`;
-            clearInterval(timer);
-          } else {
-            el.textContent = `${prefix}${Math.floor(start).toLocaleString(loc)}`;
-          }
-        }, stepTime);
-
+        if (el.dataset.counted === '1') {
+          obs.unobserve(el);
+          return;
+        }
+        el.dataset.counted = '1';
+        runCounterElement(el);
         obs.unobserve(el);
       }
     });
-  }, { threshold: 0.2 });
+  }, { threshold: 0.25 });
 
-  counters.forEach(c => observer.observe(c));
+  counters.forEach(c => {
+    if (!c.closest('#heroActTwo') || window.innerWidth <= 900) {
+      observer.observe(c);
+    }
+  });
 }
 
 /* ==========================================================================
