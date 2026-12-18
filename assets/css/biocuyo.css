@@ -1112,8 +1112,9 @@ ol {
   margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 
+.alliance-strip-left h2,
 .alliance-strip-left h3 {
-  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
   font-weight: 500;
   letter-spacing: -0.025em;
   margin: 0.5rem 0 0.75rem;

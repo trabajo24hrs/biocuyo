@@ -253,20 +253,6 @@ function initScrollChrome() {
     }
     navLinks.forEach(l => l.classList.toggle('active', l === activeLink));
 
-    const manifesto = document.getElementById('manifestoReveal');
-    if (manifesto) {
-      const phrases = manifesto.querySelectorAll('.manifesto-phrase');
-      if (phrases.length) {
-        const rect = manifesto.getBoundingClientRect();
-        const viewH = window.innerHeight;
-        const progress = Math.max(0, Math.min(1, (viewH * 0.84 - rect.top) / (rect.height + viewH * 0.25)));
-        const litCount = Math.ceil(progress * phrases.length);
-        phrases.forEach((phrase, idx) => {
-          phrase.classList.toggle('is-lit', idx < Math.max(1, litCount));
-        });
-      }
-    }
-
     ticking = false;
   }
 
@@ -350,6 +336,7 @@ const FULL_TRANSLATIONS = {
   es: {
     // Preloader & Navigation
     preloader_tagline: "COMERCIO EXTERIOR &middot; VALLE DE UCO",
+    top_link_biocuyo: "BIO CUYO EXPORTACIONES S.A.S. (COMEX)",
     top_link_agro: "AGROPETTINA S.A.S. (PRODUCCI&Oacute;N EN ORIGEN) &#8599;",
     nav_home: "Inicio",
     nav_about: "Nosotros",
@@ -364,7 +351,6 @@ const FULL_TRANSLATIONS = {
     drawer_agro_link: "Ir a Finca Agropettina &rarr;",
 
     // Hero
-    hero_bar_left: "COMERCIO EXTERIOR &middot; EXPORTACI&Oacute;N DIRECTA",
     hero_eyebrow: "MENDOZA &middot; ARGENTINA",
     hero_headline_1: "Nuestro legado al mundo",
     hero_headline_2: "desde el Valle de Uco.",
@@ -381,9 +367,6 @@ const FULL_TRANSLATIONS = {
     stat_virus: "Semilla Gen&eacute;tica Propia",
 
     // Stage I: Nosotros, Sinergia, Historia & GLOBALG.A.P.
-    rail_about_idx: "[ 01 &mdash; NOSOTROS ]",
-    rail_about_note: "Integraci&oacute;n vertical agroindustrial entre producci&oacute;n en origen y comercio exterior directo.",
-    manifesto_html: "<span class=\"manifesto-phrase is-lit\">En Bio Cuyo concebimos la exportaci&oacute;n desde el origen,</span> <span class=\"manifesto-phrase\">planificando junto a nuestra empresa productora</span> <span class=\"manifesto-phrase\">desde la cosecha exactamente qu&eacute; mercader&iacute;a ofrecer</span> <span class=\"manifesto-phrase\">a cada mercado del mundo.</span>",
     synergy_badge: "Integraci&oacute;n Vertical Agroindustrial",
     synergy_title: "Un equipo desde origen junto con AgroPettina SAS",
     synergy_desc: "En <strong>Bio Cuyo</strong> concebimos la exportaci&oacute;n desde el origen. Trabajamos en sinergia con nuestra empresa productora para planificar, desde la cosecha, exactamente qu&eacute; mercader&iacute;a ofrecer a nuestros clientes y lo que est&aacute; buscando el comercio.",
@@ -521,7 +504,6 @@ const FULL_TRANSLATIONS = {
     gal_cap7: "Zanahoria de gen&eacute;tica h&iacute;brida",
     gal_cap8: "Uniformidad de calibre y color",
     gal_cap9: "Valle de Uco, Mendoza &mdash; Origen",
-    founder_eyebrow: "[ SEGUNDA GENERACI&Oacute;N &middot; EXPORTADORES DIRECTOS ]",
     founder_quote: "Estamos muy orgullosos de poder ser la segunda generaci&oacute;n que contin&uacute;a con este legado y la primera en convertirse en exportadores directos. Nuestro objetivo ha sido siempre mantener la calidad de nuestra producci&oacute;n de ajo en lo m&aacute;s alto del mercado mundial.",
     founder_title: "Director General &bull; Bio Cuyo Exportaciones S.A.S.",
 
@@ -601,6 +583,7 @@ const FULL_TRANSLATIONS = {
   en: {
     // Preloader & Navigation
     preloader_tagline: "INTERNATIONAL TRADE &middot; UCO VALLEY",
+    top_link_biocuyo: "BIO CUYO EXPORTACIONES S.A.S. (GLOBAL TRADE)",
     top_link_agro: "AGROPETTINA S.A.S. (SINGLE-ORIGIN FARMLAND) &#8599;",
     nav_home: "Home",
     nav_about: "About Us",
@@ -615,7 +598,6 @@ const FULL_TRANSLATIONS = {
     drawer_agro_link: "Visit Agropettina Farmland &rarr;",
 
     // Hero
-    hero_bar_left: "INTERNATIONAL TRADE &middot; DIRECT EXPORT",
     hero_eyebrow: "MENDOZA &middot; ARGENTINA",
     hero_headline_1: "Our legacy to the world",
     hero_headline_2: "from the Uco Valley.",
@@ -632,9 +614,6 @@ const FULL_TRANSLATIONS = {
     stat_virus: "Proprietary Seed Genetics",
 
     // Stage I: Nosotros, Sinergia, Historia & GLOBALG.A.P.
-    rail_about_idx: "[ 01 &mdash; ABOUT US ]",
-    rail_about_note: "Vertical agribusiness integration connecting farming at origin with direct global export.",
-    manifesto_html: "<span class=\"manifesto-phrase is-lit\">At Bio Cuyo we conceive exporting from the very origin,</span> <span class=\"manifesto-phrase\">planning together with our farming company</span> <span class=\"manifesto-phrase\">right from the harvest exactly what produce to offer</span> <span class=\"manifesto-phrase\">to every market worldwide.</span>",
     synergy_badge: "Vertical Agribusiness Integration",
     synergy_title: "One team from origin together with AgroPettina SAS",
     synergy_desc: "At <strong>Bio Cuyo</strong>, we conceive exporting from the very origin. We work in synergy with our farming company to plan, right from the harvest, exactly what produce to offer our clients and what the market is looking for.",
@@ -772,7 +751,6 @@ const FULL_TRANSLATIONS = {
     gal_cap7: "Hybrid-genetics carrots",
     gal_cap8: "Uniform size and color",
     gal_cap9: "Uco Valley, Mendoza &mdash; Origin",
-    founder_eyebrow: "[ SECOND GENERATION &middot; DIRECT EXPORTERS ]",
     founder_quote: "We are very proud to be the second generation continuing this legacy and the first to become direct exporters. Our goal has always been to keep the quality of our garlic production at the very top of the world market.",
     founder_title: "Managing Director &bull; Bio Cuyo Exportaciones S.A.S.",
 
@@ -852,6 +830,7 @@ const FULL_TRANSLATIONS = {
   pt: {
     // Preloader & Navigation
     preloader_tagline: "COM&Eacute;RCIO EXTERIOR &middot; VALE DE UCO",
+    top_link_biocuyo: "BIO CUYO EXPORTACIONES S.A.S. (COMEX)",
     top_link_agro: "AGROPETTINA S.A.S. (PRODU&Ccedil;&Atilde;O NA ORIGEM) &#8599;",
     nav_home: "In&iacute;cio",
     nav_about: "Sobre N&oacute;s",
@@ -866,7 +845,6 @@ const FULL_TRANSLATIONS = {
     drawer_agro_link: "Ir para Fazenda Agropettina &rarr;",
 
     // Hero
-    hero_bar_left: "COM&Eacute;RCIO EXTERIOR &middot; EXPORTA&Ccedil;&Atilde;O DIRETA",
     hero_eyebrow: "MENDOZA &middot; ARGENTINA",
     hero_headline_1: "Nosso legado ao mundo",
     hero_headline_2: "a partir do Vale de Uco.",
@@ -883,9 +861,6 @@ const FULL_TRANSLATIONS = {
     stat_virus: "Semente Gen&eacute;tica Pr&oacute;pria",
 
     // Stage I: Nosotros, Sinergia, Historia & GLOBALG.A.P.
-    rail_about_idx: "[ 01 &mdash; SOBRE N&Oacute;S ]",
-    rail_about_note: "Integra&ccedil;&atilde;o vertical agroindustrial entre produ&ccedil;&atilde;o na origem e com&eacute;rcio exterior direto.",
-    manifesto_html: "<span class=\"manifesto-phrase is-lit\">Na Bio Cuyo concebemos a exporta&ccedil;&atilde;o desde a origem,</span> <span class=\"manifesto-phrase\">planejando junto &agrave; nossa empresa produtora</span> <span class=\"manifesto-phrase\">desde a colheita exatamente qual mercadoria oferecer</span> <span class=\"manifesto-phrase\">a cada mercado do mundo.</span>",
     synergy_badge: "Integra&ccedil;&atilde;o Vertical Agroindustrial",
     synergy_title: "Uma equipe desde a origem junto com a AgroPettina SAS",
     synergy_desc: "Na <strong>Bio Cuyo</strong>, concebemos a exporta&ccedil;&atilde;o desde a origem. Trabalhamos em sinergia com nossa empresa produtora para planejar, desde a colheita, exatamente qual mercadoria oferecer aos nossos clientes e o que o mercado est&aacute; buscando.",
@@ -1023,7 +998,6 @@ const FULL_TRANSLATIONS = {
     gal_cap7: "Cenoura de gen&eacute;tica h&iacute;brida",
     gal_cap8: "Uniformidade de calibre e cor",
     gal_cap9: "Vale de Uco, Mendoza &mdash; Origem",
-    founder_eyebrow: "[ SEGUNDA GERA&Ccedil;&Atilde;O &middot; EXPORTADORES DIRETOS ]",
     founder_quote: "Temos muito orgulho de ser a segunda gera&ccedil;&atilde;o que continua este legado e a primeira a se tornar exportadora direta. Nosso objetivo sempre foi manter a qualidade da nossa produ&ccedil;&atilde;o de alho no mais alto n&iacute;vel do mercado mundial.",
     founder_title: "Diretor Geral &bull; Bio Cuyo Exportaciones S.A.S.",
 
