@@ -6,6 +6,9 @@
 // Número de WhatsApp comercial oficial
 const WHATSAPP_NUMBER = '5492622506118';
 
+// Cambiar a false cuando agropettina.com esté publicado para abrir el sitio directamente
+const AGROPETTINA_UNDER_REDESIGN = true;
+
 // Endpoints internos de Cloudflare Pages Functions (ningún secreto ni webhook vive en el navegador)
 const API_CONFIG_URL = '/api/config';
 const API_SUBMIT_URL = '/api/submit';
@@ -140,6 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFullLanguageSwitcher();
   initCounters();
   initGalleryLightbox();
+  initAgroRedesignModal();
   initContactForm();
 });
 
@@ -488,7 +492,12 @@ const FULL_TRANSLATIONS = {
     footer_col_comex: "Contacto Comex",
     footer_rights: "&copy; 2026 <strong>Bio Cuyo Exportaciones S.A.S.</strong> &mdash; Todos los Derechos Reservados.",
     footer_tech: "Desarrollado con Arquitectura Web Est&aacute;tica Ultrarr&aacute;pida y Cero Costo de Servidor.",
-    whatsapp_float: "Comex WhatsApp"
+    whatsapp_float: "Comex WhatsApp",
+    agro_modal_badge: "Sitio en redise&ntilde;o",
+    agro_modal_title: "Pr&oacute;ximamente en agropettina.com",
+    agro_modal_desc: "Estamos renovando el sitio web de <strong>AgroPettina S.A.S.</strong>, nuestra empresa productora en el Valle de Uco. Muy pronto estar&aacute; disponible en <strong>agropettina.com</strong>.",
+    agro_modal_ig: "Seguir en @agropettina",
+    agro_modal_close: "Entendido"
   },
 
   en: {
@@ -736,7 +745,12 @@ const FULL_TRANSLATIONS = {
     footer_col_comex: "Comex Contact",
     footer_rights: "&copy; 2026 <strong>Bio Cuyo Exportaciones S.A.S.</strong> &mdash; All Rights Reserved.",
     footer_tech: "Built on an ultra-fast static web architecture with zero server cost.",
-    whatsapp_float: "WhatsApp Comex"
+    whatsapp_float: "WhatsApp Comex",
+    agro_modal_badge: "Website under redesign",
+    agro_modal_title: "Coming soon at agropettina.com",
+    agro_modal_desc: "We are redesigning the website of <strong>AgroPettina S.A.S.</strong>, our farming company in the Uco Valley. It will be live soon at <strong>agropettina.com</strong>.",
+    agro_modal_ig: "Follow @agropettina",
+    agro_modal_close: "Got it"
   },
 
   pt: {
@@ -984,7 +998,12 @@ const FULL_TRANSLATIONS = {
     footer_col_comex: "Contato Comex",
     footer_rights: "&copy; 2026 <strong>Bio Cuyo Exportaciones S.A.S.</strong> &mdash; Todos os Direitos Reservados.",
     footer_tech: "Desenvolvido com Arquitetura Web Est&aacute;tica Ultrarr&aacute;pida e Custo Zero de Servidor.",
-    whatsapp_float: "WhatsApp Comex"
+    whatsapp_float: "WhatsApp Comex",
+    agro_modal_badge: "Site em reformula&ccedil;&atilde;o",
+    agro_modal_title: "Em breve em agropettina.com",
+    agro_modal_desc: "Estamos renovando o site da <strong>AgroPettina S.A.S.</strong>, nossa empresa produtora no Vale de Uco. Muito em breve estar&aacute; dispon&iacute;vel em <strong>agropettina.com</strong>.",
+    agro_modal_ig: "Seguir @agropettina",
+    agro_modal_close: "Entendido"
   }
 };
 
@@ -1368,6 +1387,45 @@ function initGalleryLightbox() {
   closeBtn?.addEventListener('click', close);
   box.addEventListener('click', (e) => { if (e.target === box) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+}
+
+/* ==========================================================================
+   6b. AGROPETTINA REDESIGN NOTICE MODAL
+   ========================================================================== */
+function initAgroRedesignModal() {
+  if (!AGROPETTINA_UNDER_REDESIGN) return;
+  const modal = document.getElementById('agroModal');
+  const closeBtn = document.getElementById('agroModalClose');
+  const okBtn = document.getElementById('agroModalOk');
+  const triggers = document.querySelectorAll('[data-agro-link]');
+  if (!modal || !triggers.length) return;
+
+  let lastTrigger = null;
+
+  const open = (trigger) => {
+    lastTrigger = trigger || null;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  };
+
+  const close = () => {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    lastTrigger?.focus();
+  };
+
+  triggers.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      open(link);
+    });
+  });
+
+  closeBtn?.addEventListener('click', close);
+  okBtn?.addEventListener('click', close);
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
 }
 
 /* ==========================================================================

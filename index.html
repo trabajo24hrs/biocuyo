@@ -28,7 +28,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/biocuyo.css?v=5.8">
+  <link rel="stylesheet" href="assets/css/biocuyo.css?v=5.9">
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
@@ -82,8 +82,8 @@
           </svg>
           <span data-i18n="top_link_biocuyo"><strong>Bio Cuyo Exportaciones S.A.S.</strong> (Comex)</span>
         </a>
-        <a href="../agropetina/index.html" class="ecosystem-brand-link"
-          title="Ir a Agropettina - Finca y Producci&oacute;n">
+        <a href="https://agropettina.com" target="_blank" rel="noopener" class="ecosystem-brand-link" data-agro-link
+          title="Agropettina S.A.S. &mdash; agropettina.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2a9 9 0 0 1 9 9c0 4.97-4.03 9-9 9s-9-4.03-9-9a9 9 0 0 1 9-9z"></path>
             <path d="M12 6v6l4 2"></path>
@@ -183,7 +183,8 @@
       <li><a href="#cotizador" data-i18n="nav_quote">Cotizador</a></li>
       <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
       <li class="drawer-agro-item">
-        <a href="../agropetina/index.html" class="drawer-agro-link" data-i18n="drawer_agro_link">Ir a Finca Agropettina
+        <a href="https://agropettina.com" target="_blank" rel="noopener" class="drawer-agro-link" data-agro-link
+          data-i18n="drawer_agro_link">Ir a Finca Agropettina
           &rarr;</a>
       </li>
     </ul>
@@ -303,7 +304,8 @@
               <span style="font-weight: 800; color: var(--text-muted);">&times;</span>
               <span class="partner-pill">Bio Cuyo</span>
             </div>
-            <a href="../agropetina/index.html" class="btn btn-emerald btn-sm">
+            <a href="https://agropettina.com" target="_blank" rel="noopener" class="btn btn-emerald btn-sm"
+              data-agro-link>
               <span data-i18n="synergy_btn">Visitar Web de Agropettina</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="9 18 15 12 9 6"></polyline>
@@ -1202,7 +1204,8 @@
               <span class="footer-contact-icon">&bull;</span>
               <div>
                 <strong data-i18n="contact_lbl_origin">Producci&oacute;n en Origen:</strong><br>
-                <span data-i18n="contact_val_origin">En alianza con</span> <a href="../agropetina/index.html"
+                <span data-i18n="contact_val_origin">En alianza con</span> <a href="https://agropettina.com"
+                  target="_blank" rel="noopener" data-agro-link
                   style="color: var(--brand-emerald-600); font-weight: 700;">Agropettina S.A.S.</a>
               </div>
             </div>
@@ -1281,7 +1284,7 @@
         <div>
           <h4 class="footer-heading" data-i18n="footer_col_eco">Ecosistema</h4>
           <ul class="footer-links-list">
-            <li><a href="../agropetina/index.html">Agropettina S.A.S.</a></li>
+            <li><a href="https://agropettina.com" target="_blank" rel="noopener" data-agro-link>Agropettina S.A.S.</a></li>
             <li><a href="#infraestructura" data-i18n="fac1_name">Semilla Gen&eacute;tica Propia</a></li>
             <li><a href="#infraestructura" data-i18n="fac2_name">Planta de Empaque Tunuy&aacute;n</a></li>
             <li><a href="#infraestructura" data-i18n="fac3_name">C&aacute;maras de Fr&iacute;o Tunuy&aacute;n</a></li>
@@ -1331,6 +1334,41 @@
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 
+  <!-- AgroPettina Redesign Notice Modal -->
+  <div class="agro-modal-backdrop" id="agroModal" role="dialog" aria-modal="true" aria-labelledby="agroModalTitle"
+    hidden>
+    <div class="agro-modal-card">
+      <button type="button" class="agro-modal-close" id="agroModalClose" aria-label="Cerrar">&times;</button>
+      <div class="agro-modal-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+      </div>
+      <span class="agro-modal-badge" data-i18n="agro_modal_badge">Sitio en redise&ntilde;o</span>
+      <h3 class="agro-modal-title" id="agroModalTitle" data-i18n="agro_modal_title">Pr&oacute;ximamente en
+        agropettina.com</h3>
+      <p class="agro-modal-desc" data-i18n="agro_modal_desc">
+        Estamos renovando el sitio web de <strong>AgroPettina S.A.S.</strong>, nuestra empresa productora en el Valle
+        de Uco. Muy pronto estar&aacute; disponible en <strong>agropettina.com</strong>.
+      </p>
+      <div class="agro-modal-actions">
+        <a href="https://www.instagram.com/agropettina/" target="_blank" rel="noopener" class="btn btn-emerald btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span data-i18n="agro_modal_ig">Seguir en @agropettina</span>
+        </a>
+        <button type="button" class="btn btn-secondary btn-sm" id="agroModalOk"
+          data-i18n="agro_modal_close">Entendido</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Back to Top Button -->
   <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Volver al inicio"
     title="Volver al inicio">
@@ -1352,7 +1390,7 @@
   </a>
 
   <!-- Scripts -->
-  <script src="assets/js/biocuyo.js?v=5.8"></script>
+  <script src="assets/js/biocuyo.js?v=5.9"></script>
 </body>
 
 </html>

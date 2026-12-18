@@ -3081,3 +3081,152 @@ button {
   display: none;
   margin-bottom: 0;
 }
+
+/* --- AgroPettina Redesign Notice Modal --- */
+.agro-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  background: rgba(5, 13, 26, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.agro-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 2rem 2rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  overflow: hidden;
+  animation: agroModalIn 0.2s ease-out;
+}
+
+.agro-modal-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-emerald-500), var(--brand-gold-400));
+}
+
+@keyframes agroModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.agro-modal-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.agro-modal-close:hover {
+  color: var(--text-main);
+  background: var(--bg-tertiary);
+}
+
+.agro-modal-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1rem;
+  border-radius: var(--radius-full);
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  color: var(--brand-emerald-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="dark"] .agro-modal-icon {
+  color: var(--brand-emerald-500);
+}
+
+.agro-modal-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: rgba(229, 164, 41, 0.15);
+  border: 1px solid rgba(229, 164, 41, 0.35);
+  color: var(--brand-gold-600);
+  margin-bottom: 0.85rem;
+}
+
+[data-theme="dark"] .agro-modal-badge {
+  color: var(--brand-gold-400);
+}
+
+.agro-modal-title {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+  margin-bottom: 0.7rem;
+}
+
+.agro-modal-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.agro-modal-desc strong {
+  color: var(--text-main);
+}
+
+.agro-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .agro-modal-card {
+    padding: 2rem 1.35rem 1.5rem;
+  }
+
+  .agro-modal-actions {
+    flex-direction: column;
+  }
+
+  .agro-modal-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
