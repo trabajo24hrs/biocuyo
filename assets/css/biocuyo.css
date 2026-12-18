@@ -454,7 +454,7 @@ ol {
 
 .logo-img {
   grid-area: 1 / 1;
-  height: 44px;
+  height: 42px;
   width: auto;
   object-fit: contain;
   transition: opacity 0.35s var(--ease-editorial);
@@ -1076,6 +1076,17 @@ ol {
 .alliance-strip-right {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem 1.5rem;
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--hairline);
+}
+
+.alliance-logo-img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .partner-pills-pair {
@@ -2404,7 +2415,7 @@ ol {
 }
 
 .footer-logo-link img {
-  height: 52px;
+  height: 48px;
   width: auto;
   margin-bottom: 1.25rem;
 }
@@ -2634,17 +2645,17 @@ ol {
   color: var(--bg-canvas);
 }
 
-.agro-modal-icon {
-  width: 54px;
-  height: 54px;
-  margin: 0 auto 1rem;
-  border-radius: 50%;
-  background-color: rgba(64, 79, 29, 0.1);
-  border: 1px solid rgba(64, 79, 29, 0.3);
-  color: var(--bg-olive);
+.agro-modal-logo-wrap {
   display: flex;
   align-items: center;
   justify-content: center;
+  margin: 0 auto 1.15rem;
+}
+
+.agro-modal-logo {
+  height: 84px;
+  width: auto;
+  object-fit: contain;
 }
 
 .agro-modal-badge {
@@ -2700,18 +2711,25 @@ ol {
   z-index: 950;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.75rem 1.2rem;
+  gap: 0.6rem;
+  padding: 0.72rem 1.2rem;
   border-radius: var(--radius-pill);
   background-color: var(--bg-soil);
   color: var(--ink-on-dark);
   border: 1px solid var(--hairline-dark-strong);
-  transition: transform 0.25s var(--ease-editorial), background-color 0.25s ease;
+  transition: transform 0.25s var(--ease-editorial), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.whatsapp-pill-icon {
+  color: var(--accent-lime);
+  flex-shrink: 0;
+  display: block;
 }
 
 .whatsapp-pill:hover {
   transform: translateY(-2px);
   background-color: var(--bg-olive);
+  border-color: var(--accent-lime);
 }
 
 .back-to-top-btn {
@@ -2829,6 +2847,17 @@ ol {
   }
 }
 
+@media (max-width: 1080px) {
+  .alliance-strip-right {
+    width: 100%;
+    padding-left: 0;
+    padding-top: 1.15rem;
+    border-left: none;
+    border-top: 1px solid var(--hairline);
+    justify-content: space-between;
+  }
+}
+
 @media (max-width: 980px) {
   .story-cert-grid,
   .varieties-grid {
@@ -2915,7 +2944,7 @@ ol {
   }
 
   .logo-img {
-    height: 36px;
+    height: 34px;
   }
 
   .hero-section {
