@@ -2667,7 +2667,7 @@ button {
 }
 
 /* ==========================================================================
-   19. Story, GLOBALG.A.P., Varietal Program & 5-Step Traceability (v3.3)
+   19. Story, GLOBALG.A.P. & 5-Step Traceability (v3.3)
    ========================================================================== */
 
 /* --- Story & GLOBALG.A.P. Cards under Synergy Banner --- */
@@ -2797,127 +2797,6 @@ button {
   font-weight: 600;
 }
 
-/* --- Varietal Program, Volumes & Field Trials Strip --- */
-.varietal-program-wrap {
-  margin-top: 2.75rem;
-  padding: 2.25rem;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-}
-
-.varietal-program-header {
-  text-align: center;
-  margin-bottom: 1.75rem;
-}
-
-.varietal-program-title {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--text-main);
-  margin-top: 0.25rem;
-}
-
-.varietal-program-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-.varietal-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.varietal-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.varietal-badge {
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  padding: 0.3rem 0.7rem;
-  border-radius: var(--radius-full);
-  background: rgba(229, 164, 41, 0.16);
-  color: var(--brand-gold-600);
-  border: 1px solid rgba(229, 164, 41, 0.35);
-}
-
-[data-theme="dark"] .varietal-badge {
-  color: var(--brand-gold-400);
-}
-
-.varietal-badge-red {
-  background: rgba(225, 29, 72, 0.12);
-  color: #be123c;
-  border-color: rgba(225, 29, 72, 0.3);
-}
-
-[data-theme="dark"] .varietal-badge-red {
-  color: #fb7185;
-}
-
-.varietal-badge-green {
-  background: rgba(16, 185, 129, 0.14);
-  color: var(--brand-emerald-700);
-  border-color: rgba(16, 185, 129, 0.3);
-}
-
-[data-theme="dark"] .varietal-badge-green {
-  color: var(--brand-emerald-500);
-}
-
-.varietal-origin {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--text-light);
-}
-
-.varietal-desc {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin: 0;
-  flex-grow: 1;
-}
-
-.varietal-meta-list {
-  border-top: 1px solid var(--border-color);
-  padding-top: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.varietal-meta-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.75rem;
-  font-size: 0.8rem;
-}
-
-.varietal-meta-item span {
-  color: var(--text-muted);
-}
-
-.varietal-meta-item strong {
-  color: var(--text-main);
-  text-align: right;
-  font-weight: 700;
-}
-
 /* --- 5-Step Traceability Bar ("Paso a paso") --- */
 .process-steps-bar {
   margin-top: 2.25rem;
@@ -3009,10 +2888,6 @@ button {
     gap: 2.5rem;
   }
 
-  .varietal-program-grid {
-    grid-template-columns: 1fr;
-  }
-
   .process-steps-list {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -3035,10 +2910,6 @@ button {
   .story-card,
   .cert-card {
     padding: 1.5rem;
-  }
-
-  .varietal-program-wrap {
-    padding: 1.5rem 1.25rem;
   }
 
   .process-steps-bar {

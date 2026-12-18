@@ -300,7 +300,7 @@ function buildEmailContent(data) {
   const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;max-width:680px;">
       <h2 style="margin:0 0 12px;color:#065f46;">${escapeHtml(subject)}</h2>
-      <p style="margin:0 0 16px;color:#475569;font-size:14px;">Solicitud recibida desde el sitio web oficial de BioCuyo Exportaciones S.A.S.</p>
+      <p style="margin:0 0 16px;color:#475569;font-size:14px;">Solicitud recibida desde el sitio web oficial de Bio Cuyo Exportaciones S.A.S.</p>
       <table style="border-collapse:collapse;width:100%;font-size:14px;">${htmlRows}</table>
     </div>
   `.trim();

@@ -246,7 +246,7 @@ const FULL_TRANSLATIONS = {
   es: {
     // Top Bar
     top_group_label: "Grupo Pettina Agroexportador:",
-    top_link_biocuyo: "<strong>BioCuyo Exportaciones S.A.S.</strong> (Comex)",
+    top_link_biocuyo: "<strong>Bio Cuyo Exportaciones S.A.S.</strong> (Comex)",
     top_link_agro: "Agropettina S.A.S. (Producci&oacute;n en Origen)",
 
     // Header & Navigation
@@ -279,8 +279,8 @@ const FULL_TRANSLATIONS = {
 
     // Synergy Banner
     synergy_badge: "Integraci&oacute;n Vertical Agroindustrial",
-    synergy_title: "Finca Propia (Agropettina) + Exportaci&oacute;n Directa (BioCuyo)",
-    synergy_desc: "Sin intermediarios. Nuestra firma productora <strong>Agropettina S.A.S.</strong> cultiva 350 hect&aacute;reas en los mejores suelos del Valle de Uco, y <strong>BioCuyo Exportaciones S.A.S.</strong> gestiona el comercio exterior, la trazabilidad fitosanitaria y el despacho directo a los principales mercados del mundo.",
+    synergy_title: "Un equipo desde origen junto con AgroPettina SAS",
+    synergy_desc: "En <strong>Bio Cuyo</strong> concebimos la exportaci&oacute;n desde el origen. Trabajamos en sinergia con nuestra empresa productora para planificar, desde la cosecha, exactamente qu&eacute; mercader&iacute;a ofrecer a nuestros clientes y lo que est&aacute; buscando el comercio.",
     synergy_btn: "Visitar Web de Agropettina",
 
     // Story & GLOBALG.A.P.
@@ -335,32 +335,12 @@ const FULL_TRANSLATIONS = {
     btn_req_spec: "Solicitar Cotizaci&oacute;n",
     btn_contact_spec: "Consultar Disponibilidad",
 
-    // Varietal Program & El Cepillo Trials
-    prog_pre: "Programa Varietal &amp; Escala Comercial",
-    prog_title: "Variedades Comerciales, Vol&uacute;menes y Ensayos a Campo",
-    prog_lbl_vol: "Volumen estimado:",
-    prog_lbl_win: "Ventana comercial:",
-    prog_lbl_load: "Carga por env&iacute;o:",
-    prog_c1_desc: "Alta uniformidad de bulbos y gen&eacute;tica de centro &uacute;nico. Piel externa cobrizo dorado, estructura firme y gran potencial de almacenamiento para env&iacute;os internacionales.",
-    prog_c1_win: "Febrero a Julio",
-    prog_c1_load: "1.200 bolsas de 20 kg (24.000 kg)",
-    prog_c2_desc: "Sistema radicular vigoroso y forma globosa redonda y uniforme. Destaca por su piel externa rojo intenso y brillante, intensa coloraci&oacute;n interna y poscosecha confiable para exportaci&oacute;n en fresco.",
-    prog_c2_win: "Febrero a Junio",
-    prog_c2_load: "1.200 bolsas de 20 kg (24.000 kg)",
-    prog_c3_badge: "ENSAYOS &laquo;EL CEPILLO&raquo; &amp; ZANAHORIA",
-    prog_c3_desc: "En nuestros lotes de ensayo en <strong>El Cepillo</strong> validamos nuevas generaciones h&iacute;bridas como <strong>Anillo, Sabroso y Oloroso</strong> (Nunhems), evaluando adaptaci&oacute;n regional, rendimiento y poscosecha.",
-    prog_c3_lbl1: "Zanahoria (mercado interno):",
-    prog_c3_lbl2: "Gen&eacute;tica:",
-    prog_c3_val2: "100% h&iacute;brida y semillas certificadas",
-
     // Logistics & Reefer
     log_pre: "Comercio Exterior",
     log_title: "Log&iacute;stica Internacional y Embarque",
     log_sub: "Cuidamos cada eslab&oacute;n desde el empaque hasta el arribo del puerto convenido.",
     log_item1_t: "Incoterms Operativos: FOB, CIF y FCA",
     log_item1_d: "Operamos despachos mar&iacute;timos desde el puerto de Buenos Aires y San Antonio, Chile, as&iacute; como tr&aacute;nsitos terrestres refrigerados puerta a puerta para todo el mundo.",
-    log_item2_t: "Trazabilidad Fitosanitaria Integral (SENASA)",
-    log_item2_d: "Cada lote cuenta con c&oacute;digo de trazabilidad georreferenciado, garantizando origen espec&iacute;fico en Valle de Uco, libre de plagas cuarentenarias y apto para los controles m&aacute;s rigurosos.",
     log_item3_t: "Opciones de Embalaje con Marca Propia",
     log_item3_d: "Caja de cart&oacute;n corrugado de <strong>10 kg</strong> con dise&ntilde;o propio exportador y caja de cart&oacute;n corrugado de <strong>13,6 kg (30 libras)</strong> con dise&ntilde;o propio (utilizada para Europa).",
     reefer_card_title: "Ficha T&eacute;cnica Contenedor Reefer 40 pies",
@@ -428,7 +408,7 @@ const FULL_TRANSLATIONS = {
     proc_s5: "Distribuci&oacute;n internacional",
 
     // Gallery
-    gal_pre: "Galer&iacute;a BioCuyo",
+    gal_pre: "Galer&iacute;a Bio Cuyo",
     gal_title: "Producto, Empaque y Exportaci&oacute;n",
     gal_sub: "Im&aacute;genes reales de nuestra cosecha, selecci&oacute;n de bulbos, empaque y campos en el Valle de Uco.",
     gal_cap1: "Empaque exportador de ajo fresco",
@@ -443,7 +423,7 @@ const FULL_TRANSLATIONS = {
 
     // Founder Quote
     founder_quote: "Estamos muy orgullosos de poder ser la segunda generaci&oacute;n que contin&uacute;a con este legado y la primera en convertirse en exportadores directos. Nuestro objetivo ha sido siempre mantener la calidad de nuestra producci&oacute;n de ajo en lo m&aacute;s alto del mercado mundial.",
-    founder_title: "Director General &bull; BioCuyo Exportaciones S.A.S.",
+    founder_title: "Director General &bull; Bio Cuyo Exportaciones S.A.S.",
 
     // Calculator
     calc_pre: "Comex Online",
@@ -496,17 +476,17 @@ const FULL_TRANSLATIONS = {
     contact_ph_msg: "Especifique requerimiento de producto, calibres y volumen de interés...",
     contact_btn_send: "Enviar Mensaje a Comercio Exterior",
     contact_sending: "Enviando mensaje...",
-    contact_alert: "Mensaje enviado con éxito. El departamento de Comercio Exterior de BioCuyo Exportaciones se comunicará a la brevedad.",
+    contact_alert: "Mensaje enviado con éxito. El departamento de Comercio Exterior de Bio Cuyo Exportaciones se comunicará a la brevedad.",
     contact_error: "No pudimos enviar el mensaje en este momento. Por favor escribinos directamente por WhatsApp o por email.",
     form_verify_pending: "Completá la verificación de seguridad y volvé a intentarlo.",
     form_rate_limit: "Se realizaron demasiados envíos recientes. Por favor aguardá unos minutos o escribinos directamente por WhatsApp.",
 
     // Footer
-    footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; M&aacute;s de 35 a&ntilde;os cultivando excelencia en el Valle de Uco, Mendoza. Exportaci&oacute;n directa de ajo fresco con semilla gen&eacute;tica propia, trazabilidad garantizada e inocuidad internacional.",
+    footer_desc: "Bio Cuyo Exportaciones S.A.S. &mdash; M&aacute;s de 35 a&ntilde;os cultivando excelencia en el Valle de Uco, Mendoza. Exportaci&oacute;n directa de ajo fresco con semilla gen&eacute;tica propia, trazabilidad garantizada e inocuidad internacional.",
     footer_col_nav: "Navegaci&oacute;n",
     footer_col_eco: "Ecosistema",
     footer_col_comex: "Contacto Comex",
-    footer_rights: "&copy; 2026 <strong>BioCuyo Exportaciones S.A.S.</strong> &mdash; Todos los Derechos Reservados.",
+    footer_rights: "&copy; 2026 <strong>Bio Cuyo Exportaciones S.A.S.</strong> &mdash; Todos los Derechos Reservados.",
     footer_tech: "Desarrollado con Arquitectura Web Est&aacute;tica Ultrarr&aacute;pida y Cero Costo de Servidor.",
     whatsapp_float: "Comex WhatsApp"
   },
@@ -514,7 +494,7 @@ const FULL_TRANSLATIONS = {
   en: {
     // Top Bar
     top_group_label: "Pettina Agribusiness Group:",
-    top_link_biocuyo: "<strong>BioCuyo Exportaciones S.A.S.</strong> (Global Trade)",
+    top_link_biocuyo: "<strong>Bio Cuyo Exportaciones S.A.S.</strong> (Global Trade)",
     top_link_agro: "Agropettina S.A.S. (Single-Origin Farmland)",
 
     // Header & Navigation
@@ -547,8 +527,8 @@ const FULL_TRANSLATIONS = {
 
     // Synergy Banner
     synergy_badge: "Vertical Agribusiness Integration",
-    synergy_title: "Own Farmland (Agropettina) + Direct Export (BioCuyo)",
-    synergy_desc: "Zero middlemen. Our farming division <strong>Agropettina S.A.S.</strong> cultivates 350 hectares in the premier soils of the Uco Valley, while <strong>BioCuyo Exportaciones S.A.S.</strong> manages international trade, phytosanitary traceability and direct shipping to the world's main markets.",
+    synergy_title: "One team from origin together with AgroPettina SAS",
+    synergy_desc: "At <strong>Bio Cuyo</strong>, we conceive exporting from the very origin. We work in synergy with our farming company to plan, right from the harvest, exactly what produce to offer our clients and what the market is looking for.",
     synergy_btn: "Visit Agropettina Farmland",
 
     // Story & GLOBALG.A.P.
@@ -603,32 +583,12 @@ const FULL_TRANSLATIONS = {
     btn_req_spec: "Request a Quote",
     btn_contact_spec: "Check Availability",
 
-    // Varietal Program & El Cepillo Trials
-    prog_pre: "Varietal Program &amp; Commercial Scale",
-    prog_title: "Commercial Varieties, Volumes &amp; Field Trials",
-    prog_lbl_vol: "Estimated volume:",
-    prog_lbl_win: "Commercial window:",
-    prog_lbl_load: "Load per shipment:",
-    prog_c1_desc: "High bulb uniformity and single-center genetics. Attractive copper-golden outer skin, firm structure and strong storage potential for international shipping.",
-    prog_c1_win: "February to July",
-    prog_c1_load: "1,200 mesh bags of 20 kg (24,000 kg)",
-    prog_c2_desc: "Vigorous root system and round, uniform globe shape. Stands out for its bright, deep red outer skin, rich internal color and reliable post-harvest performance for fresh export.",
-    prog_c2_win: "February to June",
-    prog_c2_load: "1,200 mesh bags of 20 kg (24,000 kg)",
-    prog_c3_badge: "EL CEPILLO TRIALS &amp; CARROT",
-    prog_c3_desc: "In our <strong>El Cepillo</strong> trial plots we validate next-generation hybrids such as <strong>Anillo, Sabroso and Oloroso</strong> (Nunhems), measuring regional adaptation, yield and storage performance.",
-    prog_c3_lbl1: "Carrots (domestic market):",
-    prog_c3_lbl2: "Genetics:",
-    prog_c3_val2: "100% hybrid &amp; certified seeds",
-
     // Logistics & Reefer
     log_pre: "International Trade",
     log_title: "International Logistics &amp; Shipping",
     log_sub: "We take care of every link from packing to arrival at the agreed port.",
     log_item1_t: "Operating Incoterms: FOB, CIF &amp; FCA",
     log_item1_d: "We ship by sea from the ports of Buenos Aires and San Antonio, Chile, as well as refrigerated door-to-door overland transport worldwide.",
-    log_item2_t: "Full Phytosanitary Traceability (SENASA)",
-    log_item2_d: "Every lot carries a geo-referenced traceability code, guaranteeing specific Uco Valley origin, free of quarantine pests and compliant with the strictest inspections.",
     log_item3_t: "Registered-Brand Packaging Options",
     log_item3_d: "<strong>10 kg</strong> corrugated carton box with our own export design and <strong>13.6 kg (30 lb)</strong> corrugated carton box with our own design (used for Europe).",
     reefer_card_title: "40 ft Reefer Container Spec Sheet",
@@ -696,7 +656,7 @@ const FULL_TRANSLATIONS = {
     proc_s5: "International distribution",
 
     // Gallery
-    gal_pre: "BioCuyo Gallery",
+    gal_pre: "Bio Cuyo Gallery",
     gal_title: "Product, Packing &amp; Export",
     gal_sub: "Real photos of our harvest, bulb selection, packing and fields in the Uco Valley.",
     gal_cap1: "Export packing of fresh garlic",
@@ -711,7 +671,7 @@ const FULL_TRANSLATIONS = {
 
     // Founder Quote
     founder_quote: "We are very proud to be the second generation continuing this legacy and the first to become direct exporters. Our goal has always been to keep the quality of our garlic production at the very top of the world market.",
-    founder_title: "Managing Director &bull; BioCuyo Exportaciones S.A.S.",
+    founder_title: "Managing Director &bull; Bio Cuyo Exportaciones S.A.S.",
 
     // Calculator
     calc_pre: "Online Comex",
@@ -764,17 +724,17 @@ const FULL_TRANSLATIONS = {
     contact_ph_msg: "Specify product requirement, sizes and volume of interest...",
     contact_btn_send: "Send Message to Export Desk",
     contact_sending: "Sending message...",
-    contact_alert: "Message sent successfully. The BioCuyo Exportaciones international trade team will contact you shortly.",
+    contact_alert: "Message sent successfully. The Bio Cuyo Exportaciones international trade team will contact you shortly.",
     contact_error: "We could not send your message right now. Please reach out directly via WhatsApp or email.",
     form_verify_pending: "Please complete the security verification and try again.",
     form_rate_limit: "Too many recent requests. Please wait a few minutes or contact us directly via WhatsApp.",
 
     // Footer
-    footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; Over 35 years cultivating excellence in the Uco Valley, Mendoza. Direct export of fresh garlic with proprietary seed genetics, guaranteed traceability and international food safety.",
+    footer_desc: "Bio Cuyo Exportaciones S.A.S. &mdash; Over 35 years cultivating excellence in the Uco Valley, Mendoza. Direct export of fresh garlic with proprietary seed genetics, guaranteed traceability and international food safety.",
     footer_col_nav: "Navigation",
     footer_col_eco: "Ecosystem",
     footer_col_comex: "Comex Contact",
-    footer_rights: "&copy; 2026 <strong>BioCuyo Exportaciones S.A.S.</strong> &mdash; All Rights Reserved.",
+    footer_rights: "&copy; 2026 <strong>Bio Cuyo Exportaciones S.A.S.</strong> &mdash; All Rights Reserved.",
     footer_tech: "Built on an ultra-fast static web architecture with zero server cost.",
     whatsapp_float: "WhatsApp Comex"
   },
@@ -782,7 +742,7 @@ const FULL_TRANSLATIONS = {
   pt: {
     // Top Bar
     top_group_label: "Grupo Pettina Agroexportador:",
-    top_link_biocuyo: "<strong>BioCuyo Exportaciones S.A.S.</strong> (Comex)",
+    top_link_biocuyo: "<strong>Bio Cuyo Exportaciones S.A.S.</strong> (Comex)",
     top_link_agro: "Agropettina S.A.S. (Produ&ccedil;&atilde;o na Origem)",
 
     // Header & Navigation
@@ -815,8 +775,8 @@ const FULL_TRANSLATIONS = {
 
     // Synergy Banner
     synergy_badge: "Integra&ccedil;&atilde;o Vertical Agroindustrial",
-    synergy_title: "Fazenda Pr&oacute;pria (Agropettina) + Exporta&ccedil;&atilde;o Direta (BioCuyo)",
-    synergy_desc: "Sem intermedi&aacute;rios. Nossa empresa produtora <strong>Agropettina S.A.S.</strong> cultiva 350 hectares nos melhores solos do Vale de Uco, e a <strong>BioCuyo Exportaciones S.A.S.</strong> administra o com&eacute;rcio exterior, a rastreabilidade fitossanit&aacute;ria e o envio direto aos principais mercados do mundo.",
+    synergy_title: "Uma equipe desde a origem junto com a AgroPettina SAS",
+    synergy_desc: "Na <strong>Bio Cuyo</strong>, concebemos a exporta&ccedil;&atilde;o desde a origem. Trabalhamos em sinergia com nossa empresa produtora para planejar, desde a colheita, exatamente qual mercadoria oferecer aos nossos clientes e o que o mercado est&aacute; buscando.",
     synergy_btn: "Visitar Site da Agropettina",
 
     // Story & GLOBALG.A.P.
@@ -871,32 +831,12 @@ const FULL_TRANSLATIONS = {
     btn_req_spec: "Solicitar Cota&ccedil;&atilde;o",
     btn_contact_spec: "Consultar Disponibilidade",
 
-    // Varietal Program & El Cepillo Trials
-    prog_pre: "Programa Varietal &amp; Escala Comercial",
-    prog_title: "Variedades Comerciais, Volumes e Ensaios a Campo",
-    prog_lbl_vol: "Volume estimado:",
-    prog_lbl_win: "Janela comercial:",
-    prog_lbl_load: "Carga por envio:",
-    prog_c1_desc: "Alta uniformidade de bulbos e gen&eacute;tica de centro &uacute;nico. Pele externa cobre dourado, estrutura firme e grande potencial de armazenamento para embarques internacionais.",
-    prog_c1_win: "Fevereiro a Julho",
-    prog_c1_load: "1.200 sacos de 20 kg (24.000 kg)",
-    prog_c2_desc: "Sistema radicular vigoroso e formato redondo uniforme. Destaca-se pela pele externa vermelho intenso e brilhante, colora&ccedil;&atilde;o interna marcante e p&oacute;s-colheita confi&aacute;vel para exporta&ccedil;&atilde;o em fresco.",
-    prog_c2_win: "Fevereiro a Junho",
-    prog_c2_load: "1.200 sacos de 20 kg (24.000 kg)",
-    prog_c3_badge: "ENSAIOS &laquo;EL CEPILLO&raquo; &amp; CENOURA",
-    prog_c3_desc: "Em nossos lotes de ensaio em <strong>El Cepillo</strong> validamos novas gera&ccedil;&otilde;es h&iacute;bridas como <strong>Anillo, Sabroso e Oloroso</strong> (Nunhems), avaliando adapta&ccedil;&atilde;o regional, produtividade e p&oacute;s-colheita.",
-    prog_c3_lbl1: "Cenoura (mercado interno):",
-    prog_c3_lbl2: "Gen&eacute;tica:",
-    prog_c3_val2: "100% h&iacute;brida e sementes certificadas",
-
     // Logistics & Reefer
     log_pre: "Com&eacute;rcio Exterior",
     log_title: "Log&iacute;stica Internacional e Embarque",
     log_sub: "Cuidamos de cada elo desde a embalagem at&eacute; a chegada ao porto combinado.",
     log_item1_t: "Incoterms Operativos: FOB, CIF e FCA",
     log_item1_d: "Operamos embarques mar&iacute;timos a partir do porto de Buenos Aires e de San Antonio, Chile, bem como tr&acirc;nsitos terrestres refrigerados porta a porta para todo o mundo.",
-    log_item2_t: "Rastreabilidade Fitossanit&aacute;ria Integral (SENASA)",
-    log_item2_d: "Cada lote possui c&oacute;digo de rastreabilidade georreferenciado, garantindo origem espec&iacute;fica no Vale de Uco, livre de pragas quarenten&aacute;rias e apto para os controles mais rigorosos.",
     log_item3_t: "Op&ccedil;&otilde;es de Embalagem com Marca Pr&oacute;pria",
     log_item3_d: "Caixa de papel&atilde;o ondulado de <strong>10 kg</strong> com design pr&oacute;prio exportador e caixa de papel&atilde;o ondulado de <strong>13,6 kg (30 libras)</strong> com design pr&oacute;prio (utilizada para a Europa).",
     reefer_card_title: "Ficha T&eacute;cnica Cont&ecirc;iner Reefer 40 p&eacute;s",
@@ -964,7 +904,7 @@ const FULL_TRANSLATIONS = {
     proc_s5: "Distribui&ccedil;&atilde;o internacional",
 
     // Gallery
-    gal_pre: "Galeria BioCuyo",
+    gal_pre: "Galeria Bio Cuyo",
     gal_title: "Produto, Embalagem e Exporta&ccedil;&atilde;o",
     gal_sub: "Imagens reais da nossa colheita, sele&ccedil;&atilde;o de bulbos, embalagem e campos no Vale de Uco.",
     gal_cap1: "Embalagem exportadora de alho fresco",
@@ -979,7 +919,7 @@ const FULL_TRANSLATIONS = {
 
     // Founder Quote
     founder_quote: "Temos muito orgulho de ser a segunda gera&ccedil;&atilde;o que continua este legado e a primeira a se tornar exportadora direta. Nosso objetivo sempre foi manter a qualidade da nossa produ&ccedil;&atilde;o de alho no mais alto n&iacute;vel do mercado mundial.",
-    founder_title: "Diretor Geral &bull; BioCuyo Exportaciones S.A.S.",
+    founder_title: "Diretor Geral &bull; Bio Cuyo Exportaciones S.A.S.",
 
     // Calculator
     calc_pre: "Comex Online",
@@ -1032,17 +972,17 @@ const FULL_TRANSLATIONS = {
     contact_ph_msg: "Especifique produto, calibres e volume de interesse...",
     contact_btn_send: "Enviar Mensagem ao Com&eacute;rcio Exterior",
     contact_sending: "Enviando mensagem...",
-    contact_alert: "Mensagem enviada com sucesso. O departamento de Comércio Exterior da BioCuyo Exportaciones entrará em contato em breve.",
+    contact_alert: "Mensagem enviada com sucesso. O departamento de Comércio Exterior da Bio Cuyo Exportaciones entrará em contato em breve.",
     contact_error: "Não foi possível enviar a mensagem no momento. Por favor, entre em contato diretamente pelo WhatsApp ou email.",
     form_verify_pending: "Conclua a verificação de segurança e tente novamente.",
     form_rate_limit: "Muitos envios recentes. Aguarde alguns minutos ou entre em contato diretamente pelo WhatsApp.",
 
     // Footer
-    footer_desc: "BioCuyo Exportaciones S.A.S. &mdash; Mais de 35 anos cultivando excel&ecirc;ncia no Vale de Uco, Mendoza. Exporta&ccedil;&atilde;o direta de alho fresco com semente gen&eacute;tica pr&oacute;pria, rastreabilidade garantida e inocuidade internacional.",
+    footer_desc: "Bio Cuyo Exportaciones S.A.S. &mdash; Mais de 35 anos cultivando excel&ecirc;ncia no Vale de Uco, Mendoza. Exporta&ccedil;&atilde;o direta de alho fresco com semente gen&eacute;tica pr&oacute;pria, rastreabilidade garantida e inocuidade internacional.",
     footer_col_nav: "Navega&ccedil;&atilde;o",
     footer_col_eco: "Ecossistema",
     footer_col_comex: "Contato Comex",
-    footer_rights: "&copy; 2026 <strong>BioCuyo Exportaciones S.A.S.</strong> &mdash; Todos os Direitos Reservados.",
+    footer_rights: "&copy; 2026 <strong>Bio Cuyo Exportaciones S.A.S.</strong> &mdash; Todos os Direitos Reservados.",
     footer_tech: "Desenvolvido com Arquitetura Web Est&aacute;tica Ultrarr&aacute;pida e Custo Zero de Servidor.",
     whatsapp_float: "WhatsApp Comex"
   }
@@ -1254,7 +1194,7 @@ function sendQuotation() {
 
   const L = {
     es: {
-      hi: 'Hola BioCuyo Exportaciones, solicito cotización formal:',
+      hi: 'Hola Bio Cuyo Exportaciones, solicito cotización formal:',
       prod: 'Producto', pack: 'Formato de empaque', load: 'Resumen de embarque',
       inco: 'Incoterm', origin: 'Origen', port: 'Puerto de destino',
       temp: 'Temperatura en tránsito', hum: 'Humedad relativa', air: 'Renovación de aire',
@@ -1262,7 +1202,7 @@ function sendQuotation() {
       cont: 'Contenedor de 40 pies'
     },
     en: {
-      hi: 'Hello BioCuyo Exportaciones, I request a formal quotation:',
+      hi: 'Hello Bio Cuyo Exportaciones, I request a formal quotation:',
       prod: 'Product', pack: 'Packaging format', load: 'Shipment summary',
       inco: 'Incoterm', origin: 'Origin', port: 'Destination port',
       temp: 'Transit temperature', hum: 'Relative humidity', air: 'Air exchange',
@@ -1270,7 +1210,7 @@ function sendQuotation() {
       cont: '40 ft container'
     },
     pt: {
-      hi: 'Olá BioCuyo Exportaciones, solicito cotação formal:',
+      hi: 'Olá Bio Cuyo Exportaciones, solicito cotação formal:',
       prod: 'Produto', pack: 'Formato de embalagem', load: 'Resumo de embarque',
       inco: 'Incoterm', origin: 'Origem', port: 'Porto de destino',
       temp: 'Temperatura em trânsito', hum: 'Umidade relativa', air: 'Renovação de ar',
