@@ -54,7 +54,7 @@
     rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="../assets/css/biocuyo.css?v=6.7">
+  <link rel="stylesheet" href="../assets/css/biocuyo.css?v=6.8">
 
   <!-- Progressive Enhancement Fallback (No-JS / Crawler Visibility) -->
   <noscript>
@@ -504,12 +504,10 @@
 
       <nav class="main-nav" id="desktopNav" aria-label="Navega&ccedil;&atilde;o principal">
         <a href="#integracion" class="nav-link" data-i18n="nav_about">Sobre N&oacute;s</a>
-        <a href="#valle-uco" class="nav-link" data-i18n="nav_valley">Vale de Uco</a>
         <a href="#variedades" class="nav-link" data-i18n="nav_varieties">Produtos</a>
         <a href="#logistica" class="nav-link" data-i18n="nav_logistics">Log&iacute;stica</a>
         <a href="#calendario" class="nav-link" data-i18n="nav_calendar">Calend&aacute;rio</a>
         <a href="#infraestructura" class="nav-link" data-i18n="nav_facilities">Plantas &amp; Semente</a>
-        <a href="#galeria" class="nav-link" data-i18n="nav_gallery">Galeria</a>
         <a href="#contacto" class="nav-link" data-i18n="nav_contact">Contato</a>
       </nav>
 
@@ -833,16 +831,16 @@
     </section>
 
     <!-- ========================================================================
-         05. STAGE II — OFERTA EXPORTABLE (AGRARIAN OLIVE #404F1D)
+         05. STAGE II — OFERTA EXPORTABLE (MINERAL CANVAS — GREEN AS ACCENT)
          ======================================================================== -->
-    <section class="section-editorial canvas-olive" id="variedades">
+    <section class="section-editorial canvas-light" id="variedades">
       <div class="container">
         <div class="section-head-split" data-reveal="up">
           <div>
-            <span class="section-index on-dark" data-i18n="port_idx">[ 03 &mdash; NOSSOS PRODUTOS ]</span>
-            <h2 class="display-title on-dark" data-i18n="port_title">Oferta Export&aacute;vel</h2>
+            <span class="section-index" data-i18n="port_idx">[ 03 &mdash; NOSSOS PRODUTOS ]</span>
+            <h2 class="display-title" data-i18n="port_title">Oferta Export&aacute;vel</h2>
           </div>
-          <p class="section-head-desc on-dark" data-i18n="port_sub">Acondicionado, classificado e calibrado sob normas internacionais de inocuidade.</p>
+          <p class="section-head-desc" data-i18n="port_sub">Acondicionado, classificado e calibrado sob normas internacionais de inocuidade.</p>
         </div>
 
         <div class="varieties-grid">
@@ -871,7 +869,7 @@
                   <td data-i18n="var1_dest">M&eacute;xico, EUA, Brasil, Canad&aacute;, Espanha e Austr&aacute;lia</td>
                 </tr>
               </table>
-              <a href="#cotizador" class="btn-kinetic btn-lime btn-sm btn-full" data-select-product="ajo_morado">
+              <a href="#cotizador" class="btn-kinetic btn-olive btn-sm btn-full" data-select-product="ajo_morado">
                 <span class="btn-label" data-i18n="btn_req_spec">Solicitar Cota&ccedil;&atilde;o</span>
                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
               </a>
@@ -904,7 +902,7 @@
                   <td data-i18n="var2_dest">Brasil, Chile e Europa</td>
                 </tr>
               </table>
-              <a href="#cotizador" class="btn-kinetic btn-lime btn-sm btn-full" data-select-product="cebolla_amarilla">
+              <a href="#cotizador" class="btn-kinetic btn-olive btn-sm btn-full" data-select-product="cebolla_amarilla">
                 <span class="btn-label" data-i18n="btn_req_spec">Solicitar Cota&ccedil;&atilde;o</span>
                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
               </a>
@@ -928,7 +926,7 @@
                   <td data-i18n="var3_dest">Nacional / Ind&uacute;stria local (com potencial de exporta&ccedil;&atilde;o para o Brasil)</td>
                 </tr>
               </table>
-              <a href="#contacto" class="btn-kinetic btn-ghost-light btn-sm btn-full">
+              <a href="#contacto" class="btn-kinetic btn-outline-dark btn-sm btn-full">
                 <span class="btn-label" data-i18n="btn_contact_spec">Consultar Disponibilidade</span>
                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
               </a>
@@ -939,9 +937,9 @@
     </section>
 
     <!-- ========================================================================
-         06. LOGÍSTICA INTERNACIONAL & FICHA REEFER 40 PIES (#F4EDE6)
+         06. LOGÍSTICA INTERNACIONAL & FICHA REEFER 40 PIES (MINERAL STONE)
          ======================================================================== -->
-    <section class="section-editorial canvas-light" id="logistica">
+    <section class="section-editorial canvas-stone" id="logistica">
       <div class="container">
         <div class="section-head-split" data-reveal="up">
           <div>
@@ -1032,9 +1030,9 @@
     </section>
 
     <!-- ========================================================================
-         07. CALENDARIO ANUAL DE COSECHA & EXPORTACIÓN (MINERAL STONE #EBE2D7)
+         07. CALENDARIO ANUAL DE COSECHA & EXPORTACIÓN (MINERAL CANVAS)
          ======================================================================== -->
-    <section class="section-editorial canvas-stone" id="calendario">
+    <section class="section-editorial canvas-light" id="calendario">
       <div class="container">
         <div class="section-head-split" data-reveal="up">
           <div>
@@ -1368,123 +1366,142 @@
           <form id="comexCalcForm" novalidate>
             <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-            <div class="quote-section-heading" data-i18n="calc_block_load">Configura&ccedil;&atilde;o do Embarque</div>
-            <div class="quotation-form-grid">
-              <div class="form-group">
-                <label class="form-label" for="calcVariety" data-i18n="calc_lbl_var">Produto</label>
-                <select class="form-control" id="calcVariety">
-                  <option value="ajo_morado" data-i18n="calc_opt_v1">Alho roxo</option>
-                  <option value="ajo_colorado" data-i18n="calc_opt_v2">Alho colorado</option>
-                  <option value="cebolla_amarilla" data-i18n="calc_opt_v3">Cebola amarela</option>
-                  <option value="cebolla_roja" data-i18n="calc_opt_v4">Cebola roxa</option>
-                </select>
-              </div>
+            <div class="quote-steps-stack">
+              <fieldset class="quote-step-group" aria-labelledby="quoteStep1Heading">
+                <div class="quote-section-heading" id="quoteStep1Heading">
+                  <span class="quote-step-badge" aria-hidden="true">01</span>
+                  <span data-i18n="calc_block_load">Configura&ccedil;&atilde;o do Embarque</span>
+                </div>
+                <div class="quotation-form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="calcVariety" data-i18n="calc_lbl_var">Produto</label>
+                    <select class="form-control" id="calcVariety">
+                      <option value="ajo_morado" data-i18n="calc_opt_v1">Alho roxo</option>
+                      <option value="ajo_colorado" data-i18n="calc_opt_v2">Alho colorado</option>
+                      <option value="cebolla_amarilla" data-i18n="calc_opt_v3">Cebola amarela</option>
+                      <option value="cebolla_roja" data-i18n="calc_opt_v4">Cebola roxa</option>
+                    </select>
+                  </div>
 
-              <div class="form-group">
-                <label class="form-label" for="calcPackaging" data-i18n="calc_lbl_pack">Formato de Embalagem</label>
-                <select class="form-control" id="calcPackaging">
-                  <option value="caja10">Caixa de papel&atilde;o de 10 kg</option>
-                  <option value="caja13">Caixa de papel&atilde;o de 13,6 kg (30 libras)</option>
-                </select>
-              </div>
+                  <div class="form-group">
+                    <label class="form-label" for="calcPackaging" data-i18n="calc_lbl_pack">Formato de Embalagem</label>
+                    <select class="form-control" id="calcPackaging">
+                      <option value="caja10">Caixa de papel&atilde;o de 10 kg</option>
+                      <option value="caja13">Caixa de papel&atilde;o de 13,6 kg (30 libras)</option>
+                    </select>
+                  </div>
 
-              <div class="form-group">
-                <label class="form-label" for="calcVolume" data-i18n="calc_lbl_vol">Volume Estimado (Toneladas)</label>
-                <input type="text" class="form-control is-locked" id="calcVolume" value="22 toneladas" readonly
-                  tabindex="-1">
-              </div>
+                  <div class="form-group">
+                    <label class="form-label" for="calcVolume" data-i18n="calc_lbl_vol">Volume Estimado (Toneladas)</label>
+                    <input type="text" class="form-control is-locked" id="calcVolume" value="22 toneladas" readonly
+                      tabindex="-1">
+                  </div>
 
-              <div class="form-group">
-                <label class="form-label" for="calcIncoterm" data-i18n="calc_lbl_inco">Incoterm</label>
-                <select class="form-control" id="calcIncoterm">
-                  <option value="FCA" data-i18n="calc_opt_fca">FCA Mendoza</option>
-                  <option value="FOB">FOB</option>
-                  <option value="CIF">CIF</option>
-                </select>
-              </div>
+                  <div class="form-group">
+                    <label class="form-label" for="calcIncoterm" data-i18n="calc_lbl_inco">Incoterm</label>
+                    <select class="form-control" id="calcIncoterm">
+                      <option value="FCA" data-i18n="calc_opt_fca">FCA Mendoza</option>
+                      <option value="FOB">FOB</option>
+                      <option value="CIF">CIF</option>
+                    </select>
+                  </div>
 
-              <div class="form-group span-2" id="calcOriginGroup">
-                <label class="form-label" for="calcOrigin" data-i18n="calc_lbl_origin">Origem</label>
-                <input type="text" class="form-control is-locked" id="calcOrigin" value="Mendoza, Argentina" readonly
-                  tabindex="-1">
-              </div>
+                  <div class="form-group span-2" id="calcOriginGroup">
+                    <label class="form-label" for="calcOrigin" data-i18n="calc_lbl_origin">Origem</label>
+                    <input type="text" class="form-control is-locked" id="calcOrigin" value="Mendoza, Argentina" readonly
+                      tabindex="-1">
+                  </div>
 
-              <div class="form-group span-2" id="calcPortGroup" hidden>
-                <label class="form-label" for="calcPort" data-i18n="calc_lbl_port">Porto de Destino *</label>
-                <input type="text" class="form-control" id="calcPort" maxlength="120"
-                  placeholder="Digite o porto de destino (ex. Santos, Itajaí, Roterdã)"
-                  data-i18n-ph="calc_ph_port">
-              </div>
+                  <div class="form-group span-2" id="calcPortGroup" hidden>
+                    <label class="form-label" for="calcPort" data-i18n="calc_lbl_port">Porto de Destino *</label>
+                    <input type="text" class="form-control" id="calcPort" maxlength="120"
+                      placeholder="Digite o porto de destino (ex. Santos, Itajaí, Roterdã)"
+                      data-i18n-ph="calc_ph_port">
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="quote-step-group quote-step-group--optional" aria-labelledby="quoteStep2Heading">
+                <div class="quote-section-heading" id="quoteStep2Heading">
+                  <span class="quote-step-badge" aria-hidden="true">02</span>
+                  <span data-i18n="calc_block_reefer">Par&acirc;metros Reefer solicitados <span class="quote-optional">(opcional)</span></span>
+                </div>
+                <div class="quotation-form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="calcTemp" data-i18n="reefer_temp_lbl">Temperatura em Tr&acirc;nsito:</label>
+                    <input type="text" class="form-control" id="calcTemp" maxlength="40" placeholder="ex. -2 °C ou -3 °C"
+                      data-i18n-ph="reefer_ph_temp">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="calcHum" data-i18n="reefer_hum_lbl">Umidade Relativa:</label>
+                    <input type="text" class="form-control" id="calcHum" maxlength="40" placeholder="ex. 60%"
+                      data-i18n-ph="reefer_ph_hum">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="calcAir" data-i18n="reefer_air_lbl">Renova&ccedil;&atilde;o de Ar:</label>
+                    <input type="text" class="form-control" id="calcAir" maxlength="40" placeholder="ex. 25"
+                      data-i18n-ph="reefer_ph_air">
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="quote-step-group" aria-labelledby="quoteStep3Heading">
+                <div class="quote-section-heading" id="quoteStep3Heading">
+                  <span class="quote-step-badge" aria-hidden="true">03</span>
+                  <span data-i18n="calc_block_buyer">Dados do Comprador</span>
+                </div>
+                <div class="quotation-form-grid quotation-form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="calcCompany" data-i18n="calc_lbl_company">Nome da Empresa Importadora *</label>
+                    <input type="text" class="form-control" id="calcCompany" maxlength="120" required
+                      autocomplete="organization" placeholder="Ex: Importadora Brasil Ltda."
+                      data-i18n-ph="calc_ph_company">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="calcContact" data-i18n="calc_lbl_contact">Contato Comercial (Nome e Sobrenome) *</label>
+                    <input type="text" class="form-control" id="calcContact" maxlength="120" required autocomplete="name"
+                      placeholder="Ex: Carlos Silva" data-i18n-ph="calc_ph_contact">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="calcEmail" data-i18n="calc_lbl_email">Email *</label>
+                    <input type="email" class="form-control" id="calcEmail" maxlength="120" required autocomplete="email"
+                      placeholder="contato@empresa.com.br" data-i18n-ph="calc_ph_email">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="calcPhone" data-i18n="calc_lbl_phone">Telefone de Contato *</label>
+                    <input type="tel" class="form-control" id="calcPhone" maxlength="40" required autocomplete="tel"
+                      placeholder="+55 11 99999-9999" data-i18n-ph="calc_ph_phone">
+                  </div>
+                </div>
+              </fieldset>
             </div>
 
-            <div class="quote-section-heading" data-i18n="calc_block_reefer">Par&acirc;metros Reefer solicitados <span class="quote-optional">(opcional)</span></div>
-            <div class="quotation-form-grid">
-              <div class="form-group">
-                <label class="form-label" for="calcTemp" data-i18n="reefer_temp_lbl">Temperatura em Tr&acirc;nsito:</label>
-                <input type="text" class="form-control" id="calcTemp" maxlength="40" placeholder="ex. -2 °C ou -3 °C"
-                  data-i18n-ph="reefer_ph_temp">
+            <!-- Live Summary & Action Zone -->
+            <div class="quote-action-footer">
+              <div class="quotation-output-box">
+                <div class="output-metric">
+                  <span class="output-metric-label" data-i18n="calc_out_cont">Cont&ecirc;iner:</span>
+                  <span class="output-metric-val" id="outputContainers">Cont&ecirc;iner de 40 p&eacute;s</span>
+                </div>
+                <div class="output-metric">
+                  <span class="output-metric-label" data-i18n="calc_out_boxes">Capacidade:</span>
+                  <span class="output-metric-val" id="outputBoxes">2.200 caixas</span>
+                </div>
+                <div class="output-metric">
+                  <span class="output-metric-label" data-i18n="calc_out_weight">Produto Aproximado:</span>
+                  <span class="output-metric-val" id="outputGrossWeight">22 toneladas aproximadas</span>
+                </div>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="calcHum" data-i18n="reefer_hum_lbl">Umidade Relativa:</label>
-                <input type="text" class="form-control" id="calcHum" maxlength="40" placeholder="ex. 60%"
-                  data-i18n-ph="reefer_ph_hum">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="calcAir" data-i18n="reefer_air_lbl">Renova&ccedil;&atilde;o de Ar:</label>
-                <input type="text" class="form-control" id="calcAir" maxlength="40" placeholder="ex. 25"
-                  data-i18n-ph="reefer_ph_air">
-              </div>
-            </div>
 
-            <div class="quote-section-heading" data-i18n="calc_block_buyer">Dados do Comprador</div>
-            <div class="quotation-form-grid quotation-form-grid-2">
-              <div class="form-group">
-                <label class="form-label" for="calcCompany" data-i18n="calc_lbl_company">Nome da Empresa Importadora *</label>
-                <input type="text" class="form-control" id="calcCompany" maxlength="120" required
-                  autocomplete="organization" placeholder="Ex: Importadora Brasil Ltda."
-                  data-i18n-ph="calc_ph_company">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="calcContact" data-i18n="calc_lbl_contact">Contato Comercial (Nome e Sobrenome) *</label>
-                <input type="text" class="form-control" id="calcContact" maxlength="120" required autocomplete="name"
-                  placeholder="Ex: Carlos Silva" data-i18n-ph="calc_ph_contact">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="calcEmail" data-i18n="calc_lbl_email">Email *</label>
-                <input type="email" class="form-control" id="calcEmail" maxlength="120" required autocomplete="email"
-                  placeholder="contato@empresa.com.br" data-i18n-ph="calc_ph_email">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="calcPhone" data-i18n="calc_lbl_phone">Telefone de Contato *</label>
-                <input type="tel" class="form-control" id="calcPhone" maxlength="40" required autocomplete="tel"
-                  placeholder="+55 11 99999-9999" data-i18n-ph="calc_ph_phone">
-              </div>
-            </div>
+              <div class="turnstile-slot" id="quoteTurnstile"></div>
 
-            <!-- Live Deep Soil Summary Strip -->
-            <div class="quotation-output-box">
-              <div class="output-metric">
-                <span class="output-metric-label" data-i18n="calc_out_cont">Cont&ecirc;iner:</span>
-                <span class="output-metric-val" id="outputContainers">Cont&ecirc;iner de 40 p&eacute;s</span>
+              <div class="quote-submit-wrap">
+                <button type="submit" id="calcQuoteBtn" class="btn-kinetic btn-olive">
+                  <span class="btn-label" data-i18n="calc_btn_whatsapp">Solicitar Cota&ccedil;&atilde;o Formal por WhatsApp Comex</span>
+                  <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+                </button>
+                <div class="form-status-msg" id="calcStatus" role="status" aria-live="polite" hidden></div>
               </div>
-              <div class="output-metric">
-                <span class="output-metric-label" data-i18n="calc_out_boxes">Capacidade:</span>
-                <span class="output-metric-val" id="outputBoxes">2.200 caixas</span>
-              </div>
-              <div class="output-metric">
-                <span class="output-metric-label" data-i18n="calc_out_weight">Produto Aproximado:</span>
-                <span class="output-metric-val" id="outputGrossWeight">22 toneladas aproximadas</span>
-              </div>
-            </div>
-
-            <div class="turnstile-slot" id="quoteTurnstile"></div>
-
-            <div class="quote-submit-wrap">
-              <button type="submit" id="calcQuoteBtn" class="btn-kinetic btn-olive">
-                <span class="btn-label" data-i18n="calc_btn_whatsapp">Solicitar Cota&ccedil;&atilde;o Formal por WhatsApp Comex</span>
-                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
-              </button>
-              <div class="form-status-msg" id="calcStatus" role="status" aria-live="polite" hidden></div>
             </div>
           </form>
         </div>
