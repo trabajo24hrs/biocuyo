@@ -99,7 +99,7 @@ function buildHomeEsMarkdown() {
 - **Versão em Português:** ${SITE_URL}/pt/
 - **Resumen para IA:** ${SITE_URL}/llms.txt
 - **Dossier completo para IA:** ${SITE_URL}/llms-full.txt
-- **Páginas institucionales:** [Nosotros](${SITE_URL}/about/) · [Contacto](${SITE_URL}/contact/) · [Privacidad](${SITE_URL}/privacy/)
+- **Páginas institucionales:** [Nosotros y Origen](${SITE_URL}/about/) · [Logística, Calendario y FAQ](${SITE_URL}/logistica/) · [Contacto y Cotizador](${SITE_URL}/contact/) · [Privacidad](${SITE_URL}/privacy/)
 
 ## Indicadores Clave
 
@@ -174,7 +174,7 @@ function buildHomeEnMarkdown() {
 - **Versão em Português:** ${SITE_URL}/pt/
 - **AI Summary:** ${SITE_URL}/llms.txt
 - **Full AI Dossier:** ${SITE_URL}/llms-full.txt
-- **Company Pages:** [About](${SITE_URL}/about/) · [Contact](${SITE_URL}/contact/) · [Privacy](${SITE_URL}/privacy/)
+- **Company Pages:** [About & Origin](${SITE_URL}/en/about/) · [Logistics, Calendar & FAQ](${SITE_URL}/en/logistica/) · [Contact & Estimator](${SITE_URL}/en/contact/) · [Privacy](${SITE_URL}/privacy/)
 
 ## Key Metrics
 
@@ -227,7 +227,7 @@ function buildHomePtMarkdown() {
 - **English Edition:** ${SITE_URL}/en/
 - **Resumo para IA:** ${SITE_URL}/llms.txt
 - **Dossiê completo para IA:** ${SITE_URL}/llms-full.txt
-- **Páginas institucionais:** [Sobre](${SITE_URL}/about/) · [Contato](${SITE_URL}/contact/) · [Privacidade](${SITE_URL}/privacy/)
+- **Páginas institucionais:** [Sobre e Origem](${SITE_URL}/pt/about/) · [Logística, Calendário e FAQ](${SITE_URL}/pt/logistica/) · [Contato e Cotador](${SITE_URL}/pt/contact/) · [Privacidade](${SITE_URL}/privacy/)
 
 ## Indicadores Principais
 
@@ -366,6 +366,107 @@ In accordance with Argentine Personal Data Protection Law No. 25.326 and applica
 `;
 }
 
+function buildLogisticaMarkdown(lang = 'es') {
+  if (lang === 'en') {
+    return `# Logistics, Seasonality & Export FAQ — Bio Cuyo Exportaciones S.A.S.
+
+> Complete 40 ft Reefer container technical sheet, operating Incoterms (FCA Mendoza, FOB, CIF), 12-month harvest and export calendar, and buyer FAQ.
+
+- **Canonical URL (EN):** ${SITE_URL}/en/logistica/
+- **Español:** ${SITE_URL}/logistica/ · **Português:** ${SITE_URL}/pt/logistica/
+
+## Incoterms, Ports & Packaging
+
+- **Operating Incoterms:** FCA (Mendoza), FOB, CIF
+- **Maritime Export Ports:** Port of Buenos Aires (Argentina) and Port of San Antonio (Chile), plus refrigerated door-to-door overland shipments
+- **Garlic Packaging:** 10 kg corrugated export boxes (own brand) and 13.6 kg (30 lb) branded cartons (Europe)
+- **Hybrid Onion Packaging:** 20 kg mesh bags
+
+## 40 ft Reefer Container Technical Sheet
+
+- **Garlic Standard Load:** 20 pallets (110 boxes/pallet) = 2,200 boxes of 10 kg (~22,000 kg / 22 metric tons net)
+- **Hybrid Onion Standard Load:** 1,200 mesh bags of 20 kg (24,000 kg / 24 metric tons net)
+- **Buyer-Configurable Parameters:** Transit temperature (e.g. -2 °C or -3 °C), relative humidity (e.g. 60%), air exchange (e.g. 25)
+
+## Annual Harvest & Export Calendar
+
+- **Garlic:** Harvest October–November | Export November–July (Jan–Jul & Nov–Dec)
+- **Hybrid Onion:** Harvest February & November | Export February–July
+- **Hybrid Carrot:** Harvest March & October | Availability March–May & October–December
+
+## Export FAQ Highlights
+
+- **Varieties:** Spring Violet Garlic (Chinese Purple) & Red Garlic (+45 to +70 mm); yellow & red hybrid onions (+50 to 95+ mm); hybrid carrots (domestic, Brazil outlook).
+- **Certification:** International **GLOBALG.A.P.** + 100% proprietary garlic seed genetics (9 years of lab & field R&D).
+- **Export Desk:** sales@biocuyo.company | +54 2622 50 6118 / +54 2622 67 9626 (ES / EN / PT) | [Online Estimator](${SITE_URL}/en/contact/#cotizador)
+`;
+  }
+  if (lang === 'pt') {
+    return `# Logística, Calendário e FAQ — Bio Cuyo Exportaciones S.A.S.
+
+> Ficha técnica completa do contêiner Reefer 40 pés, Incoterms operativos (FCA Mendoza, FOB, CIF), calendário anual de colheita e exportação e perguntas frequentes.
+
+- **URL Canônica (PT):** ${SITE_URL}/pt/logistica/
+- **Español:** ${SITE_URL}/logistica/ · **English:** ${SITE_URL}/en/logistica/
+
+## Incoterms, Portos e Embalagem
+
+- **Incoterms:** FCA (Mendoza), FOB e CIF
+- **Portos marítimos:** Buenos Aires (Argentina) e San Antonio (Chile), além de transporte rodoviário refrigerado porta a porta
+- **Embalagem Alho:** Caixas de papelão ondulado de 10 kg e 13,6 kg (30 lb, Europa) com marca própria
+- **Embalagem Cebola Híbrida:** Sacos de rede de 20 kg
+
+## Ficha Técnica Contêiner Reefer 40 pés
+
+- **Carga padrão Alho:** 20 pallets (110 caixas/pallet) = 2.200 caixas de 10 kg (~22 toneladas líquidas)
+- **Carga padrão Cebola:** 1.200 sacos de rede de 20 kg (24 toneladas líquidas)
+- **Parâmetros configuráveis:** Temperatura em trânsito (ex. -2 °C ou -3 °C), umidade relativa (ex. 60%) e renovação de ar (ex. 25)
+
+## Calendário Anual de Colheita e Exportação
+
+- **Alho:** Colheita Outubro–Novembro | Exportação Novembro–Julho (Jan–Jul e Nov–Dez)
+- **Cebola Híbrida:** Colheita Fevereiro e Novembro | Exportação Fevereiro–Julho
+- **Cenoura Híbrida:** Colheita Março e Outubro | Disponibilidade Março–Maio e Outubro–Dezembro
+
+## Contato Comex
+
+- **Email:** sales@biocuyo.company | **WhatsApp:** +54 2622 50 6118 / +54 2622 67 9626 (ES / EN / PT) | [Cotador Online](${SITE_URL}/pt/contact/#cotizador)
+`;
+  }
+  return `# Logística, Calendario y Preguntas Frecuentes — Bio Cuyo Exportaciones S.A.S.
+
+> Ficha técnica completa de contenedor Reefer 40 pies, Incoterms operativos (FCA Mendoza, FOB, CIF), calendario anual de cosecha y exportación y preguntas frecuentes de exportación.
+
+- **URL Canónica (ES):** ${SITE_URL}/logistica/
+- **English:** ${SITE_URL}/en/logistica/ · **Português:** ${SITE_URL}/pt/logistica/
+
+## Incoterms, Puertos y Embalaje
+
+- **Incoterms:** FCA (Mendoza), FOB y CIF
+- **Puertos marítimos:** Puerto de Buenos Aires (Argentina) y Puerto de San Antonio (Chile), más tránsitos terrestres refrigerados puerta a puerta
+- **Embalaje Ajo:** Cajas de cartón corrugado de 10 kg y 13,6 kg (30 lb, Europa) con marca propia exportadora
+- **Embalaje Cebolla Híbrida:** Bolsas rejilla de 20 kg
+
+## Ficha Técnica Contenedor Reefer 40 pies
+
+- **Carga estándar Ajo:** 20 pallets (110 cajas/pallet) = 2.200 cajas de 10 kg (~22.000 kg / 22 toneladas netas)
+- **Carga estándar Cebolla:** 1.200 bolsas rejilla de 20 kg (24.000 kg / 24 toneladas netas)
+- **Parámetros configurables por el comprador:** Temperatura en tránsito (ej. -2 °C o -3 °C), humedad relativa (ej. 60%) y renovación de aire (ej. 25)
+
+## Calendario Anual de Cosecha y Exportación
+
+- **Ajo:** Cosecha Octubre–Noviembre | Exportación Noviembre–Julio (Ene–Jul y Nov–Dic)
+- **Cebolla Híbrida:** Cosecha Febrero y Noviembre | Exportación Febrero–Julio
+- **Zanahoria Híbrida:** Cosecha Marzo y Octubre | Disponibilidad Marzo–Mayo y Octubre–Diciembre
+
+## Preguntas Frecuentes Clave
+
+- **Variedades:** Ajo Spring Violeta (Chino Morado) y Ajo Colorado (+45 a +70 mm); cebolla híbrida amarilla y roja (+50 a 95+ mm); zanahoria híbrida (mercado nacional, proyección a Brasil).
+- **Certificación:** GLOBALG.A.P. con 100% semilla genética propia y trazabilidad de punta a punta.
+- **Contacto Comex:** sales@biocuyo.company | +54 2622 50 6118 / +54 2622 67 9626 (ES / EN / PT) | [Cotizador Online](${SITE_URL}/contact/#cotizador)
+`;
+}
+
 function build404Markdown(pathname) {
   return `# 404 — Page Not Found / Página No Encontrada
 
@@ -376,11 +477,10 @@ The requested resource \`${pathname}\` does not exist on **Bio Cuyo Exportacione
 - **AI Summary (llms.txt):** ${SITE_URL}/llms.txt
 - **Full AI Export Dossier:** ${SITE_URL}/llms-full.txt
 - **XML Sitemap:** ${SITE_URL}/sitemap.xml
-- **Homepage (Español):** ${SITE_URL}/
-- **Homepage (English):** ${SITE_URL}/en/
-- **Homepage (Português):** ${SITE_URL}/pt/
-- **About Us:** ${SITE_URL}/about/
-- **Contact Export Desk:** ${SITE_URL}/contact/
+- **Homepage:** [Español](${SITE_URL}/) · [English](${SITE_URL}/en/) · [Português](${SITE_URL}/pt/)
+- **About & Origin:** [ES](${SITE_URL}/about/) · [EN](${SITE_URL}/en/about/) · [PT](${SITE_URL}/pt/about/)
+- **Logistics, Calendar & FAQ:** [ES](${SITE_URL}/logistica/) · [EN](${SITE_URL}/en/logistica/) · [PT](${SITE_URL}/pt/logistica/)
+- **Contact & Estimator:** [ES](${SITE_URL}/contact/) · [EN](${SITE_URL}/en/contact/) · [PT](${SITE_URL}/pt/contact/)
 - **Privacy Policy:** ${SITE_URL}/privacy/
 
 If you are trying to reach our International Trade (Comex) team, email **sales@biocuyo.company** or contact **+54 2622 50 6118**.
@@ -392,7 +492,14 @@ const MARKDOWN_ROUTES = {
   '/en': buildHomeEnMarkdown,
   '/pt': buildHomePtMarkdown,
   '/about': buildAboutMarkdown,
+  '/en/about': buildAboutMarkdown,
+  '/pt/about': buildAboutMarkdown,
+  '/logistica': () => buildLogisticaMarkdown('es'),
+  '/en/logistica': () => buildLogisticaMarkdown('en'),
+  '/pt/logistica': () => buildLogisticaMarkdown('pt'),
   '/contact': buildContactMarkdown,
+  '/en/contact': buildContactMarkdown,
+  '/pt/contact': buildContactMarkdown,
   '/privacy': buildPrivacyMarkdown
 };
 

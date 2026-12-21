@@ -82,7 +82,6 @@ body {
   overflow-x: hidden;
 }
 
-body.is-loading,
 body.modal-open,
 body.drawer-open {
   overflow: hidden;
@@ -220,80 +219,6 @@ ol {
 .meta-divider {
   opacity: 0.4;
   margin-inline: 0.45rem;
-}
-
-/* ==========================================================================
-   00. SIGNATURE PRELOADER CURTAIN
-   ========================================================================== */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background-color: var(--bg-soil);
-  color: var(--ink-on-dark);
-  display: flex;
-  align-items: stretch;
-  transition: transform 0.85s var(--ease-editorial), opacity 0.5s ease;
-  will-change: transform;
-}
-
-.preloader.is-done {
-  transform: translateY(-100%);
-  pointer-events: none;
-}
-
-.preloader-inner {
-  width: 100%;
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding: clamp(1.5rem, 4vw, 3rem) var(--container-pad);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.preloader-top,
-.preloader-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  color: var(--ink-on-dark-muted);
-}
-
-.preloader-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.25rem;
-}
-
-.preloader-logo {
-  width: clamp(160px, 20vw, 225px);
-  height: auto;
-  opacity: 0.96;
-}
-
-.preloader-bar-track {
-  width: min(360px, 78vw);
-  height: 2px;
-  background-color: rgba(244, 237, 230, 0.14);
-  overflow: hidden;
-}
-
-.preloader-bar-fill {
-  height: 100%;
-  width: 0%;
-  background-color: var(--accent-lime);
-  transition: width 0.08s linear;
-}
-
-.preloader-counter {
-  font-family: var(--font-mono);
-  font-size: clamp(1.35rem, 2.5vw, 2rem);
-  font-weight: 500;
-  color: var(--accent-lime);
-  letter-spacing: -0.02em;
 }
 
 /* Top Scroll Progress Line */
@@ -2944,8 +2869,137 @@ ol {
 .subpage-hero {
   background-color: var(--bg-soil);
   color: var(--ink-on-dark);
-  padding-block: clamp(3.5rem, 7vw, 5.75rem);
+  padding-top: calc(76px + clamp(3rem, 6vw, 5rem));
+  padding-bottom: clamp(3.25rem, 6vw, 5rem);
   border-bottom: 1px solid var(--hairline-dark);
+}
+
+.subpage-hero--no-fixed {
+  padding-top: clamp(3.5rem, 7vw, 5.75rem);
+}
+
+/* Compact Home Overview Grids (Gestalt Scannable Summaries) */
+.home-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.home-pillar-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.home-pillar-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--bg-olive);
+}
+
+.home-pillar-card h3 {
+  font-size: 1.12rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  line-height: 1.28;
+}
+
+.home-pillar-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.home-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.home-logistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.home-logistics-card {
+  background-color: var(--bg-soil-elevated);
+  border: 1px solid var(--hairline-dark-strong);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.home-logistics-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+}
+
+.home-logistics-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.48rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ink-on-dark);
+  line-height: 1.2;
+}
+
+.home-logistics-note {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-on-dark-secondary);
+}
+
+.home-logistics-cta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.home-logistics-cta-text {
+  font-size: 0.95rem;
+  color: var(--ink-on-dark-secondary);
+  max-width: 58ch;
+  line-height: 1.6;
+}
+
+.home-quote-alt-link {
+  margin-top: 0.4rem;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.home-quote-alt-link a {
+  color: var(--bg-olive);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.subpage-quote-section {
+  border-top: 1px solid var(--hairline);
 }
 
 .subpage-hero-lead {
@@ -3137,10 +3191,6 @@ ol {
     transform: none;
     transition: none;
   }
-
-  .preloader {
-    display: none;
-  }
 }
 
 /* ==========================================================================
@@ -3201,6 +3251,11 @@ ol {
 }
 
 @media (max-width: 1080px) {
+  .home-pillars-grid,
+  .home-logistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .alliance-strip-right {
     width: 100%;
     padding-left: 0;
@@ -3324,7 +3379,9 @@ ol {
   }
 
   .process-steps-list,
-  .footer-top-grid {
+  .footer-top-grid,
+  .home-pillars-grid,
+  .home-logistics-grid {
     grid-template-columns: 1fr;
   }
 

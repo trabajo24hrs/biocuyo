@@ -5,10 +5,10 @@
 - **Canonical URL (ES):** https://www.biocuyoexportaciones.com/
 - **English URL (EN):** https://www.biocuyoexportaciones.com/en/
 - **Portuguese URL (PT):** https://www.biocuyoexportaciones.com/pt/
-- **Trust Anchor Pages:** [About](https://www.biocuyoexportaciones.com/about/) · [Contact](https://www.biocuyoexportaciones.com/contact/) · [Privacy](https://www.biocuyoexportaciones.com/privacy/)
+- **Trust Anchor & Dedicated Pages:** [About](https://www.biocuyoexportaciones.com/about/) · [Logistics & Calendar](https://www.biocuyoexportaciones.com/logistica/) · [Contact & Estimator](https://www.biocuyoexportaciones.com/contact/) · [Privacy](https://www.biocuyoexportaciones.com/privacy/) (all main pages also available under `/en/` and `/pt/`)
 - **Summary & Agent Guidance:** https://www.biocuyoexportaciones.com/llms.txt
 - **Sitemap:** https://www.biocuyoexportaciones.com/sitemap.xml
-- **Markdown Content Negotiation:** Send `Accept: text/markdown` to any HTML page route (`/`, `/en/`, `/pt/`, `/about/`, `/contact/`, `/privacy/`) to receive clean Markdown directly (`Vary: Accept`).
+- **Markdown Content Negotiation:** Send `Accept: text/markdown` to any HTML page route (`/`, `/en/`, `/pt/`, `/about/`, `/logistica/`, `/contact/`, `/en/about/`, `/en/logistica/`, `/en/contact/`, `/pt/about/`, `/pt/logistica/`, `/pt/contact/`, `/privacy/`) to receive clean Markdown directly (`Vary: Accept`).
 
 ---
 

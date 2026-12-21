@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Home (ES / EN / PT) -->
   <url>
     <loc>https://www.biocuyoexportaciones.com/</loc>
     <lastmod>2026-12-21</lastmod>
@@ -31,18 +32,104 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.biocuyoexportaciones.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.biocuyoexportaciones.com/"/>
   </url>
+
+  <!-- About & Origin (ES / EN / PT) -->
   <url>
     <loc>https://www.biocuyoexportaciones.com/about/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.biocuyoexportaciones.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.biocuyoexportaciones.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.biocuyoexportaciones.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.biocuyoexportaciones.com/about/"/>
   </url>
+  <url>
+    <loc>https://www.biocuyoexportaciones.com/en/about/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.biocuyoexportaciones.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.biocuyoexportaciones.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.biocuyoexportaciones.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.biocuyoexportaciones.com/about/"/>
+  </url>
+  <url>
+    <loc>https://www.biocuyoexportaciones.com/pt/about/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.biocuyoexportaciones.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.biocuyoexportaciones.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.biocuyoexportaciones.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.biocuyoexportaciones.com/about/"/>
+  </url>
+
+  <!-- Logistics, Calendar & FAQ (ES / EN / PT) -->
+  <url>
+    <loc>https://www.biocuyoexportaciones.com/logistica/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.biocuyoexportaciones.com/logistica/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.biocuyoexportaciones.com/en/logistica/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.biocuyoexportaciones.com/pt/logistica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.biocuyoexportaciones.com/logistica/"/>
+  </url>
+  <url>
+    <loc>https://www.biocuyoexportaciones.com/en/logistica/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.biocuyoexportaciones.com/logistica/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.biocuyoexportaciones.com/en/logistica/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.biocuyoexportaciones.com/pt/logistica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.biocuyoexportaciones.com/logistica/"/>
+  </url>
+  <url>
+    <loc>https://www.biocuyoexportaciones.com/pt/logistica/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.biocuyoexportaciones.com/logistica/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.biocuyoexportaciones.com/en/logistica/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.biocuyoexportaciones.com/pt/logistica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.biocuyoexportaciones.com/logistica/"/>
+  </url>
+
+  <!-- Contact & Estimator (ES / EN / PT) -->
   <url>
     <loc>https://www.biocuyoexportaciones.com/contact/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.biocuyoexportaciones.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.biocuyoexportaciones.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.biocuyoexportaciones.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.biocuyoexportaciones.com/contact/"/>
   </url>
+  <url>
+    <loc>https://www.biocuyoexportaciones.com/en/contact/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.biocuyoexportaciones.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.biocuyoexportaciones.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.biocuyoexportaciones.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.biocuyoexportaciones.com/contact/"/>
+  </url>
+  <url>
+    <loc>https://www.biocuyoexportaciones.com/pt/contact/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.biocuyoexportaciones.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.biocuyoexportaciones.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.biocuyoexportaciones.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.biocuyoexportaciones.com/contact/"/>
+  </url>
+
+  <!-- Privacy Policy -->
   <url>
     <loc>https://www.biocuyoexportaciones.com/privacy/</loc>
     <lastmod>2026-12-21</lastmod>

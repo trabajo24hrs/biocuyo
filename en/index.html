@@ -54,13 +54,11 @@
     rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="../assets/css/biocuyo.css?v=6.8">
+  <link rel="stylesheet" href="../assets/css/biocuyo.css?v=7.0">
 
   <!-- Progressive Enhancement Fallback (No-JS / Crawler Visibility) -->
   <noscript>
     <style>
-      .preloader { display: none !important; }
-      body.is-loading { overflow: auto !important; }
       [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
     </style>
   </noscript>
@@ -381,107 +379,13 @@
             }
           }
         ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.biocuyoexportaciones.com/en/#faq",
-        "inLanguage": "en",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Which fresh garlic varieties and vegetables does Bio Cuyo Exportaciones S.A.S. export?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We primarily export premium fresh garlic in two flagship varieties —Spring Violet Garlic (Chinese Purple) and Red Garlic— in sizes from +45 mm to +70 mm. We also export hybrid onions (yellow and red, +50 mm to 95+ mm) and grow hybrid carrots for the Argentine domestic market with regional export projection to Brazil."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where are the crops grown and how is Bio Cuyo connected to AgroPettina S.A.S.?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "All crops are grown on 350 own hectares in the Uco Valley, Mendoza, Argentina (El Cepillo, San Carlos and Tunuyán), at the foot of the Andes Mountains. Bio Cuyo Exportaciones S.A.S. (international trade) operates in direct vertical integration with sister producer AgroPettina S.A.S. under Grupo Pettina, combining over 35 years of family heritage with 100% proprietary seed genetics."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What international food safety certifications do you hold?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We hold international GLOBALG.A.P. certification (Global Partnership for Good Agricultural Practices) together with end-to-end traceability: from our proprietary seed genetics (backed by 9 years of laboratory and field research) through conditioning at our Tunuyán packing plant to international delivery."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "During which months are fresh garlic and onions available for export?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Fresh garlic is harvested in October and November and exported from November to July (January–July and November–December). Hybrid onions are harvested in February and November with export availability from February to July. Hybrid carrots are harvested in March and October with availability in March–May and October–December."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the standard load capacity of a 40 ft Reefer container?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "For fresh garlic, a 40 ft Reefer container holds 20 pallets (110 boxes per pallet), totaling 2,200 boxes of 10 kg or approximately 22 metric tons net. For hybrid onions, a standard container holds 1,200 mesh bags of 20 kg (24 metric tons). Transit temperature (e.g. -2 °C or -3 °C), relative humidity (e.g. 60%) and air exchange (e.g. 25) are buyer-configurable."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What packaging formats and branding options do you offer?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "For export garlic we offer 10 kg corrugated carton boxes with our own export brand design and 13.6 kg (30 lb) corrugated carton boxes with our own design (commonly used for Europe). For hybrid onions we pack in 20 kg mesh bags."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which Incoterms and shipping ports do you operate with?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We operate under FCA (Mendoza), FOB and CIF Incoterms. We dispatch ocean freight from the Port of Buenos Aires (Argentina) and the Port of San Antonio (Chile), as well as refrigerated door-to-door overland transport."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which countries do you export to and how can importers request a formal quote?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We export over 360,000 boxes of fresh garlic per year to Mexico, the United States, Brazil, Canada, Spain and Australia, and hybrid onions to Brazil, Chile and Europe. Importers can simulate a container load in our online estimator or contact our Export Desk (service in ES / EN / PT) at sales@biocuyo.company or WhatsApp/phone +54 2622 50 6118 / +54 2622 67 9626."
-            }
-          }
-        ]
       }
     ]
   }
   </script>
 </head>
 
-<body class="is-loading">
-
-  <!-- ========================================================================
-       00. SIGNATURE PRELOADER CURTAIN
-       ======================================================================== -->
-  <div class="preloader" id="sitePreloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <div class="preloader-top">
-        <span class="mono-label">BIO CUYO EXPORTACIONES S.A.S.</span>
-        <span class="mono-label" data-i18n="hero_eyebrow">Mendoza &bull; Argentina</span>
-      </div>
-      <div class="preloader-center">
-        <img src="../assets/images/biocuyo-logo.png?v=2" alt="Bio Cuyo Exportaciones S.A.S." class="preloader-logo"
-          width="220" height="65">
-        <div class="preloader-bar-track">
-          <div class="preloader-bar-fill" id="preloaderBarFill"></div>
-        </div>
-      </div>
-      <div class="preloader-bottom">
-        <span class="mono-label" data-i18n="log_pre">International Trade</span>
-        <span class="preloader-counter" id="preloaderCounter">00%</span>
-      </div>
-    </div>
-  </div>
+<body>
 
   <!-- Top Scroll Reading Progress Line -->
   <div class="scroll-progress-track" aria-hidden="true">
@@ -493,7 +397,7 @@
        ======================================================================== -->
   <header class="site-header" id="topHeader">
     <div class="container header-grid">
-      <a href="#inicio" class="brand-logo" aria-label="Bio Cuyo Exportaciones Home">
+      <a href="/en/" class="brand-logo" aria-label="Bio Cuyo Exportaciones Home">
         <img src="../assets/images/biocuyo-logo-sm.png"
           srcset="../assets/images/biocuyo-logo-sm.png 1x, ../assets/images/biocuyo-logo.png?v=2 2x"
           alt="Bio Cuyo Exportaciones S.A.S." class="logo-img logo-on-dark" width="141" height="42">
@@ -503,18 +407,16 @@
       </a>
 
       <nav class="main-nav" id="desktopNav" aria-label="Primary navigation">
-        <a href="#integracion" class="nav-link" data-i18n="nav_about">About Us</a>
-        <a href="#variedades" class="nav-link" data-i18n="nav_varieties">Products</a>
-        <a href="#logistica" class="nav-link" data-i18n="nav_logistics">Logistics</a>
-        <a href="#calendario" class="nav-link" data-i18n="nav_calendar">Seasonality</a>
-        <a href="#infraestructura" class="nav-link" data-i18n="nav_facilities">Plants &amp; Seed</a>
-        <a href="#contacto" class="nav-link" data-i18n="nav_contact">Contact</a>
+        <a href="/en/" class="nav-link active" aria-current="page" data-i18n="nav_home">Home</a>
+        <a href="/en/about/" class="nav-link" data-i18n="nav_about">About Us</a>
+        <a href="/en/logistica/" class="nav-link" data-i18n="nav_logistics">Logistics</a>
+        <a href="/en/contact/" class="nav-link" data-i18n="nav_contact">Contact</a>
       </nav>
 
       <div class="header-actions">
         <div class="lang-selector" role="group" aria-label="Language">
           <a href="/" class="lang-btn" data-lang="es" hreflang="es" title="Espa&ntilde;ol">ES</a>
-          <a href="/en/" class="lang-btn active" data-lang="en" hreflang="en" aria-current="page" title="English">EN</a>
+          <a href="/en/" class="lang-btn active" data-lang="en" hreflang="en" title="English" aria-current="page">EN</a>
           <a href="/pt/" class="lang-btn" data-lang="pt" hreflang="pt" title="Portugu&ecirc;s">PT</a>
         </div>
 
@@ -539,28 +441,18 @@
         <span class="mono-label">BIO CUYO EXPORTACIONES S.A.S.</span>
         <div class="lang-selector" role="group" aria-label="Language">
           <a href="/" class="lang-btn" data-lang="es" hreflang="es" title="Espa&ntilde;ol">ES</a>
-          <a href="/en/" class="lang-btn active" data-lang="en" hreflang="en" aria-current="page" title="English">EN</a>
+          <a href="/en/" class="lang-btn active" data-lang="en" hreflang="en" title="English" aria-current="page">EN</a>
           <a href="/pt/" class="lang-btn" data-lang="pt" hreflang="pt" title="Portugu&ecirc;s">PT</a>
         </div>
       </div>
 
       <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
-        <a href="#integracion" class="mobile-nav-link"><span class="mono-index">01</span><span
-            data-i18n="nav_about">About Us</span></a>
-        <a href="#valle-uco" class="mobile-nav-link"><span class="mono-index">02</span><span
-            data-i18n="nav_valley">Uco Valley</span></a>
-        <a href="#variedades" class="mobile-nav-link"><span class="mono-index">03</span><span
-            data-i18n="nav_varieties">Products</span></a>
-        <a href="#logistica" class="mobile-nav-link"><span class="mono-index">04</span><span
-            data-i18n="nav_logistics">Logistics</span></a>
-        <a href="#calendario" class="mobile-nav-link"><span class="mono-index">05</span><span
-            data-i18n="nav_calendar">Seasonality</span></a>
-        <a href="#infraestructura" class="mobile-nav-link"><span class="mono-index">06</span><span
-            data-i18n="nav_facilities">Plants &amp; Seed</span></a>
-        <a href="#galeria" class="mobile-nav-link"><span class="mono-index">07</span><span
-            data-i18n="nav_gallery">Gallery</span></a>
-        <a href="#contacto" class="mobile-nav-link"><span class="mono-index">08</span><span
-            data-i18n="nav_contact">Contact</span></a>
+        <a href="/en/" class="mobile-nav-link"><span class="mono-index">01</span><span data-i18n="nav_home">Home</span></a>
+        <a href="#variedades" class="mobile-nav-link"><span class="mono-index">02</span><span data-i18n="nav_varieties">Products</span></a>
+        <a href="/en/about/" class="mobile-nav-link"><span class="mono-index">03</span><span data-i18n="nav_about">About Us</span></a>
+        <a href="/en/logistica/" class="mobile-nav-link"><span class="mono-index">04</span><span data-i18n="nav_logistics">Logistics</span></a>
+        <a href="/en/logistica/#calendario" class="mobile-nav-link"><span class="mono-index">05</span><span data-i18n="nav_calendar">Seasonality</span></a>
+        <a href="/en/contact/" class="mobile-nav-link"><span class="mono-index">06</span><span data-i18n="nav_contact">Contact</span></a>
       </nav>
 
       <div class="mobile-drawer-footer">
@@ -576,13 +468,13 @@
 
   <main>
     <!-- ========================================================================
-         02. HERO — EDITORIAL AGRITECH STAGE (DEEP SOIL #181F10)
+         SECTION 1 — HERO EDITORIAL STAGE (OBSIDIAN #151613)
          ======================================================================== -->
     <section class="hero-section" id="inicio">
       <div class="hero-media-stage" aria-hidden="true">
         <img src="../assets/images/hero-valle-uco.jpg"
           alt="Garlic crops facing the Andes Mountains, Uco Valley, Mendoza, Argentina" class="hero-parallax-img"
-          id="heroParallaxImg" width="2000" height="1250">
+          id="heroParallaxImg" width="2000" height="1250" fetchpriority="high">
         <div class="hero-scrim"></div>
         <div class="hero-grid-overlay"></div>
       </div>
@@ -642,7 +534,7 @@
               <span class="btn-label" data-i18n="hero_btn_quote">Request FCA / FOB / CIF Quote</span>
               <span class="btn-arrow" aria-hidden="true">&#8595;</span>
             </a>
-            <a href="#logistica" class="btn-kinetic btn-ghost-light">
+            <a href="/en/logistica/" class="btn-kinetic btn-ghost-light">
               <span class="btn-label" data-i18n="hero_btn_specs">View Logistics Specs</span>
               <span class="btn-arrow" aria-hidden="true">&rarr;</span>
             </a>
@@ -687,157 +579,13 @@
     </section>
 
     <!-- ========================================================================
-         03. STAGE I — NOSOTROS: SINERGIA, HISTORIA & GLOBALG.A.P. (#F4EDE6)
-         ======================================================================== -->
-    <section class="section-editorial canvas-light" id="integracion">
-      <div class="container">
-        <div class="section-head-split" data-reveal="up">
-          <div>
-            <span class="section-index" data-i18n="about_idx">[ 01 &mdash; ABOUT US ]</span>
-            <h2 class="display-title" data-i18n="synergy_title">One team from origin together with AgroPettina SAS</h2>
-          </div>
-          <p class="section-head-desc" data-i18n="synergy_desc">At <strong>Bio Cuyo</strong>, we conceive exporting from the very origin. We work in synergy with our farming company to plan, right from the harvest, exactly what produce to offer our clients and what the market is looking for.</p>
-        </div>
-
-        <!-- Alliance Architectural Bar -->
-        <div class="alliance-strip" data-reveal="up">
-          <div class="alliance-strip-left">
-            <span class="mono-label accent-olive" data-i18n="synergy_badge">Vertical Agribusiness Integration</span>
-            <div class="partner-pills-pair">
-              <span class="partner-pill">Agropettina</span>
-              <span class="partner-cross">&times;</span>
-              <span class="partner-pill">Bio Cuyo</span>
-            </div>
-          </div>
-          <div class="alliance-strip-right">
-            <img src="../assets/images/agropettina-logo-sm.png"
-              srcset="../assets/images/agropettina-logo-sm.png 1x, ../assets/images/agropettina-logo-sm.png 2x, ../assets/images/agropettina-logo.png?v=2 3x"
-              alt="Agropettina S.A.S. &mdash; Quality in Production" class="alliance-logo-img" width="95"
-              height="60" loading="lazy">
-            <a href="https://agropettina.com" target="_blank" rel="noopener" class="btn-kinetic btn-olive btn-sm"
-              data-agro-link>
-              <span class="btn-label" data-i18n="synergy_btn">Visit Agropettina Farmland</span>
-              <span class="btn-arrow" aria-hidden="true">&#8599;</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Symmetric 50/50 Grid: Nuestra Historia + Certificación GLOBALG.A.P. -->
-        <div class="story-cert-grid">
-          <article class="story-card" data-reveal="up" data-delay="60">
-            <div class="story-card-body">
-              <div class="story-card-head">
-                <span class="mono-index accent-olive" data-i18n="story_pre">Our Story &bull; Since 2018</span>
-              </div>
-              <h3 class="story-title" data-i18n="story_title">Family heritage and export vocation</h3>
-              <p class="story-text" data-i18n="story_p1">Founded in 2018 by the Pettina family, we build on years of remarkable growth and dedication.</p>
-              <p class="story-text" data-i18n="story_p2">We have taken on the responsibility of upholding the rigorous standards that have always defined us: ensuring superior product quality, delivering excellence in our export services and building meaningful, lasting relationships with every client.</p>
-            </div>
-            <div class="story-motto" data-i18n="story_motto">&ldquo;Grown with passion, exported with dedication.&rdquo;</div>
-          </article>
-
-          <article class="cert-card" data-reveal="up" data-delay="120">
-            <div class="story-card-body">
-              <div class="cert-header">
-                <div class="cert-icon-box" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    <polyline points="9 12 11 14 15 10"></polyline>
-                  </svg>
-                </div>
-                <div>
-                  <span class="mono-index accent-olive" data-i18n="cert_pre">International Certification</span>
-                  <h3 class="story-title story-title-tight">GLOBALG.A.P.</h3>
-                </div>
-              </div>
-              <div class="cert-subtitle" data-i18n="cert_sub">The Global Partnership for Good Agricultural Practices</div>
-              <p class="story-text" data-i18n="cert_p1">Since entering international markets, our top priority has been ensuring our products are safe, sustainable and fit for human consumption.</p>
-              <p class="story-text story-text-last" data-i18n="cert_p2">Our <strong>GLOBALG.A.P.</strong> certification reflects this unwavering commitment to international food safety standards.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         04. TERROIR — EL VALLE DE UCO (MINERAL STONE #EBE2D7)
-         ======================================================================== -->
-    <section class="section-editorial canvas-stone" id="valle-uco">
-      <div class="container">
-        <div class="section-head-split" data-reveal="up">
-          <div>
-            <span class="section-index" data-i18n="terroir_idx">[ 02 &mdash; OUR TERROIR ]</span>
-            <h2 class="display-title" data-i18n="terroir_title">The power of our terroir: the Uco Valley</h2>
-          </div>
-          <div class="terroir-head-meta">
-            <div class="terroir-pills-row">
-              <span class="terroir-highlight-pill" data-i18n="terroir_badge">Argentina's leading garlic-producing region</span>
-              <span class="terroir-location-pill">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span>El Cepillo, San Carlos, Mendoza</span>
-              </span>
-            </div>
-            <p class="section-head-desc" data-i18n="terroir_intro">Located at the foot of the Andes Mountains, our production takes place in the heart of the renowned Uco Valley, Mendoza. This exceptional region offers unique natural conditions that directly define the superior quality of our products:</p>
-          </div>
-        </div>
-
-        <div class="terroir-grid">
-          <div class="terroir-gallery" data-reveal="up">
-            <figure class="terroir-photo terroir-photo-main">
-              <img src="../assets/images/valle-uco-cordillera.jpg"
-                alt="Garlic fields at the foot of the Andes Mountains in the Uco Valley" loading="lazy">
-            </figure>
-            <figure class="terroir-photo terroir-photo-andes">
-              <img src="../assets/images/valle-uco-andes.jpg" alt="Snow-capped Andes peaks overlooking the Uco Valley"
-                loading="lazy">
-            </figure>
-            <figure class="terroir-photo terroir-photo-campo">
-              <img src="../assets/images/valle-uco-campo.jpg" alt="Agricultural production in the Uco Valley, Mendoza"
-                loading="lazy">
-            </figure>
-          </div>
-
-          <ol class="terroir-pillars" data-reveal="up" data-delay="120">
-            <li class="terroir-pillar-item">
-              <span class="terroir-pillar-num">01</span>
-              <div>
-                <h3 data-i18n="terroir_1_t">Pure Andean snowmelt water</h3>
-                <p data-i18n="terroir_1_d">Naturally filtered water from the high peaks of the Andes, guaranteeing pure and sustainable irrigation.</p>
-              </div>
-            </li>
-
-            <li class="terroir-pillar-item">
-              <span class="terroir-pillar-num">02</span>
-              <div>
-                <h3 data-i18n="terroir_2_t">Privileged microclimate</h3>
-                <p data-i18n="terroir_2_d">More than 300 days of sunshine per year, paired with a remarkable day-night temperature range that enhances the flavor, color and natural structure of our products.</p>
-              </div>
-            </li>
-
-            <li class="terroir-pillar-item">
-              <span class="terroir-pillar-num">03</span>
-              <div>
-                <h3 data-i18n="terroir_3_t">High-altitude excellence</h3>
-                <p data-i18n="terroir_3_d">Our crops grow at high altitudes and benefit from intense ultraviolet radiation and well-drained alluvial soils.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         05. STAGE II — OFERTA EXPORTABLE (MINERAL CANVAS — GREEN AS ACCENT)
+         SECTION 2 — OFERTA EXPORTABLE (MINERAL CANVAS #F5F0E8)
          ======================================================================== -->
     <section class="section-editorial canvas-light" id="variedades">
       <div class="container">
         <div class="section-head-split" data-reveal="up">
           <div>
-            <span class="section-index" data-i18n="port_idx">[ 03 &mdash; OUR PRODUCTS ]</span>
+            <span class="section-index" data-i18n="port_idx">[ 01 &mdash; OUR PRODUCTS ]</span>
             <h2 class="display-title" data-i18n="port_title">Export Offer</h2>
           </div>
           <p class="section-head-desc" data-i18n="port_sub">Conditioned, graded and sized under international food safety standards.</p>
@@ -926,7 +674,7 @@
                   <td data-i18n="var3_dest">Domestic / Local industry (with export potential to Brazil)</td>
                 </tr>
               </table>
-              <a href="#contacto" class="btn-kinetic btn-outline-dark btn-sm btn-full">
+              <a href="/en/contact/" class="btn-kinetic btn-outline-dark btn-sm btn-full">
                 <span class="btn-label" data-i18n="btn_contact_spec">Check Availability</span>
                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
               </a>
@@ -937,426 +685,122 @@
     </section>
 
     <!-- ========================================================================
-         06. LOGÍSTICA INTERNACIONAL & FICHA REEFER 40 PIES (MINERAL STONE)
+         SECTION 3 — RESPALDO, ORIGEN & CALIDAD (RESUMEN COMPACTO — STONE #EBE4D9)
          ======================================================================== -->
-    <section class="section-editorial canvas-stone" id="logistica">
+    <section class="section-editorial canvas-stone" id="respaldo">
       <div class="container">
         <div class="section-head-split" data-reveal="up">
           <div>
-            <span class="section-index" data-i18n="log_idx">[ 04 &mdash; INTERNATIONAL TRADE ]</span>
-            <h2 class="display-title" data-i18n="log_title">International Logistics &amp; Shipping</h2>
+            <span class="section-index" data-i18n="home_origin_idx">[ 02 &mdash; ORIGIN &amp; BACKING ]</span>
+            <h2 class="display-title" data-i18n="home_origin_title">Vertical integration from the Uco Valley</h2>
           </div>
-          <p class="section-head-desc" data-i18n="log_sub">We take care of every link from packing to arrival at the agreed port.</p>
+          <p class="section-head-desc" data-i18n="home_origin_sub">We control the entire cycle alongside <strong>AgroPettina S.A.S.</strong>: from our own seed genetics to every export carton.</p>
         </div>
 
-        <div class="logistics-grid">
-          <div class="logistics-info-list" data-reveal="up">
-            <article class="logistics-item">
-              <div class="logistics-item-top">
-                <div class="logistics-icon-box" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                  </svg>
-                </div>
-                <span class="mono-index accent-olive">01</span>
-              </div>
-              <h3 class="logistics-item-title" data-i18n="log_item1_t">Operating Incoterms: FOB, CIF &amp; FCA</h3>
-              <p class="logistics-item-desc" data-i18n="log_item1_d">We ship by sea from the ports of Buenos Aires and San Antonio, Chile, as well as refrigerated door-to-door overland transport worldwide.</p>
-            </article>
-
-            <article class="logistics-item">
-              <div class="logistics-item-top">
-                <div class="logistics-icon-box" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path
-                      d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
-                    </path>
-                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                  </svg>
-                </div>
-                <span class="mono-index accent-olive">02</span>
-              </div>
-              <h3 class="logistics-item-title" data-i18n="log_item3_t">Registered-Brand Packaging Options</h3>
-              <p class="logistics-item-desc" data-i18n="log_item3_d"><strong>10 kg</strong> corrugated carton box with our own export design and <strong>13.6 kg (30 lb)</strong> corrugated carton box with our own design (used for Europe).</p>
-            </article>
-          </div>
-
-          <!-- Reefer 40ft Specs Panel (Deep Soil) -->
-          <div class="logistics-specs-card" data-reveal="up" data-delay="100">
-            <div class="specs-card-header">
-              <h3 class="specs-card-title" data-i18n="reefer_card_title">40 ft Reefer Container Spec Sheet</h3>
-              <div class="specs-card-subtitle" data-i18n="reefer_card_sub">Standard load values and buyer-configurable parameters</div>
-            </div>
-
-            <div class="reefer-specs-row">
-              <span class="spec-name" data-i18n="reefer_pal_lbl">Pallet Capacity:</span>
-              <span class="spec-val" data-i18n="reefer_pal_val">20 pallets (110 boxes each)</span>
-            </div>
-            <div class="reefer-specs-row">
-              <span class="spec-name" data-i18n="reefer_box_lbl">Boxes per Container:</span>
-              <span class="spec-val" data-i18n="reefer_box_val">2,200 boxes of 10 kg</span>
-            </div>
-            <div class="reefer-specs-row">
-              <span class="spec-name" data-i18n="reefer_load_lbl">Approx. Net Load:</span>
-              <span class="spec-val">22.000 kg</span>
-            </div>
-
-            <div class="reefer-config-block">
-              <div class="reefer-config-heading" data-i18n="reefer_cfg_title">Buyer-configurable parameters</div>
-              <div class="reefer-specs-row">
-                <span class="spec-name" data-i18n="reefer_temp_lbl">Transit Temperature:</span>
-                <span class="spec-val spec-val-config" data-i18n="reefer_temp_val">On request (e.g. -2 &deg;C or -3 &deg;C)</span>
-              </div>
-              <div class="reefer-specs-row">
-                <span class="spec-name" data-i18n="reefer_hum_lbl">Relative Humidity:</span>
-                <span class="spec-val spec-val-config" data-i18n="reefer_hum_val">On request (e.g. 60%)</span>
-              </div>
-              <div class="reefer-specs-row">
-                <span class="spec-name" data-i18n="reefer_air_lbl">Air Exchange:</span>
-                <span class="spec-val spec-val-config" data-i18n="reefer_air_val">On request (e.g. 25)</span>
-              </div>
-            </div>
-
-            <div class="incoterms-pills-row">
-              <span class="incoterm-badge">FOB</span>
-              <span class="incoterm-badge">CIF</span>
-              <span class="incoterm-badge">FCA</span>
-              <span class="incoterm-badge">GLOBALG.A.P.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         07. CALENDARIO ANUAL DE COSECHA & EXPORTACIÓN (MINERAL CANVAS)
-         ======================================================================== -->
-    <section class="section-editorial canvas-light" id="calendario">
-      <div class="container">
-        <div class="section-head-split" data-reveal="up">
-          <div>
-            <span class="section-index" data-i18n="cal_idx">[ 05 &mdash; YEAR-ROUND SUPPLY ]</span>
-            <h2 class="display-title" data-i18n="cal_title">Annual Harvest &amp; Export Calendar</h2>
-          </div>
-          <p class="section-head-desc" data-i18n="cal_sub">Plan your purchases with guaranteed predictability.</p>
-        </div>
-
-        <div class="calendar-panel" data-reveal="up">
-          <div class="calendar-scroll-hint" data-i18n="cal_scroll_hint">Swipe horizontally to see the full year &rarr;</div>
-          <div class="calendar-table-wrap">
-            <table class="calendar-table">
-              <thead>
-                <tr>
-                  <th class="var-col" data-i18n="cal_th_var">Product</th>
-                  <th class="stage-col" data-i18n="cal_th_stage">Stage</th>
-                  <th data-i18n="m1">Jan</th>
-                  <th data-i18n="m2">Feb</th>
-                  <th data-i18n="m3">Mar</th>
-                  <th data-i18n="m4">Apr</th>
-                  <th data-i18n="m5">May</th>
-                  <th data-i18n="m6">Jun</th>
-                  <th data-i18n="m7">Jul</th>
-                  <th data-i18n="m8">Aug</th>
-                  <th data-i18n="m9">Sep</th>
-                  <th data-i18n="m10">Oct</th>
-                  <th data-i18n="m11">Nov</th>
-                  <th data-i18n="m12">Dec</th>
-                </tr>
-              </thead>
-              <tbody>
-                <!-- AJO: Cosecha Oct-Nov | Exportación Ene-Jul y Nov-Dic -->
-                <tr class="cal-row-harvest">
-                  <td class="cal-product-cell" rowspan="2" data-i18n="var1_name">Garlic</td>
-                  <td class="stage-label" data-i18n="cal_row_harvest">Harvest</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td><span class="season-bar season-harvest" data-i18n="cal_bar_harv">Harvest</span></td>
-                  <td><span class="season-bar season-harvest" data-i18n="cal_bar_harv">Harvest</span></td>
-                  <td>&middot;</td>
-                </tr>
-                <tr class="cal-row-export cal-group-end">
-                  <td class="stage-label" data-i18n="cal_row_export">Export</td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                </tr>
-
-                <!-- CEBOLLA: Cosecha Febrero y Noviembre | Exportación Feb-Jul -->
-                <tr class="cal-row-harvest">
-                  <td class="cal-product-cell" rowspan="2" data-i18n="var2_name">Onion</td>
-                  <td class="stage-label" data-i18n="cal_row_harvest">Harvest</td>
-                  <td>&middot;</td>
-                  <td><span class="season-bar season-harvest" data-i18n="cal_bar_harv">Harvest</span></td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td><span class="season-bar season-harvest" data-i18n="cal_bar_harv">Harvest</span></td>
-                  <td>&middot;</td>
-                </tr>
-                <tr class="cal-row-export cal-group-end">
-                  <td class="stage-label" data-i18n="cal_row_export">Export</td>
-                  <td>&middot;</td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_exp">Export</span></td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                </tr>
-
-                <!-- ZANAHORIA: Cosechas Marzo y Octubre | Disponibilidad Mar-May y Oct-Dic -->
-                <tr class="cal-row-harvest">
-                  <td class="cal-product-cell" rowspan="2" data-i18n="var3_name">Carrot</td>
-                  <td class="stage-label" data-i18n="cal_row_harvest">Harvest</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td><span class="season-bar season-harvest" data-i18n="cal_bar_harv">Harvest</span></td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td><span class="season-bar season-harvest" data-i18n="cal_bar_harv">Harvest</span></td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                </tr>
-                <tr class="cal-row-export">
-                  <td class="stage-label" data-i18n="cal_row_avail">Availability</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_avail">Avail.</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_avail">Avail.</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_avail">Avail.</span></td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td>&middot;</td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_avail">Avail.</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_avail">Avail.</span></td>
-                  <td><span class="season-bar season-export" data-i18n="cal_bar_avail">Avail.</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="calendar-legend">
-            <div class="legend-item">
-              <span class="legend-color season-harvest"></span>
-              <span data-i18n="cal_legend_harvest">Harvest</span>
-            </div>
-            <div class="legend-item">
-              <span class="legend-color season-export"></span>
-              <span data-i18n="cal_legend_export">Export / Product availability</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         08. STAGE III — INFRAESTRUCTURA, PLANTAS & SEMILLA PROPIA (#181F10)
-         ======================================================================== -->
-    <section class="section-editorial canvas-dark" id="infraestructura">
-      <div class="container">
-        <div class="section-head-split" data-reveal="up">
-          <div>
-            <span class="section-index on-dark" data-i18n="fac_idx">[ 06 &mdash; PRODUCTION BACKING ]</span>
-            <h2 class="display-title on-dark" data-i18n="fac_title">Infrastructure, Plants &amp; Proprietary Seed</h2>
-          </div>
-          <p class="section-head-desc on-dark" data-i18n="fac_sub">Full control of the production cycle: from our own seed to final packing and cold storage.</p>
-        </div>
-
-        <!-- 2 Columnas Simétricas de Infraestructura -->
-        <div class="facilities-grid">
-          <article class="facility-card" data-reveal="up">
-            <div class="facility-img-wrap">
-              <img src="../assets/images/semilla-propia.jpg" alt="Bio Cuyo proprietary genetics garlic seed"
-                class="facility-img" loading="lazy">
-            </div>
-            <div class="facility-content">
-              <div class="facility-tag" data-i18n="fac1_tag">Proprietary Seed</div>
-              <h3 class="facility-name" data-i18n="fac1_name">Proprietary Seed Genetics</h3>
-              <p class="facility-desc" data-i18n="fac1_desc">We select and reproduce our own seed from exclusive genetics, ensuring purity, health, strength and uniformity in every harvest from the very origin.</p>
-            </div>
+        <div class="home-pillars-grid" data-reveal="up">
+          <article class="home-pillar-card">
+            <span class="home-pillar-num">01</span>
+            <h3 data-i18n="home_p1_t">AgroPettina Synergy</h3>
+            <p data-i18n="home_p1_d">350 own hectares and 35+ years of family farming heritage in the Uco Valley, Mendoza.</p>
           </article>
 
-          <article class="facility-card" data-reveal="up" data-delay="90">
-            <div class="facility-img-wrap">
-              <img src="../assets/images/biocuyo-empaque.jpg" alt="Packing and sizing plant in Tunuy&aacute;n, Mendoza"
-                class="facility-img" loading="lazy">
-            </div>
-            <div class="facility-content">
-              <div class="facility-tag" data-i18n="fac2_tag">Conditioning &amp; Sizing</div>
-              <h3 class="facility-name" data-i18n="fac2_name">Tunuy&aacute;n Packing Plant</h3>
-              <p class="facility-desc" data-i18n="fac2_desc">Located in Tunuy&aacute;n, equipped with mechanical and manual brushing, root-trimming and sizing lines to condition and pack every lot in our own branded export boxes.</p>
-            </div>
+          <article class="home-pillar-card">
+            <span class="home-pillar-num">02</span>
+            <h3 data-i18n="home_p2_t">GLOBALG.A.P. Certified</h3>
+            <p data-i18n="home_p2_d">International food safety, sustainability and end-to-end lot traceability standards.</p>
+          </article>
+
+          <article class="home-pillar-card">
+            <span class="home-pillar-num">03</span>
+            <h3 data-i18n="home_p3_t">100% Proprietary Seed</h3>
+            <p data-i18n="home_p3_d">9 years of laboratory and field research ensuring superior health, vigor and uniformity.</p>
+          </article>
+
+          <article class="home-pillar-card">
+            <span class="home-pillar-num">04</span>
+            <h3 data-i18n="home_p4_t">Andean Terroir &amp; Plant</h3>
+            <p data-i18n="home_p4_d">Pure Andean snowmelt irrigation, 300+ sunny days and our own Tunuy&aacute;n packing facility.</p>
           </article>
         </div>
 
-        <!-- Bloque Editorial Completo: Genética propia y trazabilidad completa -->
-        <div class="genetics-feature-card" data-reveal="up">
-          <div class="genetics-feature-media">
-            <img src="../assets/images/semilla-siembra.jpg"
-              alt="Planting proprietary garlic seed in Uco Valley soils" loading="lazy">
+        <div class="home-summary-bar" data-reveal="up">
+          <div class="alliance-strip-left">
+            <img src="../assets/images/agropettina-logo-sm.png"
+              srcset="../assets/images/agropettina-logo-sm.png 1x, ../assets/images/agropettina-logo.png?v=2 2x"
+              alt="Agropettina S.A.S. &mdash; Quality in Production" class="alliance-logo-img" width="95"
+              height="60" loading="lazy">
+            <div class="partner-pills-pair">
+              <span class="partner-pill">Agropettina</span>
+              <span class="partner-cross">&times;</span>
+              <span class="partner-pill">Bio Cuyo</span>
+            </div>
           </div>
-          <div class="genetics-feature-body">
-            <span class="facility-tag" data-i18n="gen_tag">Proprietary Seed</span>
-            <h3 class="genetics-feature-title" data-i18n="gen_title">Proprietary genetics and full traceability</h3>
-            <p class="genetics-feature-lead" data-i18n="gen_lead">Every garlic bulb we produce comes exclusively from our own genetics.</p>
-            <p class="genetics-feature-text" data-i18n="gen_p0">Backed by nine years of continuous laboratory research and rigorous field development, we select and reproduce our own seed, ensuring unprecedented product purity, strength and uniformity in every harvest.</p>
-            <p class="genetics-feature-text" data-i18n="gen_p1">By controlling the entire production cycle, from seed generation to final harvest, we guarantee unmatched product uniformity, vigor and excellence.</p>
-            <p class="genetics-feature-text" data-i18n="gen_p2">Every shipment carries our brand: a distinctive seal built through years of dedicated work, innovation and uncompromising quality.</p>
-            <blockquote class="genetics-community-quote" data-i18n="gen_community">We are proud that thousands of people take part in this journey: families whose livelihoods grow alongside our company. Every harvest and every shipment represents the true collective achievement of a committed community working with passion and purpose.</blockquote>
-          </div>
-        </div>
 
-        <!-- Paso a paso: desde la semilla hasta el destino final -->
-        <div class="process-steps-bar" data-reveal="up">
-          <div class="process-steps-head">
-            <span class="facility-tag facility-tag-inline" data-i18n="proc_pre">End-to-End Traceability</span>
-            <h3 class="process-steps-title" data-i18n="proc_title">Step by step: from seed to final destination</h3>
-          </div>
-          <ol class="process-steps-list">
-            <li class="process-step">
-              <span class="process-step-num">01</span>
-              <span class="process-step-name" data-i18n="proc_s1">Genetic development</span>
-            </li>
-            <li class="process-step">
-              <span class="process-step-num">02</span>
-              <span class="process-step-name" data-i18n="proc_s2">Field cultivation</span>
-            </li>
-            <li class="process-step">
-              <span class="process-step-num">03</span>
-              <span class="process-step-name" data-i18n="proc_s3">Harvest &amp; storage</span>
-            </li>
-            <li class="process-step">
-              <span class="process-step-num">04</span>
-              <span class="process-step-name" data-i18n="proc_s4">Packing &amp; conditioning</span>
-            </li>
-            <li class="process-step">
-              <span class="process-step-num">05</span>
-              <span class="process-step-name" data-i18n="proc_s5">International distribution</span>
-            </li>
-          </ol>
+          <a href="/en/about/" class="btn-kinetic btn-olive">
+            <span class="btn-label" data-i18n="home_origin_cta">Explore our story, terroir, plants &amp; gallery</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ========================================================================
-         09. STAGE IV — GALERÍA EDITORIAL BIO CUYO (#F4EDE6)
+         SECTION 4 — LOGÍSTICA & TEMPORADA (RESUMEN COMPACTO — OBSIDIAN #151613)
          ======================================================================== -->
-    <section class="section-editorial canvas-light" id="galeria">
+    <section class="section-editorial canvas-dark" id="logistica-resumen">
       <div class="container">
         <div class="section-head-split" data-reveal="up">
           <div>
-            <span class="section-index" data-i18n="gal_idx">[ 07 &mdash; BIO CUYO GALLERY ]</span>
-            <h2 class="display-title" data-i18n="gal_title">Product, Packing &amp; Export</h2>
+            <span class="section-index on-dark" data-i18n="home_log_idx">[ 03 &mdash; INTERNATIONAL TRADE ]</span>
+            <h2 class="display-title on-dark" data-i18n="home_log_title">Direct logistics &amp; predictable supply</h2>
           </div>
-          <p class="section-head-desc" data-i18n="gal_sub">Real photos of our harvest, bulb selection, packing and fields in the Uco Valley.</p>
+          <p class="section-head-desc on-dark" data-i18n="home_log_sub">Ocean freight from Buenos Aires and San Antonio (Chile), plus refrigerated door-to-door overland transport.</p>
         </div>
 
-        <!-- Palindromic 12-Col Editorial Grid (7+5 | 4+4+4 | 6+6 | 5+7, flush row heights) -->
-        <div class="gallery-grid" data-reveal="up">
-          <figure class="gallery-item span-7" tabindex="0" role="button">
-            <img src="../assets/images/biocuyo-empaque.jpg" alt="Export boxes packed with selected fresh garlic"
-              loading="lazy">
-            <figcaption data-i18n="gal_cap1">Export packing of fresh garlic</figcaption>
-          </figure>
-          <figure class="gallery-item span-5" tabindex="0" role="button">
-            <img src="../assets/images/producto-ajo.jpg" alt="Freshly harvested purple garlic in the Uco Valley"
-              loading="lazy">
-            <figcaption data-i18n="gal_cap2">Excellence garlic from the Uco Valley</figcaption>
-          </figure>
-          <figure class="gallery-item span-4" tabindex="0" role="button">
-            <img src="../assets/images/ajo-corte.jpg" alt="Cross-section of a fresh garlic bulb" loading="lazy">
-            <figcaption data-i18n="gal_cap3">Internal firmness and quality</figcaption>
-          </figure>
-          <figure class="gallery-item span-4" tabindex="0" role="button">
-            <img src="../assets/images/ajo-bulbos.jpg" alt="Graded and sized garlic bulbs" loading="lazy">
-            <figcaption data-i18n="gal_cap4">Bulb selection and sizing</figcaption>
-          </figure>
-          <figure class="gallery-item span-4" tabindex="0" role="button">
-            <img src="../assets/images/ajo-cosecha-bins.jpg" alt="Harvested garlic stored in field bins" loading="lazy">
-            <figcaption data-i18n="gal_cap5">Harvest and bin storage</figcaption>
-          </figure>
-          <figure class="gallery-item span-6" tabindex="0" role="button">
-            <img src="../assets/images/producto-cebolla.jpg" alt="Selected hybrid onions" loading="lazy">
-            <figcaption data-i18n="gal_cap6">High-firmness hybrid onions</figcaption>
-          </figure>
-          <figure class="gallery-item span-6" tabindex="0" role="button">
-            <img src="../assets/images/producto-zanahoria.jpg" alt="Freshly harvested hybrid carrots"
-              loading="lazy">
-            <figcaption data-i18n="gal_cap7">Hybrid-genetics carrots</figcaption>
-          </figure>
-          <figure class="gallery-item span-5" tabindex="0" role="button">
-            <img src="../assets/images/ajo-mano.jpg" alt="Hand-selected purple garlic" loading="lazy">
-            <figcaption data-i18n="gal_cap8">Uniform size and color</figcaption>
-          </figure>
-          <figure class="gallery-item span-7 gallery-item-pano" tabindex="0" role="button">
-            <img src="../assets/images/galeria-valle-uco.jpg"
-              alt="Sunset over the Andes Mountains and garlic fields" loading="lazy">
-            <figcaption data-i18n="gal_cap9">Uco Valley, Mendoza &mdash; Origin</figcaption>
-          </figure>
+        <div class="home-logistics-grid" data-reveal="up">
+          <article class="home-logistics-card">
+            <span class="home-logistics-label" data-i18n="home_log_k1_l">40 ft Reefer Container</span>
+            <div class="home-logistics-value" data-i18n="home_log_k1_v">2,200 boxes &middot; ~22 t</div>
+            <p class="home-logistics-note" data-i18n="home_log_k1_d">20 garlic pallets (110 boxes of 10 kg each). Hybrid onion: 1,200 bags of 20 kg (24 t).</p>
+          </article>
+
+          <article class="home-logistics-card">
+            <span class="home-logistics-label" data-i18n="home_log_k2_l">Operating Incoterms</span>
+            <div class="home-logistics-value" data-i18n="home_log_k2_v">FCA &middot; FOB &middot; CIF</div>
+            <p class="home-logistics-note" data-i18n="home_log_k2_d">Ocean and overland dispatches with buyer-configurable transit temperature and humidity.</p>
+          </article>
+
+          <article class="home-logistics-card">
+            <span class="home-logistics-label" data-i18n="home_log_k3_l">Branded Packaging</span>
+            <div class="home-logistics-value" data-i18n="home_log_k3_v">10 kg &amp; 13.6 kg</div>
+            <p class="home-logistics-note" data-i18n="home_log_k3_d">Export corrugated cartons (30 lb format for Europe) and 20 kg mesh bags for onions.</p>
+          </article>
+
+          <article class="home-logistics-card">
+            <span class="home-logistics-label" data-i18n="home_log_k4_l">Export Season</span>
+            <div class="home-logistics-value" data-i18n="home_log_k4_v">Garlic Nov&ndash;Jul</div>
+            <p class="home-logistics-note" data-i18n="home_log_k4_d">Garlic harvest Oct&ndash;Nov. Hybrid onion export availability Feb&ndash;Jul.</p>
+          </article>
+        </div>
+
+        <div class="home-logistics-cta-bar" data-reveal="up">
+          <p class="home-logistics-cta-text" data-i18n="home_log_note">Review the complete 40 ft Reefer technical sheet, 12-month harvest calendar and export FAQ.</p>
+          <a href="/en/logistica/" class="btn-kinetic btn-lime">
+            <span class="btn-label" data-i18n="home_log_cta">View Reefer specs, calendar &amp; FAQ</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ========================================================================
-         10. FOUNDER LEGACY QUOTE (AGRARIAN OLIVE #404F1D)
-         ======================================================================== -->
-    <section class="founder-quote-section">
-      <div class="container founder-quote-wrap" data-reveal="up">
-        <div class="founder-img-box">
-          <img src="../assets/images/valle-uco-cielo.jpg" alt="Bio Cuyo farmlands in the Uco Valley, Mendoza"
-            class="founder-img" loading="lazy">
-        </div>
-        <div class="quote-content">
-          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
-          <blockquote class="quote-statement" data-i18n="founder_quote">We are very proud to be the second generation continuing this legacy and the first to become direct exporters. Our goal has always been to keep the quality of our garlic production at the very top of the world market.</blockquote>
-          <div class="founder-sig">
-            <div class="founder-author-name">Fabricio Pettina</div>
-            <div class="founder-author-title" data-i18n="founder_title">Managing Director &bull; Bio Cuyo Exportaciones S.A.S.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         11. COMEX QUOTATION SIMULATOR (MINERAL CANVAS #F4EDE6)
+         SECTION 5 — COTIZADOR COMEX ONLINE (MINERAL CANVAS #F5F0E8)
          ======================================================================== -->
     <section class="section-editorial canvas-light" id="cotizador">
       <div class="container">
         <div class="section-head-split" data-reveal="up">
           <div>
-            <span class="section-index" data-i18n="calc_idx">[ 08 &mdash; ONLINE COMEX ]</span>
+            <span class="section-index" data-i18n="home_quote_idx">[ 04 &mdash; ONLINE COMEX ]</span>
             <h2 class="display-title" data-i18n="calc_title">Quotation &amp; Shipment Simulator</h2>
           </div>
           <p class="section-head-desc" data-i18n="calc_sub">Choose product, packaging and Incoterm to simulate your shipment and send your request directly to our commercial WhatsApp.</p>
@@ -1500,6 +944,7 @@
                   <span class="btn-label" data-i18n="calc_btn_whatsapp">Request Formal Quote via WhatsApp Comex</span>
                   <span class="btn-arrow" aria-hidden="true">&#8599;</span>
                 </button>
+                <p class="home-quote-alt-link" data-i18n="home_quote_alt">Prefer to send a direct message? <a href="/en/contact/">Go to Export Contact &rarr;</a></p>
                 <div class="form-status-msg" id="calcStatus" role="status" aria-live="polite" hidden></div>
               </div>
             </div>
@@ -1507,211 +952,16 @@
         </div>
       </div>
     </section>
-
-    <!-- ========================================================================
-         12. CONTACT SECTION — MINERAL STONE SPLIT (#EBE2D7)
-         ======================================================================== -->
-    <section class="section-editorial canvas-stone" id="contacto">
-      <div class="container">
-        <div class="contact-editorial-grid">
-          <div class="contact-directory" data-reveal="up">
-            <span class="section-index" data-i18n="contact_idx">[ 09 &mdash; INTERNATIONAL TRADE ]</span>
-            <h2 class="display-title" data-i18n="contact_title">Talk to Our Export Team</h2>
-            <p class="contact-lead" data-i18n="contact_sub">We are at your disposal to coordinate annual supply programs and international shipments.</p>
-
-            <div class="directory-rows">
-              <div class="directory-row">
-                <span class="mono-label" data-i18n="contact_lbl_loc">Location:</span>
-                <span class="directory-val" data-i18n="contact_val_loc">La Argentina 1309, Tunuy&aacute;n &mdash; Uco Valley (Tunuy&aacute;n &amp; San Carlos), Mendoza, Argentina.</span>
-              </div>
-
-              <div class="directory-row">
-                <span class="mono-label" data-i18n="contact_lbl_tel">Phones / WhatsApp Comex:</span>
-                <div class="directory-val">
-                  <a href="tel:+542622506118" class="directory-link">+54 2622 50 6118</a> /
-                  <a href="tel:+542622679626" class="directory-link">+54 2622 67 9626</a>
-                  <span class="directory-note" data-i18n="contact_val_tel_note">(Service in ES / EN / PT)</span>
-                </div>
-              </div>
-
-              <div class="directory-row">
-                <span class="mono-label" data-i18n="contact_lbl_mail">International Trade Email:</span>
-                <a href="mailto:sales@biocuyo.company" class="directory-link">sales@biocuyo.company</a>
-              </div>
-
-              <div class="directory-row">
-                <span class="mono-label" data-i18n="contact_lbl_origin">Production at Origin:</span>
-                <div class="directory-val">
-                  <span data-i18n="contact_val_origin">In partnership with</span>
-                  <a href="https://agropettina.com" target="_blank" rel="noopener" class="directory-link accent-olive"
-                    data-agro-link>Agropettina S.A.S. &#8599;</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-form-panel" data-reveal="up" data-delay="120">
-            <div class="form-panel-head">
-              <span class="mono-label" data-i18n="contact_card_title">Headquarters &amp; Operations</span>
-              <h3 data-i18n="contact_form_title">Direct Message</h3>
-            </div>
-
-            <form id="contactForm" class="editorial-form">
-              <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-              <div class="form-group">
-                <label class="form-label" for="contactName" data-i18n="contact_lbl_name">Name &amp; Position *</label>
-                <input type="text" name="name" id="contactName" class="form-control" maxlength="120"
-                  placeholder="Full name / Position" data-i18n-ph="contact_ph_name" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="contactEmail" data-i18n="calc_lbl_email">Email *</label>
-                <input type="email" name="email" id="contactEmail" class="form-control" maxlength="120"
-                  placeholder="Corporate email" data-i18n-ph="contact_ph_mail" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="contactCompany" data-i18n="contact_lbl_comp">Company / Country *</label>
-                <input type="text" name="company" id="contactCompany" class="form-control" maxlength="120"
-                  placeholder="Company and destination country" data-i18n-ph="contact_ph_comp" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="contactMessage" data-i18n="contact_lbl_msg">Inquiry *</label>
-                <textarea name="message" id="contactMessage" class="form-control" maxlength="2000"
-                  placeholder="Specify product requirement, sizes and volume of interest..."
-                  data-i18n-ph="contact_ph_msg" required></textarea>
-              </div>
-
-              <div class="turnstile-slot" id="contactTurnstile"></div>
-
-              <button type="submit" id="contactSubmitBtn" class="btn-kinetic btn-olive btn-full">
-                <span class="btn-label" data-i18n="contact_btn_send">Send Message to Export Desk</span>
-                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </button>
-
-              <div class="form-status-msg" id="contactStatus" role="status" aria-live="polite" hidden></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         12B. PREGUNTAS FRECUENTES DE EXPORTACIÓN (MINERAL CANVAS #F4EDE6)
-         ======================================================================== -->
-    <section class="section-editorial canvas-light faq-section" id="faq">
-      <div class="container">
-        <div class="section-head-split" data-reveal="up">
-          <div>
-            <span class="section-index" data-i18n="faq_idx">[ 10 &mdash; EXPORT FAQ ]</span>
-            <h2 class="display-title" data-i18n="faq_title">Frequently Asked Export Questions</h2>
-          </div>
-          <p class="section-head-desc" data-i18n="faq_sub">Direct answers on varieties, GLOBALG.A.P. certification, 40 ft Reefer container loads, Incoterms and seasonal supply.</p>
-        </div>
-
-        <div class="faq-list" data-reveal="up">
-          <details class="faq-item" open>
-            <summary class="faq-summary">
-              <span class="faq-index">01</span>
-              <span class="faq-question" data-i18n="faq_q1">Which fresh garlic varieties and vegetables does Bio Cuyo Exportaciones S.A.S. export?</span>
-              <span class="faq-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p data-i18n="faq_a1">We primarily export <strong>premium fresh garlic</strong> in two flagship varieties &mdash;<strong>Spring Violet Garlic (Chinese Purple)</strong> and <strong>Red Garlic</strong>&mdash; in sizes from <strong>+45 mm to +70 mm</strong>. We also export <strong>hybrid onions</strong> (yellow and red, +50 mm to 95+ mm) and grow <strong>hybrid carrots</strong> for the Argentine domestic market with regional export projection to Brazil.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span class="faq-index">02</span>
-              <span class="faq-question" data-i18n="faq_q2">Where are the crops grown and how is Bio Cuyo connected to AgroPettina S.A.S.?</span>
-              <span class="faq-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p data-i18n="faq_a2">All crops are grown on <strong>350 own hectares</strong> in the <strong>Uco Valley, Mendoza, Argentina</strong> (El Cepillo, San Carlos and Tunuy&aacute;n), at the foot of the Andes Mountains. Bio Cuyo Exportaciones S.A.S. (international trade) operates in direct vertical integration with sister producer <strong>AgroPettina S.A.S.</strong> under Grupo Pettina, combining over 35 years of family heritage with 100% proprietary seed genetics.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span class="faq-index">03</span>
-              <span class="faq-question" data-i18n="faq_q3">What international food safety certifications do you hold?</span>
-              <span class="faq-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p data-i18n="faq_a3">We hold international <strong>GLOBALG.A.P.</strong> certification (Global Partnership for Good Agricultural Practices) together with end-to-end traceability: from our proprietary seed genetics (backed by 9 years of laboratory and field research) through conditioning at our Tunuy&aacute;n packing plant to international delivery.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span class="faq-index">04</span>
-              <span class="faq-question" data-i18n="faq_q4">During which months are fresh garlic and onions available for export?</span>
-              <span class="faq-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p data-i18n="faq_a4"><strong>Fresh garlic</strong> is harvested in <strong>October and November</strong> and exported from <strong>November to July</strong> (January&ndash;July and November&ndash;December). <strong>Hybrid onions</strong> are harvested in <strong>February and November</strong> with export availability from <strong>February to July</strong>. <strong>Hybrid carrots</strong> are harvested in <strong>March and October</strong> with availability in <strong>March&ndash;May</strong> and <strong>October&ndash;December</strong>.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span class="faq-index">05</span>
-              <span class="faq-question" data-i18n="faq_q5">What is the standard load capacity of a 40 ft Reefer container?</span>
-              <span class="faq-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p data-i18n="faq_a5">For <strong>fresh garlic</strong>, a 40 ft Reefer container holds <strong>20 pallets</strong> (110 boxes per pallet), totaling <strong>2,200 boxes of 10 kg</strong> or approximately <strong>22 metric tons net</strong>. For <strong>hybrid onions</strong>, a standard container holds <strong>1,200 mesh bags of 20 kg</strong> (<strong>24 metric tons</strong>). Transit temperature (e.g. -2 &deg;C or -3 &deg;C), relative humidity (e.g. 60%) and air exchange (e.g. 25) are buyer-configurable.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span class="faq-index">06</span>
-              <span class="faq-question" data-i18n="faq_q6">What packaging formats and branding options do you offer?</span>
-              <span class="faq-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p data-i18n="faq_a6">For export garlic we offer <strong>10 kg corrugated carton boxes</strong> with our own export brand design and <strong>13.6 kg (30 lb) corrugated carton boxes</strong> with our own design (commonly used for Europe). For hybrid onions we pack in <strong>20 kg mesh bags</strong>.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span class="faq-index">07</span>
-              <span class="faq-question" data-i18n="faq_q7">Which Incoterms and shipping ports do you operate with?</span>
-              <span class="faq-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p data-i18n="faq_a7">We operate under <strong>FCA (Mendoza)</strong>, <strong>FOB</strong> and <strong>CIF</strong> Incoterms. We dispatch ocean freight from the <strong>Port of Buenos Aires (Argentina)</strong> and the <strong>Port of San Antonio (Chile)</strong>, as well as refrigerated door-to-door overland transport.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span class="faq-index">08</span>
-              <span class="faq-question" data-i18n="faq_q8">Which countries do you export to and how can importers request a formal quote?</span>
-              <span class="faq-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              <p data-i18n="faq_a8">We export over <strong>360,000 boxes of fresh garlic per year</strong> to <strong>Mexico, the United States, Brazil, Canada, Spain and Australia</strong>, and hybrid onions to <strong>Brazil, Chile and Europe</strong>. Importers can simulate a container load in our <a href="#cotizador">online estimator</a> or contact our Export Desk (service in <strong>ES / EN / PT</strong>) at <a href="mailto:sales@biocuyo.company">sales@biocuyo.company</a> or WhatsApp/phone <strong>+54 2622 50 6118 / +54 2622 67 9626</strong>.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ========================================================================
-       13. MONUMENTAL FOOTER — DEEP SOIL SIGN-OFF (#181F10)
+       MONUMENTAL FOOTER — OBSIDIAN SIGN-OFF (#151613)
        ======================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top-grid">
         <div>
-          <a href="#inicio" class="footer-logo-link" aria-label="Bio Cuyo Exportaciones Home">
+          <a href="/en/" class="footer-logo-link" aria-label="Bio Cuyo Exportaciones Home">
             <img src="../assets/images/biocuyo-logo.png?v=2" alt="Bio Cuyo Exportaciones S.A.S." width="162" height="48">
           </a>
           <p class="footer-statement" data-i18n="footer_desc">Bio Cuyo Exportaciones S.A.S. &mdash; Over 35 years cultivating excellence in the Uco Valley, Mendoza. Direct export of fresh garlic with proprietary seed genetics, guaranteed traceability and international food safety.</p>
@@ -1724,12 +974,12 @@
         <div>
           <span class="mono-label footer-col-title" data-i18n="footer_col_nav">Navigation</span>
           <ul class="footer-nav-list">
-            <li><a href="#inicio" data-i18n="nav_home">Home</a></li>
-            <li><a href="#valle-uco" data-i18n="nav_valley">Uco Valley</a></li>
-            <li><a href="#variedades" data-i18n="var1_name">Garlic</a></li>
-            <li><a href="#variedades" data-i18n="var2_name">Onion</a></li>
-            <li><a href="#variedades" data-i18n="var3_name">Carrot</a></li>
-            <li><a href="#logistica" data-i18n="nav_logistics">Logistics</a></li>
+            <li><a href="/en/" data-i18n="nav_home">Home</a></li>
+            <li><a href="/en/#variedades" data-i18n="nav_varieties">Products</a></li>
+            <li><a href="/en/about/" data-i18n="nav_about">About Us</a></li>
+            <li><a href="/en/logistica/" data-i18n="nav_logistics">Logistics</a></li>
+            <li><a href="/en/logistica/#calendario" data-i18n="nav_calendar">Seasonality</a></li>
+            <li><a href="/en/contact/" data-i18n="nav_contact">Contact</a></li>
           </ul>
         </div>
 
@@ -1738,12 +988,11 @@
           <ul class="footer-nav-list">
             <li><a href="https://agropettina.com" target="_blank" rel="noopener" data-agro-link>Agropettina S.A.S.
                 &#8599;</a></li>
-            <li><a href="#infraestructura" data-i18n="fac1_name">Proprietary Seed Genetics</a></li>
-            <li><a href="#infraestructura" data-i18n="fac2_name">Tunuy&aacute;n Packing Plant</a></li>
-            <li><a href="#calendario" data-i18n="nav_calendar">Seasonality</a></li>
-            <li><a href="#galeria" data-i18n="nav_gallery">Gallery</a></li>
-            <li><a href="#cotizador" data-i18n="nav_quote">Estimator</a></li>
-            <li><a href="#faq" data-i18n="nav_faq">Export FAQ</a></li>
+            <li><a href="/en/about/#valle-uco" data-i18n="nav_valley">Uco Valley</a></li>
+            <li><a href="/en/about/#infraestructura" data-i18n="nav_facilities">Plants &amp; Seed</a></li>
+            <li><a href="/en/about/#galeria" data-i18n="nav_gallery">Gallery</a></li>
+            <li><a href="/en/logistica/#faq" data-i18n="nav_faq">Export FAQ</a></li>
+            <li><a href="/en/contact/#cotizador" data-i18n="nav_quote">Estimator</a></li>
           </ul>
         </div>
 
@@ -1767,34 +1016,15 @@
       <div class="footer-legal-bar">
         <span data-i18n="footer_rights">&copy; 2026 <strong>Bio Cuyo Exportaciones S.A.S.</strong> &mdash; All Rights Reserved.</span>
         <div class="footer-legal-links">
-          <a href="/about/" data-i18n="nav_about">About Us</a>
-          <a href="/contact/" data-i18n="nav_contact">Contact</a>
+          <a href="/en/about/" data-i18n="nav_about">About Us</a>
+          <a href="/en/logistica/" data-i18n="nav_logistics">Logistics</a>
+          <a href="/en/contact/" data-i18n="nav_contact">Contact</a>
           <a href="/privacy/" data-i18n="footer_privacy">Privacy</a>
         </div>
         <span>UCO VALLEY, MENDOZA, ARGENTINA</span>
       </div>
     </div>
   </footer>
-
-  <!-- Editorial Gallery Lightbox -->
-  <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery"
-    hidden>
-    <div class="lightbox-frame">
-      <div class="lightbox-topbar">
-        <span class="mono-label" id="lightboxCounter">GALLERY &middot; 01 / 09</span>
-        <div class="lightbox-controls">
-          <button type="button" class="lightbox-nav-btn" id="lightboxPrev" aria-label="Previous">&larr;</button>
-          <button type="button" class="lightbox-nav-btn" id="lightboxNext" aria-label="Next">&rarr;</button>
-          <button type="button" class="lightbox-close-btn" id="lightboxClose" aria-label="Close"
-            data-i18n="lightbox_close">CLOSE &#10005;</button>
-        </div>
-      </div>
-      <div class="lightbox-stage">
-        <img src="" alt="" id="lightboxImg">
-      </div>
-      <div class="lightbox-caption-bar" id="lightboxCaption"></div>
-    </div>
-  </div>
 
   <!-- AgroPettina Redesign Notice Modal -->
   <div class="agro-modal-backdrop" id="agroModal" role="dialog" aria-modal="true" aria-labelledby="agroModalTitle"
@@ -1842,7 +1072,7 @@
   </a>
 
   <!-- Scripts -->
-  <script src="../assets/js/biocuyo.js?v=6.4"></script>
+  <script src="../assets/js/biocuyo.js?v=6.6"></script>
 </body>
 
 </html>

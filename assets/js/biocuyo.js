@@ -24,6 +24,7 @@ const turnstileState = {
 
 function initTurnstile() {
   if (window.location.protocol === 'file:') return;
+  if (!document.getElementById('quoteTurnstile') && !document.getElementById('contactTurnstile')) return;
 
   fetch(API_CONFIG_URL, { cache: 'no-store' })
     .then(res => (res.ok ? res.json() : null))
@@ -135,7 +136,7 @@ async function submitToSecureApi(payload, options = {}) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initPreloader();
+  triggerHeroReveals();
   initScrollChrome();
   initMobileDrawer();
   initScrollReveals();
@@ -150,66 +151,28 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   00. SIGNATURE PRELOADER CURTAIN
+   00. INSTANT HERO EDITORIAL ENTRANCE
    ========================================================================== */
-function initPreloader() {
-  const preloader = document.getElementById('sitePreloader');
-  const barFill = document.getElementById('preloaderBarFill');
-  const counter = document.getElementById('preloaderCounter');
-
-  if (!preloader) {
-    document.body.classList.remove('is-loading');
-    triggerHeroReveals();
-    return;
-  }
+function triggerHeroReveals() {
+  const heroEls = document.querySelectorAll('.hero-section [data-reveal]');
+  if (!heroEls.length) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) {
-    preloader.classList.add('is-done');
-    document.body.classList.remove('is-loading');
-    triggerHeroReveals();
+    heroEls.forEach(el => el.classList.add('is-visible'));
     return;
   }
 
-  const duration = 780;
-  const start = performance.now();
-  let finished = false;
-
-  function finish() {
-    if (finished) return;
-    finished = true;
-    if (barFill) barFill.style.width = '100%';
-    if (counter) counter.textContent = '100%';
-    setTimeout(() => {
-      preloader.classList.add('is-done');
-      document.body.classList.remove('is-loading');
-      triggerHeroReveals();
-    }, 150);
-  }
-
-  function step(now) {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    const pct = Math.round(eased * 100);
-
-    if (barFill) barFill.style.width = `${pct}%`;
-    if (counter) counter.textContent = `${String(pct).padStart(2, '0')}%`;
-
-    if (progress < 1) {
-      requestAnimationFrame(step);
-    } else {
-      finish();
-    }
-  }
-
-  requestAnimationFrame(step);
-  setTimeout(finish, 1800);
-}
-
-function triggerHeroReveals() {
-  document.querySelectorAll('.hero-section [data-reveal]').forEach(el => {
-    const delay = parseInt(el.getAttribute('data-delay') || '0', 10);
-    setTimeout(() => el.classList.add('is-visible'), delay);
+  requestAnimationFrame(() => {
+    heroEls.forEach(el => {
+      const rawDelay = parseInt(el.getAttribute('data-delay') || '0', 10);
+      const delay = Math.min(Math.round(rawDelay * 0.55), 160);
+      if (delay > 0) {
+        setTimeout(() => el.classList.add('is-visible'), delay);
+      } else {
+        el.classList.add('is-visible');
+      }
+    });
   });
 }
 
@@ -414,7 +377,7 @@ const FULL_TRANSLATIONS = {
     terroir_3_d: "Nuestros cultivos se desarrollan a grandes altitudes y se benefician de una intensa radiaci&oacute;n ultravioleta y de suelos aluviales con excelente drenaje.",
 
     // Products (Oferta Exportable)
-    port_idx: "[ 03 &mdash; NUESTROS PRODUCTOS ]",
+    port_idx: "[ 01 &mdash; NUESTROS PRODUCTOS ]",
     port_title: "Oferta Exportable",
     port_sub: "Acondicionado, clasificado y calibrado bajo normas internacionales de inocuidad.",
     var1_badge: "Producto Insignia",
@@ -444,7 +407,7 @@ const FULL_TRANSLATIONS = {
 
     // Logistics & Reefer
     log_pre: "Comercio Exterior",
-    log_idx: "[ 04 &mdash; COMERCIO EXTERIOR ]",
+    log_idx: "[ 01 &mdash; COMERCIO EXTERIOR ]",
     log_title: "Log&iacute;stica Internacional y Embarque",
     log_sub: "Cuidamos cada eslab&oacute;n desde el empaque hasta el arribo del puerto convenido.",
     log_item1_t: "Incoterms Operativos: FOB, CIF y FCA",
@@ -470,7 +433,7 @@ const FULL_TRANSLATIONS = {
     reefer_ph_air: "ej. 25",
 
     // Calendar
-    cal_idx: "[ 05 &mdash; DISPONIBILIDAD ANUAL ]",
+    cal_idx: "[ 02 &mdash; DISPONIBILIDAD ANUAL ]",
     cal_title: "Calendario Anual de Cosecha &amp; Exportaci&oacute;n",
     cal_sub: "Planifique sus compras con previsibilidad garantizada.",
     cal_scroll_hint: "Desliza horizontalmente para ver todo el a&ntilde;o &rarr;",
@@ -488,7 +451,7 @@ const FULL_TRANSLATIONS = {
     cal_legend_export: "Exportaci&oacute;n / Disponibilidad de producto",
 
     // Infrastructure, Plants & Own Seed
-    fac_idx: "[ 06 &mdash; RESPALDO PRODUCTIVO ]",
+    fac_idx: "[ 03 &mdash; RESPALDO PRODUCTIVO ]",
     fac_title: "Infraestructura, Plantas &amp; Semilla Propia",
     fac_sub: "Control integral del ciclo productivo: desde nuestra propia semilla hasta el empaque y conservaci&oacute;n final.",
     fac1_tag: "Semilla Propia",
@@ -513,7 +476,7 @@ const FULL_TRANSLATIONS = {
     proc_s5: "Distribuci&oacute;n internacional",
 
     // Gallery & Founder Quote
-    gal_idx: "[ 07 &mdash; GALER&Iacute;A BIO CUYO ]",
+    gal_idx: "[ 04 &mdash; GALER&Iacute;A BIO CUYO ]",
     gal_title: "Producto, Empaque y Exportaci&oacute;n",
     gal_sub: "Im&aacute;genes reales de nuestra cosecha, selecci&oacute;n de bulbos, empaque y campos en el Valle de Uco.",
     gal_cap1: "Empaque exportador de ajo fresco",
@@ -529,7 +492,7 @@ const FULL_TRANSLATIONS = {
     founder_title: "Director General &bull; Bio Cuyo Exportaciones S.A.S.",
 
     // Calculator
-    calc_idx: "[ 08 &mdash; COMEX ONLINE ]",
+    calc_idx: "[ 02 &mdash; COMEX ONLINE ]",
     calc_title: "Cotizador y Simulaci&oacute;n de Embarque",
     calc_sub: "Seleccione producto, empaque e Incoterm para simular su embarque y enviar su solicitud directamente a nuestro WhatsApp comercial.",
     calc_block_load: "Configuraci&oacute;n del Embarque",
@@ -561,7 +524,7 @@ const FULL_TRANSLATIONS = {
     calc_btn_whatsapp: "Solicitar Cotizaci&oacute;n Formal por WhatsApp Comex",
 
     // Contact
-    contact_idx: "[ 09 &mdash; COMERCIO EXTERIOR ]",
+    contact_idx: "[ 01 &mdash; COMERCIO EXTERIOR ]",
     contact_title: "Hable con Nuestro Equipo de Exportaci&oacute;n",
     contact_sub: "Estamos a su disposici&oacute;n para coordinar programas de abastecimiento anual y despachos internacionales.",
     contact_card_title: "Sede Central &amp; Operaciones",
@@ -588,7 +551,7 @@ const FULL_TRANSLATIONS = {
     form_rate_limit: "Se realizaron demasiados envíos recientes. Por favor aguardá unos minutos o escribinos directamente por WhatsApp.",
 
     // FAQ
-    faq_idx: "[ 10 &mdash; PREGUNTAS FRECUENTES ]",
+    faq_idx: "[ 03 &mdash; PREGUNTAS FRECUENTES ]",
     faq_title: "Preguntas Frecuentes sobre Exportaci&oacute;n",
     faq_sub: "Respuestas directas sobre variedades, certificaciones, capacidad de contenedor Reefer 40 pies, Incoterms y estacionalidad.",
     faq_q1: "&iquest;Qu&eacute; variedades de ajo fresco y hortalizas exporta Bio Cuyo Exportaciones S.A.S.?",
@@ -606,7 +569,49 @@ const FULL_TRANSLATIONS = {
     faq_q7: "&iquest;Con qu&eacute; Incoterms y puertos operan los env&iacute;os internacionales?",
     faq_a7: "Operamos bajo los Incoterms <strong>FCA (Mendoza)</strong>, <strong>FOB</strong> y <strong>CIF</strong>. Realizamos despachos mar&iacute;timos desde el <strong>Puerto de Buenos Aires (Argentina)</strong> y el <strong>Puerto de San Antonio (Chile)</strong>, adem&aacute;s de tr&aacute;nsitos terrestres refrigerados puerta a puerta hacia mercados regionales e internacionales.",
     faq_q8: "&iquest;A qu&eacute; pa&iacute;ses exportan y c&oacute;mo se solicita una cotizaci&oacute;n formal?",
-    faq_a8: "Exportamos m&aacute;s de <strong>360.000 cajas de ajo al a&ntilde;o</strong> a <strong>M&eacute;xico, Estados Unidos, Brasil, Canad&aacute;, Espa&ntilde;a y Australia</strong>, y cebolla h&iacute;brida a <strong>Brasil, Chile y Europa</strong>. Puede simular su embarque en nuestro <a href=\"#cotizador\">cotizador online</a> o contactar al equipo de Comercio Exterior (atenci&oacute;n en <strong>ES / EN / PT</strong>) por email a <a href=\"mailto:sales@biocuyo.company\">sales@biocuyo.company</a> o por WhatsApp/tel&eacute;fono al <strong>+54 2622 50 6118 / +54 2622 67 9626</strong>.",
+    faq_a8: "Exportamos m&aacute;s de <strong>360.000 cajas de ajo al a&ntilde;o</strong> a <strong>M&eacute;xico, Estados Unidos, Brasil, Canad&aacute;, Espa&ntilde;a y Australia</strong>, y cebolla h&iacute;brida a <strong>Brasil, Chile y Europa</strong>. Puede simular su embarque en nuestro <a href=\"/contact/#cotizador\">cotizador online</a> o contactar al equipo de Comercio Exterior (atenci&oacute;n en <strong>ES / EN / PT</strong>) por email a <a href=\"mailto:sales@biocuyo.company\">sales@biocuyo.company</a> o por WhatsApp/tel&eacute;fono al <strong>+54 2622 50 6118 / +54 2622 67 9626</strong>.",
+
+    // Home Compact Summaries & Subpage Headers
+    home_origin_idx: "[ 02 &mdash; RESPALDO Y ORIGEN ]",
+    home_origin_title: "Integraci&oacute;n vertical desde el Valle de Uco",
+    home_origin_sub: "Controlamos todo el ciclo junto a <strong>AgroPettina S.A.S.</strong>: desde nuestra propia semilla hasta la caja de exportaci&oacute;n.",
+    home_p1_t: "Alianza AgroPettina",
+    home_p1_d: "350 hect&aacute;reas propias y +35 a&ntilde;os de tradici&oacute;n familiar agr&iacute;cola en el Valle de Uco.",
+    home_p2_t: "Certificaci&oacute;n GLOBALG.A.P.",
+    home_p2_d: "Est&aacute;ndares internacionales de inocuidad alimentaria, sostenibilidad y trazabilidad integral.",
+    home_p3_t: "100% Semilla Propia",
+    home_p3_d: "9 a&ntilde;os de investigaci&oacute;n en laboratorio y campo para lograr m&aacute;xima sanidad y uniformidad.",
+    home_p4_t: "Terru&ntilde;o Andino &amp; Planta",
+    home_p4_d: "Riego de deshielo andino, +300 d&iacute;as de sol y planta de empaque propia en Tunuy&aacute;n.",
+    home_origin_cta: "Ver historia, terru&ntilde;o, plantas y galer&iacute;a",
+    home_log_idx: "[ 03 &mdash; COMERCIO EXTERIOR ]",
+    home_log_title: "Log&iacute;stica directa y calendario previsible",
+    home_log_sub: "Embarques mar&iacute;timos desde Buenos Aires y San Antonio (Chile) y tr&aacute;nsitos terrestres refrigerados puerta a puerta.",
+    home_log_k1_l: "Contenedor Reefer 40'",
+    home_log_k1_v: "2.200 cajas &middot; ~22 t",
+    home_log_k1_d: "20 pallets de ajo (110 cajas de 10 kg c/u). Cebolla: 1.200 bolsas de 20 kg (24 t).",
+    home_log_k2_l: "Incoterms Operativos",
+    home_log_k2_v: "FCA &middot; FOB &middot; CIF",
+    home_log_k2_d: "Despacho mar&iacute;timo y terrestre con par&aacute;metros Reefer configurables por el comprador.",
+    home_log_k3_l: "Empaque Marca Propia",
+    home_log_k3_v: "10 kg y 13,6 kg",
+    home_log_k3_d: "Cajas de cart&oacute;n corrugado exportador (30 lb para Europa) y bolsas rejilla de 20 kg.",
+    home_log_k4_l: "Temporada de Exportaci&oacute;n",
+    home_log_k4_v: "Ajo Nov&ndash;Jul",
+    home_log_k4_d: "Cosecha de ajo Oct&ndash;Nov. Cebolla h&iacute;brida: exportaci&oacute;n Feb&ndash;Jul.",
+    home_log_note: "Consulte la ficha t&eacute;cnica completa del Reefer 40 pies, el calendario mes a mes y las preguntas frecuentes de exportaci&oacute;n.",
+    home_log_cta: "Ver ficha Reefer, calendario y FAQ",
+    home_quote_idx: "[ 04 &mdash; COTIZADOR COMEX ]",
+    home_quote_alt: "&iquest;Prefer&iacute;s escribirnos un mensaje directo? <a href=\"/contact/\">Ir a Contacto Comex &rarr;</a>",
+    page_about_eyebrow: "[ NOSOTROS Y ORIGEN ]",
+    page_about_title: "Tradici&oacute;n familiar, terru&ntilde;o andino e integraci&oacute;n vertical",
+    page_about_lead: "Conozca nuestra historia junto a <strong>AgroPettina S.A.S.</strong>, la certificaci&oacute;n GLOBALG.A.P., el Valle de Uco, nuestra semilla gen&eacute;tica propia y la planta de empaque en Tunuy&aacute;n.",
+    page_log_eyebrow: "[ LOG&Iacute;STICA, CALENDARIO Y FAQ ]",
+    page_log_title: "Log&iacute;stica internacional, disponibilidad anual y respuestas clave",
+    page_log_lead: "Especificaciones completas de contenedor Reefer 40 pies, Incoterms operativos (FCA, FOB, CIF), calendario de 12 meses y preguntas frecuentes para importadores.",
+    page_contact_eyebrow: "[ COMERCIO EXTERIOR ]",
+    page_contact_title: "Contacto directo y simulaci&oacute;n de embarque",
+    page_contact_lead: "Atenci&oacute;n comercial en <strong>Espa&ntilde;ol, Ingl&eacute;s y Portugu&eacute;s</strong> para coordinar programas anuales y cotizaciones FCA, FOB y CIF.",
 
     // Footer & Modals
     footer_desc: "Bio Cuyo Exportaciones S.A.S. &mdash; M&aacute;s de 35 a&ntilde;os cultivando excelencia en el Valle de Uco, Mendoza. Exportaci&oacute;n directa de ajo fresco con semilla gen&eacute;tica propia, trazabilidad garantizada e inocuidad internacional.",
@@ -683,7 +688,7 @@ const FULL_TRANSLATIONS = {
     terroir_3_d: "Our crops grow at high altitudes and benefit from intense ultraviolet radiation and well-drained alluvial soils.",
 
     // Products
-    port_idx: "[ 03 &mdash; OUR PRODUCTS ]",
+    port_idx: "[ 01 &mdash; OUR PRODUCTS ]",
     port_title: "Export Offer",
     port_sub: "Conditioned, graded and sized under international food safety standards.",
     var1_badge: "Flagship Product",
@@ -713,7 +718,7 @@ const FULL_TRANSLATIONS = {
 
     // Logistics & Reefer
     log_pre: "International Trade",
-    log_idx: "[ 04 &mdash; INTERNATIONAL TRADE ]",
+    log_idx: "[ 01 &mdash; INTERNATIONAL TRADE ]",
     log_title: "International Logistics &amp; Shipping",
     log_sub: "We take care of every link from packing to arrival at the agreed port.",
     log_item1_t: "Operating Incoterms: FOB, CIF &amp; FCA",
@@ -739,7 +744,7 @@ const FULL_TRANSLATIONS = {
     reefer_ph_air: "e.g. 25",
 
     // Calendar
-    cal_idx: "[ 05 &mdash; YEAR-ROUND SUPPLY ]",
+    cal_idx: "[ 02 &mdash; YEAR-ROUND SUPPLY ]",
     cal_title: "Annual Harvest &amp; Export Calendar",
     cal_sub: "Plan your purchases with guaranteed predictability.",
     cal_scroll_hint: "Swipe horizontally to see the full year &rarr;",
@@ -757,7 +762,7 @@ const FULL_TRANSLATIONS = {
     cal_legend_export: "Export / Product availability",
 
     // Infrastructure, Plants & Own Seed
-    fac_idx: "[ 06 &mdash; PRODUCTION BACKING ]",
+    fac_idx: "[ 03 &mdash; PRODUCTION BACKING ]",
     fac_title: "Infrastructure, Plants &amp; Proprietary Seed",
     fac_sub: "Full control of the production cycle: from our own seed to final packing and cold storage.",
     fac1_tag: "Proprietary Seed",
@@ -782,7 +787,7 @@ const FULL_TRANSLATIONS = {
     proc_s5: "International distribution",
 
     // Gallery & Founder Quote
-    gal_idx: "[ 07 &mdash; BIO CUYO GALLERY ]",
+    gal_idx: "[ 04 &mdash; BIO CUYO GALLERY ]",
     gal_title: "Product, Packing &amp; Export",
     gal_sub: "Real photos of our harvest, bulb selection, packing and fields in the Uco Valley.",
     gal_cap1: "Export packing of fresh garlic",
@@ -798,7 +803,7 @@ const FULL_TRANSLATIONS = {
     founder_title: "Managing Director &bull; Bio Cuyo Exportaciones S.A.S.",
 
     // Calculator
-    calc_idx: "[ 08 &mdash; ONLINE COMEX ]",
+    calc_idx: "[ 02 &mdash; ONLINE COMEX ]",
     calc_title: "Quotation &amp; Shipment Simulator",
     calc_sub: "Choose product, packaging and Incoterm to simulate your shipment and send your request directly to our commercial WhatsApp.",
     calc_block_load: "Shipment Configuration",
@@ -830,7 +835,7 @@ const FULL_TRANSLATIONS = {
     calc_btn_whatsapp: "Request Formal Quote via WhatsApp Comex",
 
     // Contact
-    contact_idx: "[ 09 &mdash; INTERNATIONAL TRADE ]",
+    contact_idx: "[ 01 &mdash; INTERNATIONAL TRADE ]",
     contact_title: "Talk to Our Export Team",
     contact_sub: "We are at your disposal to coordinate annual supply programs and international shipments.",
     contact_card_title: "Headquarters &amp; Operations",
@@ -857,7 +862,7 @@ const FULL_TRANSLATIONS = {
     form_rate_limit: "Too many recent requests. Please wait a few minutes or contact us directly via WhatsApp.",
 
     // FAQ
-    faq_idx: "[ 10 &mdash; EXPORT FAQ ]",
+    faq_idx: "[ 03 &mdash; EXPORT FAQ ]",
     faq_title: "Frequently Asked Export Questions",
     faq_sub: "Direct answers on varieties, GLOBALG.A.P. certification, 40 ft Reefer container loads, Incoterms and seasonal supply.",
     faq_q1: "Which fresh garlic varieties and vegetables does Bio Cuyo Exportaciones S.A.S. export?",
@@ -875,7 +880,49 @@ const FULL_TRANSLATIONS = {
     faq_q7: "Which Incoterms and shipping ports do you operate with?",
     faq_a7: "We operate under <strong>FCA (Mendoza)</strong>, <strong>FOB</strong> and <strong>CIF</strong> Incoterms. We dispatch ocean freight from the <strong>Port of Buenos Aires (Argentina)</strong> and the <strong>Port of San Antonio (Chile)</strong>, as well as refrigerated door-to-door overland transport.",
     faq_q8: "Which countries do you export to and how can importers request a formal quote?",
-    faq_a8: "We export over <strong>360,000 boxes of fresh garlic per year</strong> to <strong>Mexico, the United States, Brazil, Canada, Spain and Australia</strong>, and hybrid onions to <strong>Brazil, Chile and Europe</strong>. Importers can simulate a container load in our <a href=\"#cotizador\">online estimator</a> or contact our Export Desk (service in <strong>ES / EN / PT</strong>) at <a href=\"mailto:sales@biocuyo.company\">sales@biocuyo.company</a> or WhatsApp/phone <strong>+54 2622 50 6118 / +54 2622 67 9626</strong>.",
+    faq_a8: "We export over <strong>360,000 boxes of fresh garlic per year</strong> to <strong>Mexico, the United States, Brazil, Canada, Spain and Australia</strong>, and hybrid onions to <strong>Brazil, Chile and Europe</strong>. Importers can simulate a container load in our <a href=\"/en/contact/#cotizador\">online estimator</a> or contact our Export Desk (service in <strong>ES / EN / PT</strong>) at <a href=\"mailto:sales@biocuyo.company\">sales@biocuyo.company</a> or WhatsApp/phone <strong>+54 2622 50 6118 / +54 2622 67 9626</strong>.",
+
+    // Home Compact Summaries & Subpage Headers
+    home_origin_idx: "[ 02 &mdash; ORIGIN &amp; BACKING ]",
+    home_origin_title: "Vertical integration from the Uco Valley",
+    home_origin_sub: "We control the entire cycle alongside <strong>AgroPettina S.A.S.</strong>: from our own seed genetics to every export carton.",
+    home_p1_t: "AgroPettina Synergy",
+    home_p1_d: "350 own hectares and 35+ years of family farming heritage in the Uco Valley, Mendoza.",
+    home_p2_t: "GLOBALG.A.P. Certified",
+    home_p2_d: "International food safety, sustainability and end-to-end lot traceability standards.",
+    home_p3_t: "100% Proprietary Seed",
+    home_p3_d: "9 years of laboratory and field research ensuring superior health, vigor and uniformity.",
+    home_p4_t: "Andean Terroir &amp; Plant",
+    home_p4_d: "Pure Andean snowmelt irrigation, 300+ sunny days and our own Tunuy&aacute;n packing facility.",
+    home_origin_cta: "Explore our story, terroir, plants &amp; gallery",
+    home_log_idx: "[ 03 &mdash; INTERNATIONAL TRADE ]",
+    home_log_title: "Direct logistics &amp; predictable supply",
+    home_log_sub: "Ocean freight from Buenos Aires and San Antonio (Chile), plus refrigerated door-to-door overland transport.",
+    home_log_k1_l: "40 ft Reefer Container",
+    home_log_k1_v: "2,200 boxes &middot; ~22 t",
+    home_log_k1_d: "20 garlic pallets (110 boxes of 10 kg each). Hybrid onion: 1,200 bags of 20 kg (24 t).",
+    home_log_k2_l: "Operating Incoterms",
+    home_log_k2_v: "FCA &middot; FOB &middot; CIF",
+    home_log_k2_d: "Ocean and overland dispatches with buyer-configurable transit temperature and humidity.",
+    home_log_k3_l: "Branded Packaging",
+    home_log_k3_v: "10 kg &amp; 13.6 kg",
+    home_log_k3_d: "Export corrugated cartons (30 lb format for Europe) and 20 kg mesh bags for onions.",
+    home_log_k4_l: "Export Season",
+    home_log_k4_v: "Garlic Nov&ndash;Jul",
+    home_log_k4_d: "Garlic harvest Oct&ndash;Nov. Hybrid onion export availability Feb&ndash;Jul.",
+    home_log_note: "Review the complete 40 ft Reefer technical sheet, 12-month harvest calendar and export FAQ.",
+    home_log_cta: "View Reefer specs, calendar &amp; FAQ",
+    home_quote_idx: "[ 04 &mdash; ONLINE COMEX ]",
+    home_quote_alt: "Prefer to send a direct message? <a href=\"/en/contact/\">Go to Export Contact &rarr;</a>",
+    page_about_eyebrow: "[ ABOUT &amp; ORIGIN ]",
+    page_about_title: "Family heritage, Andean terroir &amp; vertical integration",
+    page_about_lead: "Discover our story with <strong>AgroPettina S.A.S.</strong>, GLOBALG.A.P. certification, the Uco Valley terroir, proprietary seed genetics and our Tunuy&aacute;n packing plant.",
+    page_log_eyebrow: "[ LOGISTICS, SEASONALITY &amp; FAQ ]",
+    page_log_title: "International logistics, annual supply &amp; buyer FAQ",
+    page_log_lead: "Complete 40 ft Reefer container specifications, operating Incoterms (FCA, FOB, CIF), 12-month harvest calendar and frequently asked export questions.",
+    page_contact_eyebrow: "[ INTERNATIONAL TRADE DESK ]",
+    page_contact_title: "Direct contact &amp; shipment estimator",
+    page_contact_lead: "Multilingual commercial service in <strong>Spanish, English and Portuguese</strong> for annual supply programs and FCA, FOB and CIF quotations.",
 
     // Footer & Modals
     footer_desc: "Bio Cuyo Exportaciones S.A.S. &mdash; Over 35 years cultivating excellence in the Uco Valley, Mendoza. Direct export of fresh garlic with proprietary seed genetics, guaranteed traceability and international food safety.",
@@ -952,7 +999,7 @@ const FULL_TRANSLATIONS = {
     terroir_3_d: "Nossos cultivos se desenvolvem em grandes altitudes e se beneficiam de uma intensa radia&ccedil;&atilde;o ultravioleta e de solos aluviais com excelente drenagem.",
 
     // Products
-    port_idx: "[ 03 &mdash; NOSSOS PRODUTOS ]",
+    port_idx: "[ 01 &mdash; NOSSOS PRODUTOS ]",
     port_title: "Oferta Export&aacute;vel",
     port_sub: "Acondicionado, classificado e calibrado sob normas internacionais de inocuidade.",
     var1_badge: "Produto Principal",
@@ -982,7 +1029,7 @@ const FULL_TRANSLATIONS = {
 
     // Logistics & Reefer
     log_pre: "Com&eacute;rcio Exterior",
-    log_idx: "[ 04 &mdash; COM&Eacute;RCIO EXTERIOR ]",
+    log_idx: "[ 01 &mdash; COM&Eacute;RCIO EXTERIOR ]",
     log_title: "Log&iacute;stica Internacional e Embarque",
     log_sub: "Cuidamos de cada elo desde a embalagem at&eacute; a chegada ao porto combinado.",
     log_item1_t: "Incoterms Operativos: FOB, CIF e FCA",
@@ -1008,7 +1055,7 @@ const FULL_TRANSLATIONS = {
     reefer_ph_air: "ex. 25",
 
     // Calendar
-    cal_idx: "[ 05 &mdash; DISPONIBILIDADE ANUAL ]",
+    cal_idx: "[ 02 &mdash; DISPONIBILIDADE ANUAL ]",
     cal_title: "Calend&aacute;rio Anual de Colheita &amp; Exporta&ccedil;&atilde;o",
     cal_sub: "Planeje suas compras com previsibilidade garantida.",
     cal_scroll_hint: "Deslize horizontalmente para ver o ano inteiro &rarr;",
@@ -1026,7 +1073,7 @@ const FULL_TRANSLATIONS = {
     cal_legend_export: "Exporta&ccedil;&atilde;o / Disponibilidade de produto",
 
     // Infrastructure, Plants & Own Seed
-    fac_idx: "[ 06 &mdash; RESPALDO PRODUTIVO ]",
+    fac_idx: "[ 03 &mdash; RESPALDO PRODUTIVO ]",
     fac_title: "Infraestrutura, Plantas &amp; Semente Pr&oacute;pria",
     fac_sub: "Controle integral do ciclo produtivo: da nossa pr&oacute;pria semente at&eacute; a embalagem e conserva&ccedil;&atilde;o final.",
     fac1_tag: "Semente Pr&oacute;pria",
@@ -1051,7 +1098,7 @@ const FULL_TRANSLATIONS = {
     proc_s5: "Distribui&ccedil;&atilde;o internacional",
 
     // Gallery & Founder Quote
-    gal_idx: "[ 07 &mdash; GALERIA BIO CUYO ]",
+    gal_idx: "[ 04 &mdash; GALERIA BIO CUYO ]",
     gal_title: "Produto, Embalagem e Exporta&ccedil;&atilde;o",
     gal_sub: "Imagens reais da nossa colheita, sele&ccedil;&atilde;o de bulbos, embalagem e campos no Vale de Uco.",
     gal_cap1: "Embalagem exportadora de alho fresco",
@@ -1067,7 +1114,7 @@ const FULL_TRANSLATIONS = {
     founder_title: "Diretor Geral &bull; Bio Cuyo Exportaciones S.A.S.",
 
     // Calculator
-    calc_idx: "[ 08 &mdash; COMEX ONLINE ]",
+    calc_idx: "[ 02 &mdash; COMEX ONLINE ]",
     calc_title: "Cotador e Simula&ccedil;&atilde;o de Embarque",
     calc_sub: "Selecione produto, embalagem e Incoterm para simular seu embarque e enviar sua solicita&ccedil;&atilde;o diretamente ao nosso WhatsApp comercial.",
     calc_block_load: "Configura&ccedil;&atilde;o do Embarque",
@@ -1099,7 +1146,7 @@ const FULL_TRANSLATIONS = {
     calc_btn_whatsapp: "Solicitar Cota&ccedil;&atilde;o Formal por WhatsApp Comex",
 
     // Contact
-    contact_idx: "[ 09 &mdash; COM&Eacute;RCIO EXTERIOR ]",
+    contact_idx: "[ 01 &mdash; COM&Eacute;RCIO EXTERIOR ]",
     contact_title: "Fale com Nossa Equipe de Exporta&ccedil;&atilde;o",
     contact_sub: "Estamos &agrave; disposi&ccedil;&atilde;o para coordenar programas de abastecimento anual e embarques internacionais.",
     contact_card_title: "Sede &amp; Opera&ccedil;&otilde;es",
@@ -1126,7 +1173,7 @@ const FULL_TRANSLATIONS = {
     form_rate_limit: "Muitos envios recentes. Aguarde alguns minutos ou entre em contato diretamente pelo WhatsApp.",
 
     // FAQ
-    faq_idx: "[ 10 &mdash; PERGUNTAS FREQUENTES ]",
+    faq_idx: "[ 03 &mdash; PERGUNTAS FREQUENTES ]",
     faq_title: "Perguntas Frequentes sobre Exporta&ccedil;&atilde;o",
     faq_sub: "Respostas diretas sobre variedades, certifica&ccedil;&atilde;o GLOBALG.A.P., capacidade do cont&ecirc;iner Reefer 40 p&eacute;s, Incoterms e sazonalidade.",
     faq_q1: "Quais variedades de alho fresco e hortali&ccedil;as a Bio Cuyo Exportaciones S.A.S. exporta?",
@@ -1144,7 +1191,49 @@ const FULL_TRANSLATIONS = {
     faq_q7: "Com quais Incoterms e portos voc&ecirc;s operam os embarques internacionais?",
     faq_a7: "Operamos sob os Incoterms <strong>FCA (Mendoza)</strong>, <strong>FOB</strong> e <strong>CIF</strong>. Realizamos embarques mar&iacute;timos pelos portos de <strong>Buenos Aires (Argentina)</strong> e <strong>San Antonio (Chile)</strong>, al&eacute;m de transporte rodovi&aacute;rio refrigerado porta a porta para mercados regionais e internacionais.",
     faq_q8: "Para quais pa&iacute;ses voc&ecirc;s exportam e como solicitar uma cota&ccedil;&atilde;o formal?",
-    faq_a8: "Exportamos mais de <strong>360.000 caixas de alho por ano</strong> para <strong>M&eacute;xico, Estados Unidos, Brasil, Canad&aacute;, Espanha e Austr&aacute;lia</strong>, e cebola h&iacute;brida para <strong>Brasil, Chile e Europa</strong>. Os importadores podem simular a carga no nosso <a href=\"#cotizador\">cotador online</a> ou contatar nossa equipe de Com&eacute;rcio Exterior (atendimento em <strong>ES / EN / PT</strong>) pelo email <a href=\"mailto:sales@biocuyo.company\">sales@biocuyo.company</a> ou WhatsApp/telefone <strong>+54 2622 50 6118 / +54 2622 67 9626</strong>.",
+    faq_a8: "Exportamos mais de <strong>360.000 caixas de alho por ano</strong> para <strong>M&eacute;xico, Estados Unidos, Brasil, Canad&aacute;, Espanha e Austr&aacute;lia</strong>, e cebola h&iacute;brida para <strong>Brasil, Chile e Europa</strong>. Os importadores podem simular a carga no nosso <a href=\"/pt/contact/#cotizador\">cotador online</a> ou contatar nossa equipe de Com&eacute;rcio Exterior (atendimento em <strong>ES / EN / PT</strong>) pelo email <a href=\"mailto:sales@biocuyo.company\">sales@biocuyo.company</a> ou WhatsApp/telefone <strong>+54 2622 50 6118 / +54 2622 67 9626</strong>.",
+
+    // Home Compact Summaries & Subpage Headers
+    home_origin_idx: "[ 02 &mdash; RESPALDO E ORIGEM ]",
+    home_origin_title: "Integra&ccedil;&atilde;o vertical a partir do Vale de Uco",
+    home_origin_sub: "Controlamos todo o ciclo junto &agrave; <strong>AgroPettina S.A.S.</strong>: da nossa semente pr&oacute;pria at&eacute; cada caixa exportada.",
+    home_p1_t: "Alian&ccedil;a AgroPettina",
+    home_p1_d: "350 hectares pr&oacute;prios e mais de 35 anos de tradi&ccedil;&atilde;o agr&iacute;cola familiar no Vale de Uco.",
+    home_p2_t: "Certifica&ccedil;&atilde;o GLOBALG.A.P.",
+    home_p2_d: "Padr&otilde;es internacionais de seguran&ccedil;a alimentar, sustentabilidade e rastreabilidade integral.",
+    home_p3_t: "100% Semente Pr&oacute;pria",
+    home_p3_d: "9 anos de pesquisa em laborat&oacute;rio e campo garantindo sanidade, vigor e uniformidade.",
+    home_p4_t: "Terroir Andino &amp; Planta",
+    home_p4_d: "Irriga&ccedil;&atilde;o de degelo andino, +300 dias de sol e planta de embalagem pr&oacute;pria em Tunuy&aacute;n.",
+    home_origin_cta: "Ver hist&oacute;ria, terroir, plantas e galeria",
+    home_log_idx: "[ 03 &mdash; COM&Eacute;RCIO EXTERIOR ]",
+    home_log_title: "Log&iacute;stica direta e calend&aacute;rio previs&iacute;vel",
+    home_log_sub: "Embarques mar&iacute;timos por Buenos Aires e San Antonio (Chile) e transporte rodovi&aacute;rio refrigerado porta a porta.",
+    home_log_k1_l: "Cont&ecirc;iner Reefer 40'",
+    home_log_k1_v: "2.200 caixas &middot; ~22 t",
+    home_log_k1_d: "20 pallets de alho (110 caixas de 10 kg cada). Cebola: 1.200 sacos de 20 kg (24 t).",
+    home_log_k2_l: "Incoterms Operativos",
+    home_log_k2_v: "FCA &middot; FOB &middot; CIF",
+    home_log_k2_d: "Embarques mar&iacute;timos e rodovi&aacute;rios com par&acirc;metros Reefer configur&aacute;veis pelo comprador.",
+    home_log_k3_l: "Embalagem Marca Pr&oacute;pria",
+    home_log_k3_v: "10 kg e 13,6 kg",
+    home_log_k3_d: "Caixas de papel&atilde;o exportador (30 lb para a Europa) e sacos de rede de 20 kg.",
+    home_log_k4_l: "Temporada de Exporta&ccedil;&atilde;o",
+    home_log_k4_v: "Alho Nov&ndash;Jul",
+    home_log_k4_d: "Colheita do alho Out&ndash;Nov. Cebola h&iacute;brida: exporta&ccedil;&atilde;o Fev&ndash;Jul.",
+    home_log_note: "Consulte a ficha t&eacute;cnica completa do Reefer 40 p&eacute;s, o calend&aacute;rio m&ecirc;s a m&ecirc;s e as perguntas frequentes.",
+    home_log_cta: "Ver ficha Reefer, calend&aacute;rio e FAQ",
+    home_quote_idx: "[ 04 &mdash; COTADOR COMEX ]",
+    home_quote_alt: "Prefere enviar uma mensagem direta? <a href=\"/pt/contact/\">Ir para Contato Comex &rarr;</a>",
+    page_about_eyebrow: "[ SOBRE N&Oacute;S E ORIGEM ]",
+    page_about_title: "Tradi&ccedil;&atilde;o familiar, terroir andino e integra&ccedil;&atilde;o vertical",
+    page_about_lead: "Conhe&ccedil;a nossa hist&oacute;ria junto &agrave; <strong>AgroPettina S.A.S.</strong>, a certifica&ccedil;&atilde;o GLOBALG.A.P., o Vale de Uco, nossa semente gen&eacute;tica pr&oacute;pria e a planta de embalagem em Tunuy&aacute;n.",
+    page_log_eyebrow: "[ LOG&Iacute;STICA, CALEND&Aacute;RIO E FAQ ]",
+    page_log_title: "Log&iacute;stica internacional, disponibilidade anual e perguntas frequentes",
+    page_log_lead: "Especifica&ccedil;&otilde;es completas de cont&ecirc;iner Reefer 40 p&eacute;s, Incoterms operativos (FCA, FOB, CIF), calend&aacute;rio de 12 meses e respostas para importadores.",
+    page_contact_eyebrow: "[ COM&Eacute;RCIO EXTERIOR ]",
+    page_contact_title: "Contato direto e simula&ccedil;&atilde;o de embarque",
+    page_contact_lead: "Atendimento comercial em <strong>Espanhol, Ingl&ecirc;s e Portugu&ecirc;s</strong> para coordenar programas anuais e cota&ccedil;&otilde;es FCA, FOB e CIF.",
 
     // Footer & Modals
     footer_desc: "Bio Cuyo Exportaciones S.A.S. &mdash; Mais de 35 anos cultivando excel&ecirc;ncia no Vale de Uco, Mendoza. Exporta&ccedil;&atilde;o direta de alho fresco com semente gen&eacute;tica pr&oacute;pria, rastreabilidade garantida e inocuidade internacional.",
