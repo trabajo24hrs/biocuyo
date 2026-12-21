@@ -1,0 +1,68 @@
+# Bio Cuyo Exportaciones S.A.S. — Robots & AI Crawler Policy
+# Canonical site: https://www.biocuyoexportaciones.com/
+# AI-readable summary: https://www.biocuyoexportaciones.com/llms.txt
+# Full AI dossier: https://www.biocuyoexportaciones.com/llms-full.txt
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Major Search Engines
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+
+# AI Search & Assistant Crawlers (Explicitly Allowed)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.biocuyoexportaciones.com/sitemap.xml

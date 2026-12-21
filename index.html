@@ -10,13 +10,38 @@
     content="Bio Cuyo Exportaciones S.A.S. &mdash; Nuestro legado al mundo desde el Valle de Uco. Exportamos m&aacute;s de 360.000 cajas de ajo fresco premium al a&ntilde;o, con semilla gen&eacute;tica propia, trazabilidad integral y log&iacute;stica internacional directa.">
   <meta name="keywords"
     content="Bio Cuyo Exportaciones, Bio Cuyo SAS, ajo exportacion argentina, Ajo Spring Violeta, Ajo Colorado, cebolla h&iacute;brida, zanahoria, Valle de Uco ajo, Fabricio Pettina, Agropettina">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <!-- Canonical & Multilingual Alternates -->
+  <link rel="canonical" href="https://www.biocuyoexportaciones.com/">
+  <link rel="alternate" hreflang="es" href="https://www.biocuyoexportaciones.com/">
+  <link rel="alternate" hreflang="en" href="https://www.biocuyoexportaciones.com/en/">
+  <link rel="alternate" hreflang="pt" href="https://www.biocuyoexportaciones.com/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://www.biocuyoexportaciones.com/">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://www.biocuyoexportaciones.com/llms.txt">
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bio Cuyo Exportaciones S.A.S.">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:url" content="https://www.biocuyoexportaciones.com/">
   <meta property="og:title" content="Bio Cuyo Exportaciones S.A.S. | Nuestro legado al mundo desde el Valle de Uco">
   <meta property="og:description"
     content="M&aacute;s de 360.000 cajas de ajo fresco al a&ntilde;o producidas en 350 hect&aacute;reas propias en Valle de Uco, Mendoza. Semilla gen&eacute;tica propia y exportaci&oacute;n directa.">
-  <meta property="og:image" content="assets/images/hero-valle-uco.jpg">
+  <meta property="og:image" content="https://www.biocuyoexportaciones.com/assets/images/hero-valle-uco.jpg">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="1250">
+  <meta property="og:image:alt" content="Cultivo de ajo frente a la Cordillera de los Andes, Valle de Uco, Mendoza">
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bio Cuyo Exportaciones S.A.S. | Ajo, Cebolla y Zanahoria Pr&eacute;mium">
+  <meta name="twitter:description"
+    content="Exportamos m&aacute;s de 360.000 cajas de ajo fresco al a&ntilde;o desde el Valle de Uco, Mendoza. Semilla gen&eacute;tica propia y certificaci&oacute;n GLOBALG.A.P.">
+  <meta name="twitter:image" content="https://www.biocuyoexportaciones.com/assets/images/hero-valle-uco.jpg">
+  <meta name="twitter:image:alt" content="Cultivo de ajo frente a la Cordillera de los Andes, Valle de Uco, Mendoza">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/biocuyo-logo.png?v=2">
@@ -29,39 +54,304 @@
     rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/biocuyo.css?v=6.5">
+  <link rel="stylesheet" href="assets/css/biocuyo.css?v=6.6">
+
+  <!-- Progressive Enhancement Fallback (No-JS / Crawler Visibility) -->
+  <noscript>
+    <style>
+      .preloader { display: none !important; }
+      body.is-loading { overflow: auto !important; }
+      [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    </style>
+  </noscript>
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Corporation",
-    "name": "Bio Cuyo Exportaciones S.A.S.",
-    "alternateName": "Bio Cuyo Exportaciones",
-    "url": "https://www.biocuyoexportaciones.com",
-    "logo": "https://www.biocuyoexportaciones.com/assets/images/biocuyo-logo.png",
-    "email": "sales@biocuyo.company",
-    "telephone": "+54 2622 50 6118",
-    "description": "Compañía exportadora de ajo fresco, cebolla y zanahoria prémium con producción y semilla genética propia en Valle de Uco, Mendoza. Certificación GLOBALG.A.P.",
-    "founder": {
-      "@type": "Person",
-      "name": "Fabricio Pettina"
-    },
-    "parentOrganization": {
-      "@type": "Organization",
-      "name": "Grupo Pettina"
-    },
-    "subOrganization": {
-      "@type": "AgriculturalBusiness",
-      "name": "Agropettina S.A.S."
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "La Argentina 1309",
-      "addressLocality": "Tunuyán",
-      "addressRegion": "Mendoza / Valle de Uco",
-      "addressCountry": "AR"
-    }
+    "@graph": [
+      {
+        "@type": "Corporation",
+        "@id": "https://www.biocuyoexportaciones.com/#organization",
+        "name": "Bio Cuyo Exportaciones S.A.S.",
+        "legalName": "Bio Cuyo Exportaciones S.A.S.",
+        "alternateName": ["Bio Cuyo Exportaciones", "Bio Cuyo SAS", "Bio Cuyo"],
+        "url": "https://www.biocuyoexportaciones.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.biocuyoexportaciones.com/assets/images/biocuyo-logo.png"
+        },
+        "image": "https://www.biocuyoexportaciones.com/assets/images/hero-valle-uco.jpg",
+        "description": "Compañía exportadora directa de ajo fresco prémium (Ajo Spring Violeta y Ajo Colorado), cebolla híbrida y zanahoria híbrida con 350 hectáreas propias, 100% semilla genética propia y certificación GLOBALG.A.P. en el Valle de Uco, Mendoza, Argentina. Más de 360.000 cajas exportadas al año.",
+        "foundingDate": "2018",
+        "email": "sales@biocuyo.company",
+        "telephone": ["+54 2622 50 6118", "+54 2622 67 9626"],
+        "founder": {
+          "@type": "Person",
+          "name": "Fabricio Pettina",
+          "jobTitle": "Director General"
+        },
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Grupo Pettina"
+        },
+        "subOrganization": {
+          "@type": "Organization",
+          "name": "Agropettina S.A.S.",
+          "url": "https://agropettina.com"
+        },
+        "sameAs": [
+          "https://www.instagram.com/agropettina/",
+          "https://agropettina.com"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "La Argentina 1309",
+          "addressLocality": "Tunuyán",
+          "addressRegion": "Mendoza",
+          "addressCountry": "AR"
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "Mexico" },
+          { "@type": "Country", "name": "United States" },
+          { "@type": "Country", "name": "Brazil" },
+          { "@type": "Country", "name": "Canada" },
+          { "@type": "Country", "name": "Spain" },
+          { "@type": "Country", "name": "Australia" },
+          { "@type": "Country", "name": "Chile" },
+          { "@type": "Country", "name": "Argentina" },
+          { "@type": "Place", "name": "Europe" }
+        ],
+        "knowsLanguage": ["es", "en", "pt"],
+        "knowsAbout": [
+          "Exportación de ajo fresco",
+          "Ajo Spring Violeta",
+          "Ajo Chino Morado",
+          "Ajo Colorado",
+          "Cebolla híbrida de exportación",
+          "Zanahoria híbrida",
+          "Semilla genética propia de ajo",
+          "Certificación GLOBALG.A.P.",
+          "Logística internacional en contenedor Reefer 40 pies",
+          "Incoterms FCA, FOB y CIF"
+        ],
+        "hasCertification": {
+          "@type": "Certification",
+          "name": "GLOBALG.A.P.",
+          "about": "Buenas Prácticas Agrícolas e inocuidad alimentaria",
+          "issuedBy": {
+            "@type": "Organization",
+            "name": "GLOBALG.A.P."
+          }
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+54 2622 50 6118",
+          "email": "sales@biocuyo.company",
+          "availableLanguage": ["Spanish", "English", "Portuguese"],
+          "areaServed": "Worldwide"
+        },
+        "hasOfferCatalog": {
+          "@id": "https://www.biocuyoexportaciones.com/#catalog"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.biocuyoexportaciones.com/#website",
+        "url": "https://www.biocuyoexportaciones.com/",
+        "name": "Bio Cuyo Exportaciones S.A.S.",
+        "inLanguage": ["es", "en", "pt"],
+        "publisher": {
+          "@id": "https://www.biocuyoexportaciones.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.biocuyoexportaciones.com/#webpage",
+        "url": "https://www.biocuyoexportaciones.com/",
+        "name": "Bio Cuyo Exportaciones S.A.S. | Ajo, Cebolla y Zanahoria Prémium • Valle de Uco, Mendoza",
+        "description": "Exportamos más de 360.000 cajas de ajo fresco prémium al año desde el Valle de Uco, Mendoza, con semilla genética propia, certificación GLOBALG.A.P. y logística internacional directa.",
+        "inLanguage": "es-AR",
+        "isPartOf": {
+          "@id": "https://www.biocuyoexportaciones.com/#website"
+        },
+        "about": {
+          "@id": "https://www.biocuyoexportaciones.com/#organization"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://www.biocuyoexportaciones.com/assets/images/hero-valle-uco.jpg"
+        }
+      },
+      {
+        "@type": "OfferCatalog",
+        "@id": "https://www.biocuyoexportaciones.com/#catalog",
+        "name": "Oferta Exportable Bio Cuyo Exportaciones S.A.S.",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Product",
+              "@id": "https://www.biocuyoexportaciones.com/#product-ajo",
+              "name": "Ajo Fresco de Exportación (Spring Violeta y Colorado)",
+              "description": "Ajo fresco prémium cultivado en el Valle de Uco con 100% semilla genética propia y certificación GLOBALG.A.P. Variedades Ajo Spring Violeta (Chino Morado) y Ajo Colorado en calibres de +45 mm a +70 mm.",
+              "category": "Fresh Garlic / Hortalizas Frescas de Exportación",
+              "image": "https://www.biocuyoexportaciones.com/assets/images/producto-ajo.jpg",
+              "brand": {
+                "@type": "Brand",
+                "name": "Bio Cuyo Exportaciones"
+              },
+              "manufacturer": {
+                "@id": "https://www.biocuyoexportaciones.com/#organization"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Argentina"
+              },
+              "additionalProperty": [
+                { "@type": "PropertyValue", "name": "Variedades", "value": "Ajo Spring Violeta (Chino Morado) y Ajo Colorado" },
+                { "@type": "PropertyValue", "name": "Calibres", "value": "+45 mm a +70 mm" },
+                { "@type": "PropertyValue", "name": "Empaque", "value": "Cajas de cartón corrugado de 10 kg y 13,6 kg (30 lb)" },
+                { "@type": "PropertyValue", "name": "Contenedor Reefer 40 pies", "value": "20 pallets / 2.200 cajas de 10 kg / ~22 toneladas netas" },
+                { "@type": "PropertyValue", "name": "Temporada de exportación", "value": "Noviembre a Julio (Cosecha: Octubre y Noviembre)" },
+                { "@type": "PropertyValue", "name": "Destinos principales", "value": "México, EE.UU., Brasil, Canadá, España y Australia" }
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "Product",
+              "@id": "https://www.biocuyoexportaciones.com/#product-cebolla",
+              "name": "Cebolla Híbrida de Exportación (Amarilla y Roja)",
+              "description": "Cebolla híbrida seleccionada de alta firmeza, bulbos uniformes y excelente vida útil postcosecha, cultivada en el Valle de Uco, Mendoza.",
+              "category": "Fresh Hybrid Onion / Hortalizas Frescas de Exportación",
+              "image": "https://www.biocuyoexportaciones.com/assets/images/producto-cebolla.jpg",
+              "brand": {
+                "@type": "Brand",
+                "name": "Bio Cuyo Exportaciones"
+              },
+              "manufacturer": {
+                "@id": "https://www.biocuyoexportaciones.com/#organization"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Argentina"
+              },
+              "additionalProperty": [
+                { "@type": "PropertyValue", "name": "Variedades", "value": "Amarillas y rojas híbridas" },
+                { "@type": "PropertyValue", "name": "Calibres", "value": "+50 mm a 95+ mm" },
+                { "@type": "PropertyValue", "name": "Empaque", "value": "Bolsa rejilla de 20 kg" },
+                { "@type": "PropertyValue", "name": "Contenedor Reefer 40 pies", "value": "1.200 bolsas de 20 kg / 24 toneladas netas" },
+                { "@type": "PropertyValue", "name": "Temporada de exportación", "value": "Febrero a Julio (Cosecha: Febrero y Noviembre)" },
+                { "@type": "PropertyValue", "name": "Destinos principales", "value": "Brasil, Chile y Europa" }
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "Product",
+              "@id": "https://www.biocuyoexportaciones.com/#product-zanahoria",
+              "name": "Zanahoria Híbrida Fresca",
+              "description": "Zanahorias de genética híbrida seleccionada con color intenso, dulzor natural y gran consistencia, producidas en el Valle de Uco para mercado nacional e industria con proyección regional a Brasil.",
+              "category": "Fresh Hybrid Carrot / Hortalizas Frescas",
+              "image": "https://www.biocuyoexportaciones.com/assets/images/producto-zanahoria.jpg",
+              "brand": {
+                "@type": "Brand",
+                "name": "Bio Cuyo Exportaciones"
+              },
+              "manufacturer": {
+                "@id": "https://www.biocuyoexportaciones.com/#organization"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Argentina"
+              },
+              "additionalProperty": [
+                { "@type": "PropertyValue", "name": "Disponibilidad", "value": "Marzo a Mayo y Octubre a Diciembre (Cosecha: Marzo y Octubre)" },
+                { "@type": "PropertyValue", "name": "Destino principal", "value": "Nacional / Industria local (con proyección de exportación a Brasil)" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.biocuyoexportaciones.com/#faq",
+        "inLanguage": "es-AR",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué variedades de ajo fresco y hortalizas exporta Bio Cuyo Exportaciones S.A.S.?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exportamos principalmente ajo fresco prémium en dos variedades emblemáticas —Ajo Spring Violeta (Chino Morado) y Ajo Colorado— en calibres desde +45 mm hasta +70 mm. También producimos y exportamos cebolla híbrida (amarilla y roja, calibres +50 a 95+ mm) y cultivamos zanahoria híbrida para el mercado nacional con proyección de exportación a Brasil."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Dónde se produce la mercadería y qué relación tiene Bio Cuyo con AgroPettina S.A.S.?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Toda la producción proviene de 350 hectáreas propias en el Valle de Uco, Mendoza, Argentina (El Cepillo, San Carlos y Tunuyán), al pie de la Cordillera de los Andes. Bio Cuyo Exportaciones S.A.S. (comercio exterior) opera en integración vertical directa con AgroPettina S.A.S. (producción en origen) dentro del Grupo Pettina, con más de 35 años de trayectoria familiar y 100% semilla genética propia."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Con qué certificaciones internacionales de inocuidad cuentan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Contamos con certificación internacional GLOBALG.A.P. (Alianza Global para las Buenas Prácticas Agrícolas) y trazabilidad integral de punta a punta: desde el desarrollo de nuestra semilla genética propia (respaldado por 9 años de investigación en laboratorio y campo) hasta el acondicionamiento en nuestra planta de empaque en Tunuyán y la distribución internacional."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿En qué meses del año hay disponibilidad de ajo y cebolla para exportación?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El ajo fresco se cosecha en octubre y noviembre y se exporta de noviembre a julio (enero a julio y noviembre a diciembre). La cebolla híbrida se cosecha en febrero y noviembre con exportación de febrero a julio. La zanahoria híbrida se cosecha en marzo y octubre con disponibilidad de marzo a mayo y de octubre a diciembre."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuál es la capacidad estándar de un contenedor Reefer de 40 pies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Para ajo fresco, un contenedor Reefer de 40 pies carga 20 pallets (110 cajas por pallet), equivalentes a 2.200 cajas de 10 kg o aproximadamente 22 toneladas netas. Para cebolla híbrida, la carga estándar es de 1.200 bolsas rejilla de 20 kg (24 toneladas). La temperatura en tránsito (ej. -2 °C o -3 °C), humedad relativa (ej. 60%) y renovación de aire (ej. 25) son configurables por el comprador."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué formatos de empaque y opciones de marca ofrecen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Para ajo de exportación ofrecemos cajas de cartón corrugado de 10 kg con diseño y marca propia exportadora, y cajas de cartón corrugado de 13,6 kg (30 libras) con diseño propio utilizadas habitualmente para Europa. Para cebolla híbrida despachamos en bolsas rejilla de 20 kg."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Con qué Incoterms y puertos operan los envíos internacionales?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Operamos bajo los Incoterms FCA (Mendoza), FOB y CIF. Realizamos despachos marítimos desde el Puerto de Buenos Aires (Argentina) y el Puerto de San Antonio (Chile), además de tránsitos terrestres refrigerados puerta a puerta hacia mercados regionales e internacionales."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿A qué países exportan y cómo se solicita una cotización formal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exportamos más de 360.000 cajas de ajo al año a México, Estados Unidos, Brasil, Canadá, España y Australia, y cebolla híbrida a Brasil, Chile y Europa. Puede simular su embarque en nuestro cotizador online o contactar al equipo de Comercio Exterior (atención en ES / EN / PT) por email a sales@biocuyo.company o por WhatsApp/teléfono al +54 2622 50 6118 / +54 2622 67 9626."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -123,9 +413,9 @@
 
       <div class="header-actions">
         <div class="lang-selector" role="group" aria-label="Idioma">
-          <button type="button" class="lang-btn active" data-lang="es" title="Espa&ntilde;ol">ES</button>
-          <button type="button" class="lang-btn" data-lang="en" title="English">EN</button>
-          <button type="button" class="lang-btn" data-lang="pt" title="Portugu&ecirc;s">PT</button>
+          <a href="/" class="lang-btn active" data-lang="es" hreflang="es" aria-current="page" title="Espa&ntilde;ol">ES</a>
+          <a href="/en/" class="lang-btn" data-lang="en" hreflang="en" title="English">EN</a>
+          <a href="/pt/" class="lang-btn" data-lang="pt" hreflang="pt" title="Portugu&ecirc;s">PT</a>
         </div>
 
         <a href="#cotizador" class="btn-kinetic btn-header-cta">
@@ -148,9 +438,9 @@
       <div class="mobile-drawer-meta">
         <span class="mono-label">BIO CUYO EXPORTACIONES S.A.S.</span>
         <div class="lang-selector" role="group" aria-label="Idioma">
-          <button type="button" class="lang-btn active" data-lang="es" title="Espa&ntilde;ol">ES</button>
-          <button type="button" class="lang-btn" data-lang="en" title="English">EN</button>
-          <button type="button" class="lang-btn" data-lang="pt" title="Portugu&ecirc;s">PT</button>
+          <a href="/" class="lang-btn active" data-lang="es" hreflang="es" aria-current="page" title="Espa&ntilde;ol">ES</a>
+          <a href="/en/" class="lang-btn" data-lang="en" hreflang="en" title="English">EN</a>
+          <a href="/pt/" class="lang-btn" data-lang="pt" hreflang="pt" title="Portugu&ecirc;s">PT</a>
         </div>
       </div>
 
@@ -1108,7 +1398,10 @@
 
               <div class="form-group">
                 <label class="form-label" for="calcPackaging" data-i18n="calc_lbl_pack">Formato de Empaque</label>
-                <select class="form-control" id="calcPackaging"></select>
+                <select class="form-control" id="calcPackaging">
+                  <option value="caja10">Caja de cart&oacute;n de 10 kg</option>
+                  <option value="caja13">Caja de cart&oacute;n de 13,6 kg (30 libras)</option>
+                </select>
               </div>
 
               <div class="form-group">
@@ -1314,6 +1607,129 @@
         </div>
       </div>
     </section>
+
+    <!-- ========================================================================
+         12B. PREGUNTAS FRECUENTES DE EXPORTACIÓN (MINERAL CANVAS #F4EDE6)
+         ======================================================================== -->
+    <section class="section-editorial canvas-light faq-section" id="faq">
+      <div class="container">
+        <div class="section-head-split" data-reveal="up">
+          <div>
+            <span class="section-index" data-i18n="faq_idx">[ 10 &mdash; PREGUNTAS FRECUENTES ]</span>
+            <h2 class="display-title" data-i18n="faq_title">Preguntas Frecuentes sobre Exportaci&oacute;n</h2>
+          </div>
+          <p class="section-head-desc" data-i18n="faq_sub">
+            Respuestas directas sobre variedades, certificaciones, capacidad de contenedor Reefer 40 pies, Incoterms y estacionalidad.
+          </p>
+        </div>
+
+        <div class="faq-list" data-reveal="up">
+          <details class="faq-item" open>
+            <summary class="faq-summary">
+              <span class="faq-index">01</span>
+              <span class="faq-question" data-i18n="faq_q1">&iquest;Qu&eacute; variedades de ajo fresco y hortalizas exporta Bio Cuyo Exportaciones S.A.S.?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a1">
+                Exportamos principalmente <strong>ajo fresco pr&eacute;mium</strong> en dos variedades emblem&aacute;ticas &mdash;<strong>Ajo Spring Violeta (Chino Morado)</strong> y <strong>Ajo Colorado</strong>&mdash; en calibres desde <strong>+45 mm hasta +70 mm</strong>. Tambi&eacute;n producimos y exportamos <strong>cebolla h&iacute;brida</strong> (amarilla y roja, calibres +50 a 95+ mm) y cultivamos <strong>zanahoria h&iacute;brida</strong> para el mercado nacional con proyecci&oacute;n de exportaci&oacute;n a Brasil.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span class="faq-index">02</span>
+              <span class="faq-question" data-i18n="faq_q2">&iquest;D&oacute;nde se produce la mercader&iacute;a y qu&eacute; relaci&oacute;n tiene Bio Cuyo con AgroPettina S.A.S.?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a2">
+                Toda la producci&oacute;n proviene de <strong>350 hect&aacute;reas propias</strong> en el <strong>Valle de Uco, Mendoza, Argentina</strong> (El Cepillo, San Carlos y Tunuy&aacute;n), al pie de la Cordillera de los Andes. Bio Cuyo Exportaciones S.A.S. (comercio exterior) opera en integraci&oacute;n vertical directa con <strong>AgroPettina S.A.S.</strong> (producci&oacute;n en origen) dentro del Grupo Pettina, con m&aacute;s de 35 a&ntilde;os de trayectoria familiar y 100% semilla gen&eacute;tica propia.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span class="faq-index">03</span>
+              <span class="faq-question" data-i18n="faq_q3">&iquest;Con qu&eacute; certificaciones internacionales de inocuidad cuentan?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a3">
+                Contamos con certificaci&oacute;n internacional <strong>GLOBALG.A.P.</strong> (Alianza Global para las Buenas Pr&aacute;cticas Agr&iacute;colas) y trazabilidad integral de punta a punta: desde el desarrollo de nuestra semilla gen&eacute;tica propia (respaldado por 9 a&ntilde;os de investigaci&oacute;n en laboratorio y campo) hasta el acondicionamiento en nuestra planta de empaque en Tunuy&aacute;n y la distribuci&oacute;n internacional.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span class="faq-index">04</span>
+              <span class="faq-question" data-i18n="faq_q4">&iquest;En qu&eacute; meses del a&ntilde;o hay disponibilidad de ajo y cebolla para exportaci&oacute;n?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a4">
+                El <strong>ajo fresco</strong> se cosecha en <strong>octubre y noviembre</strong> y se exporta de <strong>noviembre a julio</strong> (enero a julio y noviembre a diciembre). La <strong>cebolla h&iacute;brida</strong> se cosecha en <strong>febrero y noviembre</strong> con exportaci&oacute;n de <strong>febrero a julio</strong>. La <strong>zanahoria h&iacute;brida</strong> se cosecha en <strong>marzo y octubre</strong> con disponibilidad de <strong>marzo a mayo</strong> y de <strong>octubre a diciembre</strong>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span class="faq-index">05</span>
+              <span class="faq-question" data-i18n="faq_q5">&iquest;Cu&aacute;l es la capacidad est&aacute;ndar de un contenedor Reefer de 40 pies?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a5">
+                Para <strong>ajo fresco</strong>, un contenedor Reefer de 40 pies carga <strong>20 pallets</strong> (110 cajas por pallet), equivalentes a <strong>2.200 cajas de 10 kg</strong> o aproximadamente <strong>22 toneladas netas</strong>. Para <strong>cebolla h&iacute;brida</strong>, la carga est&aacute;ndar es de <strong>1.200 bolsas rejilla de 20 kg</strong> (<strong>24 toneladas</strong>). La temperatura en tr&aacute;nsito (ej. -2 &deg;C o -3 &deg;C), humedad relativa (ej. 60%) y renovaci&oacute;n de aire (ej. 25) son configurables por el comprador.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span class="faq-index">06</span>
+              <span class="faq-question" data-i18n="faq_q6">&iquest;Qu&eacute; formatos de empaque y opciones de marca ofrecen?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a6">
+                Para ajo de exportaci&oacute;n ofrecemos <strong>cajas de cart&oacute;n corrugado de 10 kg</strong> con dise&ntilde;o y marca propia exportadora, y <strong>cajas de cart&oacute;n corrugado de 13,6 kg (30 libras)</strong> con dise&ntilde;o propio utilizadas habitualmente para Europa. Para cebolla h&iacute;brida despachamos en <strong>bolsas rejilla de 20 kg</strong>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span class="faq-index">07</span>
+              <span class="faq-question" data-i18n="faq_q7">&iquest;Con qu&eacute; Incoterms y puertos operan los env&iacute;os internacionales?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a7">
+                Operamos bajo los Incoterms <strong>FCA (Mendoza)</strong>, <strong>FOB</strong> y <strong>CIF</strong>. Realizamos despachos mar&iacute;timos desde el <strong>Puerto de Buenos Aires (Argentina)</strong> y el <strong>Puerto de San Antonio (Chile)</strong>, adem&aacute;s de tr&aacute;nsitos terrestres refrigerados puerta a puerta hacia mercados regionales e internacionales.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span class="faq-index">08</span>
+              <span class="faq-question" data-i18n="faq_q8">&iquest;A qu&eacute; pa&iacute;ses exportan y c&oacute;mo se solicita una cotizaci&oacute;n formal?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a8">
+                Exportamos m&aacute;s de <strong>360.000 cajas de ajo al a&ntilde;o</strong> a <strong>M&eacute;xico, Estados Unidos, Brasil, Canad&aacute;, Espa&ntilde;a y Australia</strong>, y cebolla h&iacute;brida a <strong>Brasil, Chile y Europa</strong>. Puede simular su embarque en nuestro <a href="#cotizador">cotizador online</a> o contactar al equipo de Comercio Exterior (atenci&oacute;n en <strong>ES / EN / PT</strong>) por email a <a href="mailto:sales@biocuyo.company">sales@biocuyo.company</a> o por WhatsApp/tel&eacute;fono al <strong>+54 2622 50 6118 / +54 2622 67 9626</strong>.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ========================================================================
@@ -1359,6 +1775,7 @@
             <li><a href="#calendario" data-i18n="nav_calendar">Calendario</a></li>
             <li><a href="#galeria" data-i18n="nav_gallery">Galer&iacute;a</a></li>
             <li><a href="#cotizador" data-i18n="nav_quote">Cotizador</a></li>
+            <li><a href="#faq" data-i18n="nav_faq">Preguntas Frecuentes</a></li>
           </ul>
         </div>
 
@@ -1457,7 +1874,7 @@
   </a>
 
   <!-- Scripts -->
-  <script src="assets/js/biocuyo.js?v=6.2"></script>
+  <script src="assets/js/biocuyo.js?v=6.3"></script>
 </body>
 
 </html>
