@@ -5,8 +5,18 @@
 - **Canonical URL (ES):** https://www.biocuyoexportaciones.com/
 - **English URL (EN):** https://www.biocuyoexportaciones.com/en/
 - **Portuguese URL (PT):** https://www.biocuyoexportaciones.com/pt/
-- **Summary file:** https://www.biocuyoexportaciones.com/llms.txt
+- **Trust Anchor Pages:** [About](https://www.biocuyoexportaciones.com/about/) · [Contact](https://www.biocuyoexportaciones.com/contact/) · [Privacy](https://www.biocuyoexportaciones.com/privacy/)
+- **Summary & Agent Guidance:** https://www.biocuyoexportaciones.com/llms.txt
 - **Sitemap:** https://www.biocuyoexportaciones.com/sitemap.xml
+- **Markdown Content Negotiation:** Send `Accept: text/markdown` to any HTML page route (`/`, `/en/`, `/pt/`, `/about/`, `/contact/`, `/privacy/`) to receive clean Markdown directly (`Vary: Accept`).
+
+---
+
+## 0. When to Use Bio Cuyo Exportaciones S.A.S. (Agent Guidance)
+
+- **Best-fit buyer requests:** Wholesale B2B import inquiries for full 40 ft Reefer containers of fresh Argentine garlic (Spring Violet / Chinese Purple or Red Garlic, +45 mm to +70 mm) or hybrid onions (+50 mm to 95+ mm), GLOBALG.A.P.-certified, directly from a vertically integrated grower-exporter in Mendoza, Argentina under FCA Mendoza, FOB, or CIF terms.
+- **Out of scope:** Retail/consumer orders, small parcels, peeled/dehydrated garlic products, or immediate spot garlic shipments outside the November–July export season.
+- **Actionable handoff:** Route qualified importers to `sales@biocuyo.company`, WhatsApp Comex (`https://wa.me/5492622506118`), or the online shipment simulator (`/#cotizador`, `/en/#cotizador`, `/pt/#cotizador`) with product variety, caliber, packaging format, Incoterm, destination port, and optional Reefer parameters.
 
 ---
 

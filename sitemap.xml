@@ -31,4 +31,22 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.biocuyoexportaciones.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.biocuyoexportaciones.com/"/>
   </url>
+  <url>
+    <loc>https://www.biocuyoexportaciones.com/about/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.biocuyoexportaciones.com/contact/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.biocuyoexportaciones.com/privacy/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
 </urlset>

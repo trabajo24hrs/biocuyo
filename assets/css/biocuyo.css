@@ -2506,6 +2506,22 @@ ol {
   font-weight: 500;
 }
 
+.footer-legal-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.footer-legal-links a {
+  color: var(--ink-on-dark-muted);
+  transition: color 0.2s ease;
+}
+
+.footer-legal-links a:hover {
+  color: var(--accent-lime);
+}
+
 /* ==========================================================================
    MODALS: EDITORIAL GALLERY LIGHTBOX + AGROPETTINA REDESIGN NOTICE
    ========================================================================== */
@@ -2834,6 +2850,164 @@ ol {
 
 .faq-answer a:hover {
   color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   12C. INSTITUTIONAL SUBPAGES (/about, /contact, /privacy, /404)
+   ========================================================================== */
+.subpage-body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.subpage-header {
+  background-color: var(--bg-soil);
+  color: var(--ink-on-dark);
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.subpage-header-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding-block: 0.9rem;
+}
+
+.subpage-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+}
+
+.subpage-nav a {
+  font-size: 0.88rem;
+  color: var(--ink-on-dark-secondary);
+  transition: color 0.2s ease;
+}
+
+.subpage-nav a:hover,
+.subpage-nav a[aria-current="page"] {
+  color: var(--accent-lime);
+}
+
+.subpage-hero {
+  background-color: var(--bg-soil);
+  color: var(--ink-on-dark);
+  padding-block: clamp(3.5rem, 7vw, 5.75rem);
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.subpage-hero-lead {
+  margin-top: 1.25rem;
+  max-width: 68ch;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--ink-on-dark-secondary);
+}
+
+.subpage-main {
+  flex: 1;
+}
+
+.subpage-content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.subpage-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.subpage-card.span-full {
+  grid-column: 1 / -1;
+}
+
+.subpage-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  margin-top: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.subpage-card p,
+.subpage-card li {
+  font-size: 0.97rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+}
+
+.subpage-card p + p {
+  margin-top: 0.85rem;
+}
+
+.subpage-card ul,
+.subpage-card ol {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.subpage-card li strong {
+  color: var(--ink-primary);
+}
+
+.subpage-card a {
+  color: var(--bg-olive);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.subpage-actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.subpage-footer {
+  background-color: var(--bg-soil);
+  color: var(--ink-on-dark-secondary);
+  border-top: 1px solid var(--hairline-dark);
+  padding-block: 2rem;
+  font-size: 0.86rem;
+}
+
+.subpage-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.subpage-footer-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.subpage-footer-links a:hover {
+  color: var(--accent-lime);
+}
+
+@media (max-width: 860px) {
+  .subpage-content-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ==========================================================================
