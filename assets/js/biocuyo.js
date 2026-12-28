@@ -405,6 +405,65 @@ const FULL_TRANSLATIONS = {
     btn_req_spec: "Solicitar Cotizaci&oacute;n",
     btn_contact_spec: "Consultar Disponibilidad",
 
+    // Nuevas líneas: Nueces + Vinos Delator de Sueños
+    nl_badge: "Nuevo",
+    nl_title: "Nuevos productos, nuevos mercados",
+    nl_sub: "Sumamos a nuestra oferta exportable dos nuevas líneas que llevan la identidad del Valle de Uco a nuevos destinos: <strong>nueces</strong> y <strong>vinos de autor</strong>.",
+    nut_kicker: "Nueva línea &bull; Frutos secos",
+    nut_title: "Nueces del Valle de Uco",
+    nut_desc1: "Ampliamos nuestra oferta exportable incorporando la comercialización internacional de nueces producidas en el Valle de Uco, Mendoza, una región reconocida por su tradición y potencial agrícola.",
+    nut_desc2: "Trabajamos con variedades regionales como <strong>Chandler</strong> y <strong>Hartley</strong>, seleccionadas de acuerdo con la disponibilidad y las características de la producción local.",
+    nut_pres_title: "Presentaciones adaptadas a cada mercado",
+    nut_pres1: "Nuez con cáscara <em>(in-shell)</em>",
+    nut_pres2: "Nuez pelada en mariposa <em>(halves)</em>",
+    nut_pres3: "Nuez pelada en cuartos y trozos <em>(pieces)</em>",
+    nut_vars: "Chandler y Hartley",
+    nut_lbl_color: "Color de pulpa:",
+    nut_color: "Extra Light a Light Amber",
+    nut_lbl_origin: "Origen:",
+    nut_origin: "Valle de Uco, Mendoza",
+    nut_desc3: "A través de esta incorporación, buscamos acercar la calidad y el trabajo de los productores del Valle de Uco a nuevos destinos internacionales, generando oportunidades comerciales y ampliando la presencia de los productos de nuestra región en el mundo.",
+    nut_fig1: "Variedades, calibres y formatos",
+    nut_fig2: "Pulpa: color, forma y textura",
+    fig_open: "Ampliar &#8599;",
+    wine_kicker: "Nueva línea &bull; Vinos de autor",
+    wine_desc1: "Nuestra historia nació entre cultivos de ajo, con la pasión de quienes trabajan la tierra. Hoy esa misma pasión se complementa con un producto que representa el corazón de Mendoza: <strong>el vino</strong>.",
+    wine_desc2: "Incorporamos <strong>Delator de Sueños</strong> a nuestra propuesta comercial internacional: vinos de altura de San Carlos, Valle de Uco, de producción limitada, que invitan a descubrir en cada copa la esencia de nuestra región.",
+    wine_lbl_origin: "Origen:",
+    wine_origin: "San Carlos, Valle de Uco",
+    wine_lbl_alt: "Altitud:",
+    wine_alt: "1.085 a 1.100 msnm",
+    wine_lbl_prod: "Producción:",
+    wine_prod: "1.200 a 2.400 botellas por vino",
+    wine_lbl_maker: "Enólogo:",
+    wine_lbl_market: "Comercialización:",
+    wine_market: "Nacional e internacional",
+    wine_btn_quote: "Cotizar Vinos",
+    wine_note: "Consultas sobre la línea Delator de Sueños: <a href=\"mailto:fabricio@biocuyo.company\">fabricio@biocuyo.company</a> &middot; Instagram <a href=\"https://www.instagram.com/delator_de_suenos/\" target=\"_blank\" rel=\"noopener\">@delator_de_suenos</a>",
+    wl_origin: "Origen",
+    wl_alt: "Altitud",
+    wl_alc: "Alcohol",
+    wl_make: "Elaboración",
+    wl_sheet: "Ficha técnica PDF &#8599;",
+    w_malbec_alt: "1.085 msnm",
+    w_malbec_alc: "13,5% vol.",
+    w_malbec_make: "12 meses en concreto",
+    w_bonarda_alt: "1.100 msnm",
+    w_bonarda_alc: "13,6% vol.",
+    w_bonarda_make: "5 meses en roble neutro",
+    w_bequignol_alt: "1.085 msnm",
+    w_bequignol_alc: "12,3% vol.",
+    w_bequignol_make: "6 meses en concreto",
+    w_rosado_alt: "1.085 msnm",
+    w_rosado_alc: "10,8% vol.",
+    w_rosado_make: "Inoxidable, fermentado a 13&ndash;15 &deg;C",
+    w_blanco_alt: "1.100 msnm",
+    w_blanco_alc: "12,5% vol.",
+    w_blanco_make: "5 meses en concreto sobre lías finas",
+    w_naranjo_alt: "1.100 msnm",
+    w_naranjo_alc: "12,1% vol.",
+    w_naranjo_make: "4 meses con pieles + 3 en barrica",
+
     // Logistics & Reefer
     log_pre: "Comercio Exterior",
     log_idx: "[ 01 &mdash; COMERCIO EXTERIOR ]",
@@ -503,6 +562,10 @@ const FULL_TRANSLATIONS = {
     calc_opt_v2: "Ajo colorado",
     calc_opt_v3: "Cebolla amarilla",
     calc_opt_v4: "Cebolla roja",
+    calc_opt_v5: "Nuez con cáscara",
+    calc_opt_v6: "Nuez mariposa (halves)",
+    calc_opt_v7: "Nuez cuartos y trozos (pieces)",
+    calc_opt_v8: "Vinos Delator de Sueños",
     calc_lbl_pack: "Formato de Empaque",
     calc_lbl_vol: "Volumen Estimado (Toneladas)",
     calc_lbl_inco: "Incoterm",
@@ -601,8 +664,48 @@ const FULL_TRANSLATIONS = {
     home_log_k4_d: "Cosecha de ajo Oct&ndash;Nov. Cebolla h&iacute;brida: exportaci&oacute;n Feb&ndash;Jul.",
     home_log_note: "Consulte la ficha t&eacute;cnica completa del Reefer 40 pies, el calendario mes a mes y las preguntas frecuentes de exportaci&oacute;n.",
     home_log_cta: "Ver ficha Reefer, calendario y FAQ",
-    home_quote_idx: "[ 04 &mdash; COTIZADOR COMEX ]",
+    home_quote_idx: "[ 02 &mdash; COTIZADOR COMEX ]",
     home_quote_alt: "&iquest;Prefer&iacute;s escribirnos un mensaje directo? <a href=\"/contact/\">Ir a Contacto Comex &rarr;</a>",
+    page_prod_eyebrow: "[ CAT&Aacute;LOGO EXPORTABLE ]",
+    page_prod_title: "Productos del Valle de Uco para el mundo",
+    page_prod_lead: "Nuestra oferta exportable integra hortalizas frescas producidas en fincas propias, nueces regionales y vinos de altura de San Carlos, Mendoza.",
+    prod_jump_1: "Hortalizas frescas",
+    prod_jump_2: "Nueces del Valle de Uco",
+    prod_jump_3: "Vinos Delator de Sue&ntilde;os",
+    cat_veg_idx: "[ 01 &mdash; HORTALIZAS FRESCAS ]",
+    cat_veg_title: "Ajo, Cebolla y Zanahoria",
+    cat_nut_idx: "[ 02 &mdash; FRUTOS SECOS ]",
+    cat_nut_title: "Nueces del Valle de Uco",
+    cat_nut_sub: "Variedades Chandler y Hartley en presentaciones con c&aacute;scara, mariposa (halves), cuartos y trozos (pieces).",
+    cat_wine_idx: "[ 03 &mdash; VINOS DE AUTOR ]",
+    cat_wine_title: "Vinos Delator de Sue&ntilde;os",
+    cat_wine_sub: "Seis etiquetas de producci&oacute;n limitada nacidas en fincas de altura de San Carlos, Valle de Uco.",
+    hp_sub: "Hortalizas frescas, frutos secos y vinos de altura del Valle de Uco bajo est&aacute;ndares internacionales.",
+    hp_ajo_kicker: "Spring Violeta y Colorado",
+    hp_ajo_desc: "Ajo fresco de semilla gen&eacute;tica propia y certificaci&oacute;n GLOBALG.A.P., exportado en cajas de 10 kg y 13,6 kg.",
+    hp_ajo_spec: "+45 a +70 mm",
+    hp_ceb_kicker: "H&iacute;bridas amarillas y rojas",
+    hp_ceb_desc: "Bulbos uniformes de alta firmeza y larga vida postcosecha, acondicionados en bolsas rejilla de 20 kg.",
+    hp_ceb_spec: "+50 a 95+ mm",
+    hp_zan_kicker: "Gen&eacute;tica h&iacute;brida seleccionada",
+    hp_zan_desc: "Color intenso, dulzor natural y consistencia pareja para mercado nacional e industria, con proyecci&oacute;n regional.",
+    hp_zan_spec: "Valle de Uco",
+    hp_new_badge: "Nueva L&iacute;nea",
+    hp_nut_photo_wait: "Fotograf&iacute;a en espera",
+    hp_nut_photo_sub: "Imagen real pr&oacute;ximamente &middot; Valle de Uco",
+    hp_nut_name: "Nueces del Valle de Uco",
+    hp_nut_kicker: "Variedades Chandler y Hartley",
+    hp_nut_desc: "Comercializaci&oacute;n internacional en formatos con c&aacute;scara, mariposa (halves), cuartos y trozos (pieces) adaptados a cada destino.",
+    hp_nut_spec: "C&aacute;scara &middot; Halves &middot; Pieces",
+    hp_wine_name: "Vinos Delator de Sue&ntilde;os",
+    hp_wine_kicker: "San Carlos, Valle de Uco &middot; 1.085&ndash;1.100 msnm",
+    hp_wine_desc: "L&iacute;nea de vinos de altura y edici&oacute;n limitada: Malbec, Bonarda, Bequignol, Rosado de Bequignol, Blanco Semill&oacute;n y Naranjo Pedro Xim&eacute;nez.",
+    hp_wine_spec: "6 etiquetas &middot; Fichas PDF",
+    hp_link_spec: "Ver ficha",
+    hp_link_line: "Ver l&iacute;nea",
+    hp_link_wines: "Ver 6 etiquetas",
+    hp_catalog_note: "Consulte calibres completos, comparativas de variedades de nuez, especificaciones y fichas t&eacute;cnicas en PDF de cada etiqueta.",
+    hp_catalog_cta: "Ver cat&aacute;logo completo",
     page_about_eyebrow: "[ NOSOTROS Y ORIGEN ]",
     page_about_title: "Tradici&oacute;n familiar, terru&ntilde;o andino e integraci&oacute;n vertical",
     page_about_lead: "Conozca nuestra historia junto a <strong>AgroPettina S.A.S.</strong>, la certificaci&oacute;n GLOBALG.A.P., el Valle de Uco, nuestra semilla gen&eacute;tica propia y la planta de empaque en Tunuy&aacute;n.",
@@ -716,6 +819,65 @@ const FULL_TRANSLATIONS = {
     btn_req_spec: "Request a Quote",
     btn_contact_spec: "Check Availability",
 
+    // Nuevas líneas: Nueces + Vinos Delator de Sueños
+    nl_badge: "New",
+    nl_title: "New products, new markets",
+    nl_sub: "We are expanding our export offer with two new lines that carry the identity of the Uco Valley to new destinations: <strong>walnuts</strong> and <strong>signature wines</strong>.",
+    nut_kicker: "New line &bull; Tree nuts",
+    nut_title: "Uco Valley Walnuts",
+    nut_desc1: "We have expanded our export offer to include the international sale of walnuts grown in the Uco Valley, Mendoza, a region renowned for its agricultural tradition and potential.",
+    nut_desc2: "We work with regional varieties such as <strong>Chandler</strong> and <strong>Hartley</strong>, selected according to availability and the characteristics of local production.",
+    nut_pres_title: "Formats tailored to each market",
+    nut_pres1: "In-shell walnuts",
+    nut_pres2: "Shelled walnut halves <em>(butterfly)</em>",
+    nut_pres3: "Shelled walnut quarters &amp; pieces",
+    nut_vars: "Chandler and Hartley",
+    nut_lbl_color: "Kernel color:",
+    nut_color: "Extra Light to Light Amber",
+    nut_lbl_origin: "Origin:",
+    nut_origin: "Uco Valley, Mendoza",
+    nut_desc3: "Through this addition, we aim to bring the quality and work of Uco Valley growers to new international destinations, creating business opportunities and expanding our region's presence around the world.",
+    nut_fig1: "Varieties, sizes and formats",
+    nut_fig2: "Kernel: color, shape and texture",
+    fig_open: "Enlarge &#8599;",
+    wine_kicker: "New line &bull; Signature wines",
+    wine_desc1: "Our story began among garlic fields, driven by the passion of those who work the land. Today, that same passion is complemented by a product that represents the heart of Mendoza: <strong>wine</strong>.",
+    wine_desc2: "We have added <strong>Delator de Sueños</strong> to our international portfolio: high-altitude, limited-production wines from San Carlos, Uco Valley, that invite you to discover the essence of our region in every glass.",
+    wine_lbl_origin: "Origin:",
+    wine_origin: "San Carlos, Uco Valley",
+    wine_lbl_alt: "Altitude:",
+    wine_alt: "1,085 to 1,100 m a.s.l.",
+    wine_lbl_prod: "Production:",
+    wine_prod: "1,200 to 2,400 bottles per wine",
+    wine_lbl_maker: "Winemaker:",
+    wine_lbl_market: "Distribution:",
+    wine_market: "Domestic and international",
+    wine_btn_quote: "Request Wine Quote",
+    wine_note: "Enquiries about the Delator de Sueños line: <a href=\"mailto:fabricio@biocuyo.company\">fabricio@biocuyo.company</a> &middot; Instagram <a href=\"https://www.instagram.com/delator_de_suenos/\" target=\"_blank\" rel=\"noopener\">@delator_de_suenos</a>",
+    wl_origin: "Origin",
+    wl_alt: "Altitude",
+    wl_alc: "Alcohol",
+    wl_make: "Winemaking",
+    wl_sheet: "Tech sheet PDF &#8599;",
+    w_malbec_alt: "1,085 m a.s.l.",
+    w_malbec_alc: "13.5% vol.",
+    w_malbec_make: "12 months in concrete",
+    w_bonarda_alt: "1,100 m a.s.l.",
+    w_bonarda_alc: "13.6% vol.",
+    w_bonarda_make: "5 months in neutral oak",
+    w_bequignol_alt: "1,085 m a.s.l.",
+    w_bequignol_alc: "12.3% vol.",
+    w_bequignol_make: "6 months in concrete",
+    w_rosado_alt: "1,085 m a.s.l.",
+    w_rosado_alc: "10.8% vol.",
+    w_rosado_make: "Stainless steel, fermented at 13&ndash;15 &deg;C",
+    w_blanco_alt: "1,100 m a.s.l.",
+    w_blanco_alc: "12.5% vol.",
+    w_blanco_make: "5 months in concrete on fine lees",
+    w_naranjo_alt: "1,100 m a.s.l.",
+    w_naranjo_alc: "12.1% vol.",
+    w_naranjo_make: "4 months on skins + 3 in barrel",
+
     // Logistics & Reefer
     log_pre: "International Trade",
     log_idx: "[ 01 &mdash; INTERNATIONAL TRADE ]",
@@ -814,6 +976,10 @@ const FULL_TRANSLATIONS = {
     calc_opt_v2: "Red garlic",
     calc_opt_v3: "Yellow onion",
     calc_opt_v4: "Red onion",
+    calc_opt_v5: "In-shell walnuts",
+    calc_opt_v6: "Walnut halves",
+    calc_opt_v7: "Walnut quarters &amp; pieces",
+    calc_opt_v8: "Delator de Sueños wines",
     calc_lbl_pack: "Packaging Format",
     calc_lbl_vol: "Estimated Volume (Tons)",
     calc_lbl_inco: "Incoterm",
@@ -912,8 +1078,48 @@ const FULL_TRANSLATIONS = {
     home_log_k4_d: "Garlic harvest Oct&ndash;Nov. Hybrid onion export availability Feb&ndash;Jul.",
     home_log_note: "Review the complete 40 ft Reefer technical sheet, 12-month harvest calendar and export FAQ.",
     home_log_cta: "View Reefer specs, calendar &amp; FAQ",
-    home_quote_idx: "[ 04 &mdash; ONLINE COMEX ]",
+    home_quote_idx: "[ 02 &mdash; ONLINE COMEX ]",
     home_quote_alt: "Prefer to send a direct message? <a href=\"/en/contact/\">Go to Export Contact &rarr;</a>",
+    page_prod_eyebrow: "[ EXPORT CATALOG ]",
+    page_prod_title: "Uco Valley products for the world",
+    page_prod_lead: "Our export portfolio brings together estate-grown fresh vegetables, regional walnuts and high-altitude wines from San Carlos, Mendoza.",
+    prod_jump_1: "Fresh vegetables",
+    prod_jump_2: "Uco Valley walnuts",
+    prod_jump_3: "Delator de Sue&ntilde;os wines",
+    cat_veg_idx: "[ 01 &mdash; FRESH VEGETABLES ]",
+    cat_veg_title: "Garlic, Onion &amp; Carrot",
+    cat_nut_idx: "[ 02 &mdash; TREE NUTS ]",
+    cat_nut_title: "Uco Valley Walnuts",
+    cat_nut_sub: "Chandler and Hartley varieties in in-shell, halves, quarters and pieces formats.",
+    cat_wine_idx: "[ 03 &mdash; SIGNATURE WINES ]",
+    cat_wine_title: "Delator de Sue&ntilde;os Wines",
+    cat_wine_sub: "Six limited-production labels crafted from high-altitude vineyards in San Carlos, Uco Valley.",
+    hp_sub: "Fresh vegetables, tree nuts and high-altitude wines from the Uco Valley under international standards.",
+    hp_ajo_kicker: "Spring Violet &amp; Red Garlic",
+    hp_ajo_desc: "Fresh garlic from 100% proprietary seed genetics and GLOBALG.A.P. certification, packed in 10 kg and 13.6 kg cartons.",
+    hp_ajo_spec: "+45 to +70 mm",
+    hp_ceb_kicker: "Yellow &amp; red hybrids",
+    hp_ceb_desc: "Uniform bulbs with high firmness and long post-harvest shelf life, packed in 20 kg mesh bags.",
+    hp_ceb_spec: "+50 to 95+ mm",
+    hp_zan_kicker: "Selected hybrid genetics",
+    hp_zan_desc: "Intense color, natural sweetness and firm consistency for domestic markets and industry, with regional outlook.",
+    hp_zan_spec: "Uco Valley",
+    hp_new_badge: "New Line",
+    hp_nut_photo_wait: "Photo coming soon",
+    hp_nut_photo_sub: "Real photography coming soon &middot; Uco Valley",
+    hp_nut_name: "Uco Valley Walnuts",
+    hp_nut_kicker: "Chandler &amp; Hartley varieties",
+    hp_nut_desc: "International supply in in-shell, halves, quarters and pieces formats tailored to each destination market.",
+    hp_nut_spec: "In-shell &middot; Halves &middot; Pieces",
+    hp_wine_name: "Delator de Sue&ntilde;os Wines",
+    hp_wine_kicker: "San Carlos, Uco Valley &middot; 1,085&ndash;1,100 m a.s.l.",
+    hp_wine_desc: "Limited-edition high-altitude wine portfolio: Malbec, Bonarda, Bequignol, Bequignol Ros&eacute;, White Semill&oacute;n and Orange Pedro Xim&eacute;nez.",
+    hp_wine_spec: "6 labels &middot; Tech sheets",
+    hp_link_spec: "View details",
+    hp_link_line: "Explore line",
+    hp_link_wines: "View 6 labels",
+    hp_catalog_note: "Explore full sizing tables, walnut variety comparisons, specifications and downloadable PDF technical sheets for every wine.",
+    hp_catalog_cta: "Explore full catalog",
     page_about_eyebrow: "[ ABOUT &amp; ORIGIN ]",
     page_about_title: "Family heritage, Andean terroir &amp; vertical integration",
     page_about_lead: "Discover our story with <strong>AgroPettina S.A.S.</strong>, GLOBALG.A.P. certification, the Uco Valley terroir, proprietary seed genetics and our Tunuy&aacute;n packing plant.",
@@ -1027,6 +1233,65 @@ const FULL_TRANSLATIONS = {
     btn_req_spec: "Solicitar Cota&ccedil;&atilde;o",
     btn_contact_spec: "Consultar Disponibilidade",
 
+    // Nuevas líneas: Nueces + Vinos Delator de Sueños
+    nl_badge: "Novo",
+    nl_title: "Novos produtos, novos mercados",
+    nl_sub: "Ampliamos nossa oferta exportável com duas novas linhas que levam a identidade do Vale de Uco a novos destinos: <strong>nozes</strong> e <strong>vinhos autorais</strong>.",
+    nut_kicker: "Nova linha &bull; Oleaginosas",
+    nut_title: "Nozes do Vale de Uco",
+    nut_desc1: "Ampliamos nossa oferta exportável incorporando a comercialização internacional de nozes produzidas no Vale de Uco, Mendoza, uma região reconhecida por sua tradição e potencial agrícola.",
+    nut_desc2: "Trabalhamos com variedades regionais como <strong>Chandler</strong> e <strong>Hartley</strong>, selecionadas de acordo com a disponibilidade e as características da produção local.",
+    nut_pres_title: "Apresentações adaptadas a cada mercado",
+    nut_pres1: "Noz com casca <em>(in-shell)</em>",
+    nut_pres2: "Noz descascada em borboleta <em>(halves)</em>",
+    nut_pres3: "Noz descascada em quartos e pedaços <em>(pieces)</em>",
+    nut_vars: "Chandler e Hartley",
+    nut_lbl_color: "Cor da polpa:",
+    nut_color: "Extra Light a Light Amber",
+    nut_lbl_origin: "Origem:",
+    nut_origin: "Vale de Uco, Mendoza",
+    nut_desc3: "Com esta incorporação, buscamos aproximar a qualidade e o trabalho dos produtores do Vale de Uco de novos destinos internacionais, gerando oportunidades comerciais e ampliando a presença dos produtos da nossa região no mundo.",
+    nut_fig1: "Variedades, calibres e formatos",
+    nut_fig2: "Polpa: cor, forma e textura",
+    fig_open: "Ampliar &#8599;",
+    wine_kicker: "Nova linha &bull; Vinhos autorais",
+    wine_desc1: "Nossa história nasceu entre plantações de alho, com a paixão de quem trabalha a terra. Hoje, essa mesma paixão se complementa com um produto que representa o coração de Mendoza: <strong>o vinho</strong>.",
+    wine_desc2: "Incorporamos <strong>Delator de Sueños</strong> à nossa proposta comercial internacional: vinhos de altitude de San Carlos, Vale de Uco, de produção limitada, que convidam a descobrir em cada taça a essência da nossa região.",
+    wine_lbl_origin: "Origem:",
+    wine_origin: "San Carlos, Vale de Uco",
+    wine_lbl_alt: "Altitude:",
+    wine_alt: "1.085 a 1.100 m de altitude",
+    wine_lbl_prod: "Produção:",
+    wine_prod: "1.200 a 2.400 garrafas por vinho",
+    wine_lbl_maker: "Enólogo:",
+    wine_lbl_market: "Comercialização:",
+    wine_market: "Nacional e internacional",
+    wine_btn_quote: "Cotar Vinhos",
+    wine_note: "Consultas sobre a linha Delator de Sueños: <a href=\"mailto:fabricio@biocuyo.company\">fabricio@biocuyo.company</a> &middot; Instagram <a href=\"https://www.instagram.com/delator_de_suenos/\" target=\"_blank\" rel=\"noopener\">@delator_de_suenos</a>",
+    wl_origin: "Origem",
+    wl_alt: "Altitude",
+    wl_alc: "Álcool",
+    wl_make: "Elaboração",
+    wl_sheet: "Ficha técnica PDF &#8599;",
+    w_malbec_alt: "1.085 m",
+    w_malbec_alc: "13,5% vol.",
+    w_malbec_make: "12 meses em concreto",
+    w_bonarda_alt: "1.100 m",
+    w_bonarda_alc: "13,6% vol.",
+    w_bonarda_make: "5 meses em carvalho neutro",
+    w_bequignol_alt: "1.085 m",
+    w_bequignol_alc: "12,3% vol.",
+    w_bequignol_make: "6 meses em concreto",
+    w_rosado_alt: "1.085 m",
+    w_rosado_alc: "10,8% vol.",
+    w_rosado_make: "Inox, fermentado a 13&ndash;15 &deg;C",
+    w_blanco_alt: "1.100 m",
+    w_blanco_alc: "12,5% vol.",
+    w_blanco_make: "5 meses em concreto sobre borras finas",
+    w_naranjo_alt: "1.100 m",
+    w_naranjo_alc: "12,1% vol.",
+    w_naranjo_make: "4 meses com cascas + 3 em barrica",
+
     // Logistics & Reefer
     log_pre: "Com&eacute;rcio Exterior",
     log_idx: "[ 01 &mdash; COM&Eacute;RCIO EXTERIOR ]",
@@ -1125,6 +1390,10 @@ const FULL_TRANSLATIONS = {
     calc_opt_v2: "Alho colorado",
     calc_opt_v3: "Cebola amarela",
     calc_opt_v4: "Cebola roxa",
+    calc_opt_v5: "Noz com casca",
+    calc_opt_v6: "Noz borboleta (halves)",
+    calc_opt_v7: "Noz quartos e pedaços (pieces)",
+    calc_opt_v8: "Vinhos Delator de Sueños",
     calc_lbl_pack: "Formato de Embalagem",
     calc_lbl_vol: "Volume Estimado (Toneladas)",
     calc_lbl_inco: "Incoterm",
@@ -1223,8 +1492,48 @@ const FULL_TRANSLATIONS = {
     home_log_k4_d: "Colheita do alho Out&ndash;Nov. Cebola h&iacute;brida: exporta&ccedil;&atilde;o Fev&ndash;Jul.",
     home_log_note: "Consulte a ficha t&eacute;cnica completa do Reefer 40 p&eacute;s, o calend&aacute;rio m&ecirc;s a m&ecirc;s e as perguntas frequentes.",
     home_log_cta: "Ver ficha Reefer, calend&aacute;rio e FAQ",
-    home_quote_idx: "[ 04 &mdash; COTADOR COMEX ]",
+    home_quote_idx: "[ 02 &mdash; COTADOR COMEX ]",
     home_quote_alt: "Prefere enviar uma mensagem direta? <a href=\"/pt/contact/\">Ir para Contato Comex &rarr;</a>",
+    page_prod_eyebrow: "[ CAT&Aacute;LOGO EXPORT&Aacute;VEL ]",
+    page_prod_title: "Produtos do Vale de Uco para o mundo",
+    page_prod_lead: "Nossa oferta export&aacute;vel re&uacute;ne hortali&ccedil;as frescas de produ&ccedil;&atilde;o pr&oacute;pria, nozes regionais e vinhos de altitude de San Carlos, Mendoza.",
+    prod_jump_1: "Hortali&ccedil;as frescas",
+    prod_jump_2: "Nozes do Vale de Uco",
+    prod_jump_3: "Vinhos Delator de Sue&ntilde;os",
+    cat_veg_idx: "[ 01 &mdash; HORTALI&Ccedil;AS FRESCAS ]",
+    cat_veg_title: "Alho, Cebola e Cenoura",
+    cat_nut_idx: "[ 02 &mdash; OLEAGINOSAS ]",
+    cat_nut_title: "Nozes do Vale de Uco",
+    cat_nut_sub: "Variedades Chandler e Hartley nas apresenta&ccedil;&otilde;es com casca, borboleta (halves), quartos e peda&ccedil;os (pieces).",
+    cat_wine_idx: "[ 03 &mdash; VINHOS AUTORAIS ]",
+    cat_wine_title: "Vinhos Delator de Sue&ntilde;os",
+    cat_wine_sub: "Seis r&oacute;tulos de produ&ccedil;&atilde;o limitada nascidos em vinhedos de altitude em San Carlos, Vale de Uco.",
+    hp_sub: "Hortali&ccedil;as frescas, oleaginosas e vinhos de altitude do Vale de Uco sob padr&otilde;es internacionais.",
+    hp_ajo_kicker: "Spring Violeta e Colorado",
+    hp_ajo_desc: "Alho fresco de semente gen&eacute;tica pr&oacute;pria e certifica&ccedil;&atilde;o GLOBALG.A.P., exportado em caixas de 10 kg e 13,6 kg.",
+    hp_ajo_spec: "+45 a +70 mm",
+    hp_ceb_kicker: "H&iacute;bridas amarelas e roxas",
+    hp_ceb_desc: "Bulbos uniformes de alta firmeza e longa vida p&oacute;s-colheita, embalados em sacos de rede de 20 kg.",
+    hp_ceb_spec: "+50 a 95+ mm",
+    hp_zan_kicker: "Gen&eacute;tica h&iacute;brida selecionada",
+    hp_zan_desc: "Cor intensa, do&ccedil;ura natural e consist&ecirc;ncia firme para mercado interno e ind&uacute;stria, com proje&ccedil;&atilde;o regional.",
+    hp_zan_spec: "Vale de Uco",
+    hp_new_badge: "Nova Linha",
+    hp_nut_photo_wait: "Foto em espera",
+    hp_nut_photo_sub: "Foto real em breve &middot; Vale de Uco",
+    hp_nut_name: "Nozes do Vale de Uco",
+    hp_nut_kicker: "Variedades Chandler e Hartley",
+    hp_nut_desc: "Comercializa&ccedil;&atilde;o internacional nos formatos com casca, borboleta (halves), quartos e peda&ccedil;os (pieces) adaptados a cada mercado.",
+    hp_nut_spec: "Casca &middot; Halves &middot; Pieces",
+    hp_wine_name: "Vinhos Delator de Sue&ntilde;os",
+    hp_wine_kicker: "San Carlos, Vale de Uco &middot; 1.085&ndash;1.100 m",
+    hp_wine_desc: "Linha de vinhos de altitude e edi&ccedil;&atilde;o limitada: Malbec, Bonarda, Bequignol, Rosado de Bequignol, Branco Semill&oacute;n e Naranjo Pedro Xim&eacute;nez.",
+    hp_wine_spec: "6 r&oacute;tulos &middot; Fichas PDF",
+    hp_link_spec: "Ver ficha",
+    hp_link_line: "Ver linha",
+    hp_link_wines: "Ver 6 r&oacute;tulos",
+    hp_catalog_note: "Consulte calibres completos, comparativos de variedades de nozes, especifica&ccedil;&otilde;es e fichas t&eacute;cnicas em PDF de cada r&oacute;tulo.",
+    hp_catalog_cta: "Ver cat&aacute;logo completo",
     page_about_eyebrow: "[ SOBRE N&Oacute;S E ORIGEM ]",
     page_about_title: "Tradi&ccedil;&atilde;o familiar, terroir andino e integra&ccedil;&atilde;o vertical",
     page_about_lead: "Conhe&ccedil;a nossa hist&oacute;ria junto &agrave; <strong>AgroPettina S.A.S.</strong>, a certifica&ccedil;&atilde;o GLOBALG.A.P., o Vale de Uco, nossa semente gen&eacute;tica pr&oacute;pria e a planta de embalagem em Tunuy&aacute;n.",
@@ -1392,12 +1701,66 @@ const PRODUCT_RULES = {
     packaging: [
       { value: 'bolsa20', es: 'Bolsa rejilla de 20 kg', en: '20 kg mesh bag', pt: 'Saco de rede de 20 kg' }
     ]
+  },
+  // New lines: volume and packaging are agreed per destination market with the sales team
+  nuez: {
+    custom: true,
+    volumeText: { es: 'A definir con el comprador', en: 'To be agreed with buyer', pt: 'A definir com o comprador' },
+    containerText: { es: "Contenedor 20' / 40' (a definir)", en: "20' / 40' container (TBD)", pt: "Contêiner 20' / 40' (a definir)" },
+    unitsText: { es: 'Según presentación', en: 'Per presentation', pt: 'Conforme apresentação' },
+    weightSummary: {
+      es: 'Volumen a confirmar con el área comercial',
+      en: 'Volume to be confirmed with our sales team',
+      pt: 'Volume a confirmar com a área comercial'
+    },
+    packaging: [
+      { value: 'nuez_mercado', es: 'Empaque a convenir según mercado de destino', en: 'Packaging agreed per destination market', pt: 'Embalagem a combinar conforme o mercado de destino' }
+    ]
+  },
+  vino: {
+    custom: true,
+    volumeText: { es: 'A definir con el comprador', en: 'To be agreed with buyer', pt: 'A definir com o comprador' },
+    containerText: { es: 'Carga consolidada o contenedor completo', en: 'Consolidated cargo or full container', pt: 'Carga consolidada ou contêiner completo' },
+    unitsText: { es: 'Según volumen de pedido', en: 'Per order volume', pt: 'Conforme volume do pedido' },
+    weightSummary: {
+      es: 'Volumen a confirmar con el área comercial',
+      en: 'Volume to be confirmed with our sales team',
+      pt: 'Volume a confirmar com a área comercial'
+    },
+    packaging: [
+      { value: 'vino_cajas', es: 'Cajas de botellas (formato a convenir)', en: 'Bottle cases (format to be agreed)', pt: 'Caixas de garrafas (formato a combinar)' }
+    ]
   }
 };
 
 function getProductType() {
   const v = document.getElementById('calcVariety')?.value || 'ajo_morado';
-  return v.startsWith('cebolla') ? 'cebolla' : 'ajo';
+  if (v.startsWith('cebolla')) return 'cebolla';
+  if (v.startsWith('nuez')) return 'nuez';
+  if (v.startsWith('vino')) return 'vino';
+  return 'ajo';
+}
+
+function getShipmentSummary(rules) {
+  const pick = obj => obj[currentLang] || obj.es;
+  if (rules.custom) {
+    return {
+      container: pick(rules.containerText),
+      units: pick(rules.unitsText),
+      weight: pick(rules.weightSummary),
+      volume: pick(rules.volumeText)
+    };
+  }
+  const tonsWord = currentLang === 'en' ? 'tons' : 'toneladas';
+  const container = currentLang === 'en'
+    ? '40 ft Container'
+    : (currentLang === 'pt' ? 'Contêiner de 40 pés' : 'Contenedor de 40 pies');
+  return {
+    container,
+    units: `${rules.units.toLocaleString(numberLocale())} ${pick(rules.unitLabel)}`,
+    weight: pick(rules.weightSummary),
+    volume: `${rules.tons} ${tonsWord}`
+  };
 }
 
 function initComexCalculator() {
@@ -1414,6 +1777,12 @@ function initComexCalculator() {
     e.preventDefault();
     sendQuotation();
   });
+
+  const params = new URLSearchParams(window.location.search);
+  const presetProduct = params.get('producto');
+  if (presetProduct && varietySelect && Array.from(varietySelect.options).some(o => o.value === presetProduct)) {
+    varietySelect.value = presetProduct;
+  }
 
   refreshCalculator(true);
 }
@@ -1442,25 +1811,21 @@ function refreshCalculator(resetPackaging = false) {
     packingSelect.value = previous;
   }
 
-  const tonsWord = currentLang === 'en' ? 'tons' : 'toneladas';
-  if (volumeInput) volumeInput.value = `${rules.tons} ${tonsWord}`;
+  const summary = getShipmentSummary(rules);
+  if (volumeInput) volumeInput.value = summary.volume;
 
   const isFCA = (incotermSelect?.value || 'FCA') === 'FCA';
   if (originGroup) originGroup.hidden = !isFCA;
   if (portGroup) portGroup.hidden = isFCA;
   if (portInput) portInput.required = !isFCA;
 
-  const loc = numberLocale();
-  const containerLabel = currentLang === 'en'
-    ? '40 ft Container'
-    : (currentLang === 'pt' ? 'Contêiner de 40 pés' : 'Contenedor de 40 pies');
   const elCont = document.getElementById('outputContainers');
   const elBoxes = document.getElementById('outputBoxes');
   const elWeight = document.getElementById('outputGrossWeight');
 
-  if (elCont) elCont.textContent = containerLabel;
-  if (elBoxes) elBoxes.textContent = `${rules.units.toLocaleString(loc)} ${rules.unitLabel[currentLang] || rules.unitLabel.es}`;
-  if (elWeight) elWeight.textContent = rules.weightSummary[currentLang] || rules.weightSummary.es;
+  if (elCont) elCont.textContent = summary.container;
+  if (elBoxes) elBoxes.textContent = summary.units;
+  if (elWeight) elWeight.textContent = summary.weight;
 }
 
 function sendQuotation() {
@@ -1503,7 +1868,8 @@ function sendQuotation() {
   const rules = PRODUCT_RULES[type];
   const incoterm = val('calcIncoterm');
   const isFCA = incoterm === 'FCA';
-  const units = `${rules.units.toLocaleString(numberLocale())} ${rules.unitLabel[currentLang] || rules.unitLabel.es}`;
+  const summary = getShipmentSummary(rules);
+  const units = summary.units;
 
   const L = {
     es: {
@@ -1532,12 +1898,12 @@ function sendQuotation() {
     }
   }[currentLang] || {};
 
-  const weightSummary = rules.weightSummary[currentLang] || rules.weightSummary.es;
+  const weightSummary = summary.weight;
   const lines = [
     L.hi,
     `• ${L.prod}: ${selText('calcVariety')}`,
     `• ${L.pack}: ${selText('calcPackaging')}`,
-    `• ${L.load}: ${L.cont}, ${units}, ${weightSummary}`,
+    `• ${L.load}: ${summary.container}, ${units}, ${weightSummary}`,
     `• ${L.inco}: ${isFCA ? 'FCA Mendoza' : incoterm}`,
     isFCA ? `• ${L.origin}: Mendoza, Argentina` : `• ${L.port}: ${val('calcPort')}`
   ];
@@ -1567,7 +1933,7 @@ function sendQuotation() {
         telefono: val('calcPhone'),
         producto: selText('calcVariety'),
         empaque: selText('calcPackaging'),
-        resumen: `${L.cont}, ${units}, ${weightSummary}`,
+        resumen: `${summary.container}, ${units}, ${weightSummary}`,
         incoterm: isFCA ? 'FCA Mendoza' : incoterm,
         puerto: isFCA ? 'Mendoza, Argentina' : val('calcPort'),
         temperatura: temp || '-',

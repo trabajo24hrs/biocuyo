@@ -99,7 +99,7 @@ function buildHomeEsMarkdown() {
 - **Versão em Português:** ${SITE_URL}/pt/
 - **Resumen para IA:** ${SITE_URL}/llms.txt
 - **Dossier completo para IA:** ${SITE_URL}/llms-full.txt
-- **Páginas institucionales:** [Nosotros y Origen](${SITE_URL}/about/) · [Logística, Calendario y FAQ](${SITE_URL}/logistica/) · [Contacto y Cotizador](${SITE_URL}/contact/) · [Privacidad](${SITE_URL}/privacy/)
+- **Páginas institucionales:** [Productos](${SITE_URL}/productos/) · [Nosotros y Origen](${SITE_URL}/about/) · [Logística, Calendario y FAQ](${SITE_URL}/logistica/) · [Contacto y Cotizador](${SITE_URL}/contact/) · [Privacidad](${SITE_URL}/privacy/)
 
 ## Indicadores Clave
 
@@ -174,7 +174,7 @@ function buildHomeEnMarkdown() {
 - **Versão em Português:** ${SITE_URL}/pt/
 - **AI Summary:** ${SITE_URL}/llms.txt
 - **Full AI Dossier:** ${SITE_URL}/llms-full.txt
-- **Company Pages:** [About & Origin](${SITE_URL}/en/about/) · [Logistics, Calendar & FAQ](${SITE_URL}/en/logistica/) · [Contact & Estimator](${SITE_URL}/en/contact/) · [Privacy](${SITE_URL}/privacy/)
+- **Company Pages:** [Products](${SITE_URL}/en/productos/) · [About & Origin](${SITE_URL}/en/about/) · [Logistics, Calendar & FAQ](${SITE_URL}/en/logistica/) · [Contact & Estimator](${SITE_URL}/en/contact/) · [Privacy](${SITE_URL}/privacy/)
 
 ## Key Metrics
 
@@ -192,6 +192,8 @@ function buildHomeEnMarkdown() {
 | **Fresh Garlic** (Flagship) | Spring Violet (Chinese Purple) & Red Garlic | +45 mm to +70 mm | 10 kg & 13.6 kg (30 lb) branded corrugated cartons | Mexico, USA, Brazil, Canada, Spain, Australia |
 | **Hybrid Onion** | Yellow & red hybrids | +50 mm to 95+ mm | 20 kg mesh bags | Brazil, Chile, Europe |
 | **Hybrid Carrot** | Selected hybrid genetics | Fresh grade | Domestic / industrial | Argentina domestic (export outlook to Brazil) |
+| **Walnuts** (New line) | Chandler & Hartley (Uco Valley) | In-shell, halves, quarters & pieces | Agreed per destination market | New international markets |
+| **Delator de Sueños Wines** (New line) | Malbec, Bonarda, Bequignol, Bequignol Rosé, White (Semillón), Orange (Pedro Ximénez) | Vintages 2022–2025 | Bottle cases (format to be agreed) | Domestic & international distribution |
 
 ## International Logistics & 40 ft Reefer Container Specs
 
@@ -227,7 +229,7 @@ function buildHomePtMarkdown() {
 - **English Edition:** ${SITE_URL}/en/
 - **Resumo para IA:** ${SITE_URL}/llms.txt
 - **Dossiê completo para IA:** ${SITE_URL}/llms-full.txt
-- **Páginas institucionais:** [Sobre e Origem](${SITE_URL}/pt/about/) · [Logística, Calendário e FAQ](${SITE_URL}/pt/logistica/) · [Contato e Cotador](${SITE_URL}/pt/contact/) · [Privacidade](${SITE_URL}/privacy/)
+- **Páginas institucionais:** [Produtos](${SITE_URL}/pt/productos/) · [Sobre e Origem](${SITE_URL}/pt/about/) · [Logística, Calendário e FAQ](${SITE_URL}/pt/logistica/) · [Contato e Cotador](${SITE_URL}/pt/contact/) · [Privacidade](${SITE_URL}/privacy/)
 
 ## Indicadores Principais
 
@@ -478,6 +480,7 @@ The requested resource \`${pathname}\` does not exist on **Bio Cuyo Exportacione
 - **Full AI Export Dossier:** ${SITE_URL}/llms-full.txt
 - **XML Sitemap:** ${SITE_URL}/sitemap.xml
 - **Homepage:** [Español](${SITE_URL}/) · [English](${SITE_URL}/en/) · [Português](${SITE_URL}/pt/)
+- **Products Catalog:** [ES](${SITE_URL}/productos/) · [EN](${SITE_URL}/en/productos/) · [PT](${SITE_URL}/pt/productos/)
 - **About & Origin:** [ES](${SITE_URL}/about/) · [EN](${SITE_URL}/en/about/) · [PT](${SITE_URL}/pt/about/)
 - **Logistics, Calendar & FAQ:** [ES](${SITE_URL}/logistica/) · [EN](${SITE_URL}/en/logistica/) · [PT](${SITE_URL}/pt/logistica/)
 - **Contact & Estimator:** [ES](${SITE_URL}/contact/) · [EN](${SITE_URL}/en/contact/) · [PT](${SITE_URL}/pt/contact/)
@@ -487,10 +490,83 @@ If you are trying to reach our International Trade (Comex) team, email **sales@b
 `;
 }
 
+function buildProductosMarkdown(lang = 'es') {
+  if (lang === 'en') {
+    return `# Export Catalog — Bio Cuyo Exportaciones S.A.S.
+
+> Complete export product portfolio from the Uco Valley, Mendoza, Argentina: fresh vegetables (garlic, hybrid onion, hybrid carrot), Uco Valley walnuts (Chandler & Hartley), and Delator de Sueños high-altitude signature wines.
+
+- **Canonical URL (EN):** ${SITE_URL}/en/productos/
+- **Español:** ${SITE_URL}/productos/ · **Português:** ${SITE_URL}/pt/productos/
+
+## 01. Fresh Vegetables
+- **Fresh Garlic (Flagship):** Spring Violet (Chinese Purple) & Red Garlic, +45 mm to +70 mm, 10 kg and 13.6 kg (30 lb) branded corrugated cartons. Markets: Mexico, USA, Brazil, Canada, Spain, Australia.
+- **Hybrid Onion:** Yellow & red hybrids, +50 mm to 95+ mm, 20 kg mesh bags. Markets: Brazil, Chile, Europe.
+- **Hybrid Carrot:** Selected hybrid genetics for Argentine domestic market and local industry, with regional export projection to Brazil.
+
+## 02. Uco Valley Walnuts (New Line)
+- **Varieties:** Chandler & Hartley (Uco Valley, Mendoza), Extra Light to Light Amber kernels.
+- **Formats:** In-shell walnuts, shelled halves (butterfly), and shelled quarters & pieces.
+
+## 03. Delator de Sueños Wines (New Line)
+- **Origin:** High-altitude vineyards in San Carlos, Uco Valley (1,085–1,100 m a.s.l.). Winemaker: Luis Soria. Limited runs (1,200–2,400 bottles).
+- **Labels:** Malbec 2025 (13.5%), Bonarda 2022 (13.6%), Bequignol 2025 (12.3%), Bequignol Rosé 2025 (10.8%), White Semillón 2025 (12.5%), Orange Pedro Ximénez 2025 (12.1%).
+- **Wine enquiries:** fabricio@biocuyo.company · **Export Desk:** sales@biocuyo.company · [Request a Quote](${SITE_URL}/en/contact/#cotizador)
+`;
+  }
+  if (lang === 'pt') {
+    return `# Catálogo Exportável — Bio Cuyo Exportaciones S.A.S.
+
+> Portfólio completo do Vale de Uco, Mendoza, Argentina: hortaliças frescas (alho, cebola híbrida, cenoura híbrida), nozes Chandler e Hartley e vinhos autorais Delator de Sueños.
+
+- **URL Canônica (PT):** ${SITE_URL}/pt/productos/
+- **Español:** ${SITE_URL}/productos/ · **English:** ${SITE_URL}/en/productos/
+
+## 01. Hortaliças Frescas
+- **Alho Fresco:** Spring Violeta (Chinês Roxo) e Colorado, +45 a +70 mm, caixas de 10 kg e 13,6 kg (30 lb).
+- **Cebola Híbrida:** Amarelas e roxas, +50 a 95+ mm, sacos de rede de 20 kg.
+- **Cenoura Híbrida:** Genética híbrida selecionada (mercado interno / projeção Brasil).
+
+## 02. Nozes do Vale de Uco (Nova Linha)
+- **Variedades:** Chandler e Hartley (Vale de Uco, Mendoza), polpa Extra Light a Light Amber.
+- **Apresentações:** Com casca, descascada em borboleta (halves), quartos e pedaços (pieces).
+
+## 03. Vinhos Delator de Sueños (Nova Linha)
+- **Origem:** San Carlos, Vale de Uco (1.085–1.100 m). Enólogo: Luis Soria. Produção limitada (1.200–2.400 garrafas).
+- **Rótulos:** Malbec 2025 (13,5%), Bonarda 2022 (13,6%), Bequignol 2025 (12,3%), Rosado de Bequignol 2025 (10,8%), Branco Semillón 2025 (12,5%), Naranjo Pedro Ximénez 2025 (12,1%).
+- **Consultas:** fabricio@biocuyo.company / sales@biocuyo.company · [Cotador](${SITE_URL}/pt/contact/#cotizador)
+`;
+  }
+  return `# Catálogo Exportable — Bio Cuyo Exportaciones S.A.S.
+
+> Oferta exportable completa desde el Valle de Uco, Mendoza, Argentina: hortalizas frescas (ajo, cebolla híbrida y zanahoria), nueces Chandler y Hartley y vinos de autor Delator de Sueños.
+
+- **URL Canónica (ES):** ${SITE_URL}/productos/
+- **English:** ${SITE_URL}/en/productos/ · **Português:** ${SITE_URL}/pt/productos/
+
+## 01. Hortalizas Frescas
+- **Ajo Fresco (Insignia):** Ajo Spring Violeta (Chino Morado) y Ajo Colorado, +45 mm a +70 mm, cajas de 10 kg y 13,6 kg (30 lb).
+- **Cebolla Híbrida:** Amarillas y rojas, +50 a 95+ mm, bolsas rejilla de 20 kg.
+- **Zanahoria Híbrida:** Genética híbrida seleccionada (mercado nacional / proyección Brasil).
+
+## 02. Nueces del Valle de Uco (Nueva Línea)
+- **Variedades:** Chandler y Hartley (Valle de Uco, Mendoza), color de pulpa Extra Light a Light Amber.
+- **Presentaciones:** Nuez con cáscara, nuez pelada en mariposa (halves), y nuez pelada en cuartos y trozos (pieces).
+
+## 03. Vinos Delator de Sueños (Nueva Línea)
+- **Origen:** San Carlos, Valle de Uco (1.085–1.100 msnm). Enólogo: Luis Soria. Producción limitada (1.200–2.400 botellas por vino).
+- **Etiquetas:** Malbec 2025 (13,5%), Bonarda 2022 (13,6%), Bequignol 2025 (12,3%), Rosado de Bequignol 2025 (10,8%), Blanco Semillón 2025 (12,5%), Naranjo Pedro Ximénez 2025 (12,1%).
+- **Consultas:** fabricio@biocuyo.company / sales@biocuyo.company · [Cotizador](${SITE_URL}/contact/#cotizador)
+`;
+}
+
 const MARKDOWN_ROUTES = {
   '/': buildHomeEsMarkdown,
   '/en': buildHomeEnMarkdown,
   '/pt': buildHomePtMarkdown,
+  '/productos': () => buildProductosMarkdown('es'),
+  '/en/productos': () => buildProductosMarkdown('en'),
+  '/pt/productos': () => buildProductosMarkdown('pt'),
   '/about': buildAboutMarkdown,
   '/en/about': buildAboutMarkdown,
   '/pt/about': buildAboutMarkdown,

@@ -5,7 +5,7 @@
 - **Canonical URL (ES):** https://www.biocuyoexportaciones.com/
 - **English URL (EN):** https://www.biocuyoexportaciones.com/en/
 - **Portuguese URL (PT):** https://www.biocuyoexportaciones.com/pt/
-- **Trust Anchor & Dedicated Pages:** [About](https://www.biocuyoexportaciones.com/about/) · [Logistics & Calendar](https://www.biocuyoexportaciones.com/logistica/) · [Contact & Estimator](https://www.biocuyoexportaciones.com/contact/) · [Privacy](https://www.biocuyoexportaciones.com/privacy/) (all main pages also available under `/en/` and `/pt/`)
+- **Trust Anchor & Dedicated Pages:** [Products](https://www.biocuyoexportaciones.com/productos/) · [About](https://www.biocuyoexportaciones.com/about/) · [Logistics & Calendar](https://www.biocuyoexportaciones.com/logistica/) · [Contact & Estimator](https://www.biocuyoexportaciones.com/contact/) · [Privacy](https://www.biocuyoexportaciones.com/privacy/) (all main pages also available under `/en/` and `/pt/`)
 - **Summary & Agent Guidance:** https://www.biocuyoexportaciones.com/llms.txt
 - **Sitemap:** https://www.biocuyoexportaciones.com/sitemap.xml
 - **Markdown Content Negotiation:** Send `Accept: text/markdown` to any HTML page route (`/`, `/en/`, `/pt/`, `/about/`, `/logistica/`, `/contact/`, `/en/about/`, `/en/logistica/`, `/en/contact/`, `/pt/about/`, `/pt/logistica/`, `/pt/contact/`, `/privacy/`) to receive clean Markdown directly (`Vary: Accept`).
@@ -74,6 +74,17 @@
 - **Harvest Months:** March and October
 - **Availability Months:** March – May and October – December
 - **Target Markets:** Domestic market / local industry in Argentina, with regional export projection to Brazil
+
+### D. Uco Valley Walnuts (Nueces del Valle de Uco — New Line)
+- **Varieties:** Chandler (Extra Light) and Hartley (Light / Light Amber), grown in the Uco Valley, Mendoza
+- **Presentations:** In-shell walnuts, shelled halves (*mariposa*), and shelled quarters & pieces (*cuartos y trozos*)
+- **Packaging & Volume:** Tailored per destination market
+
+### E. Delator de Sueños Wines (Vinos de Autor — New Line)
+- **Origin:** High-altitude vineyards in San Carlos, Valle de Uco, Mendoza (1,085–1,100 m a.s.l.)
+- **Winemaker:** Luis Soria | **Production:** Limited runs (1,200–2,400 bottles per label)
+- **Labels (6):** Malbec 2025 (13.5%), Bonarda 2022 (13.6%), Bequignol 2025 (12.3%), Rosado de Bequignol 2025 (10.8%), Blanco 100% Semillón 2025 (12.5%), Naranjo 100% Pedro Ximénez 2025 (12.1%)
+- **Wine Enquiries:** fabricio@biocuyo.company | Instagram: `@delator_de_suenos`
 
 ---
 

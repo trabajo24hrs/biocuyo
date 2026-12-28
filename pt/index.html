@@ -54,7 +54,7 @@
     rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="../assets/css/biocuyo.css?v=7.0">
+  <link rel="stylesheet" href="../assets/css/biocuyo.css?v=7.2">
 
   <!-- Progressive Enhancement Fallback (No-JS / Crawler Visibility) -->
   <noscript>
@@ -408,6 +408,7 @@
 
       <nav class="main-nav" id="desktopNav" aria-label="Navega&ccedil;&atilde;o principal">
         <a href="/pt/" class="nav-link active" aria-current="page" data-i18n="nav_home">In&iacute;cio</a>
+        <a href="/pt/productos/" class="nav-link" data-i18n="nav_varieties">Produtos</a>
         <a href="/pt/about/" class="nav-link" data-i18n="nav_about">Sobre N&oacute;s</a>
         <a href="/pt/logistica/" class="nav-link" data-i18n="nav_logistics">Log&iacute;stica</a>
         <a href="/pt/contact/" class="nav-link" data-i18n="nav_contact">Contato</a>
@@ -448,7 +449,7 @@
 
       <nav class="mobile-drawer-nav" aria-label="Navega&ccedil;&atilde;o m&oacute;vel">
         <a href="/pt/" class="mobile-nav-link"><span class="mono-index">01</span><span data-i18n="nav_home">In&iacute;cio</span></a>
-        <a href="#variedades" class="mobile-nav-link"><span class="mono-index">02</span><span data-i18n="nav_varieties">Produtos</span></a>
+        <a href="/pt/productos/" class="mobile-nav-link"><span class="mono-index">02</span><span data-i18n="nav_varieties">Produtos</span></a>
         <a href="/pt/about/" class="mobile-nav-link"><span class="mono-index">03</span><span data-i18n="nav_about">Sobre N&oacute;s</span></a>
         <a href="/pt/logistica/" class="mobile-nav-link"><span class="mono-index">04</span><span data-i18n="nav_logistics">Log&iacute;stica</span></a>
         <a href="/pt/logistica/#calendario" class="mobile-nav-link"><span class="mono-index">05</span><span data-i18n="nav_calendar">Calend&aacute;rio</span></a>
@@ -588,156 +589,132 @@
             <span class="section-index" data-i18n="port_idx">[ 01 &mdash; NOSSOS PRODUTOS ]</span>
             <h2 class="display-title" data-i18n="port_title">Oferta Export&aacute;vel</h2>
           </div>
-          <p class="section-head-desc" data-i18n="port_sub">Acondicionado, classificado e calibrado sob normas internacionais de inocuidade.</p>
+          <p class="section-head-desc" data-i18n="hp_sub">Hortali&ccedil;as frescas, oleaginosas e vinhos de altitude do Vale de Uco sob padr&otilde;es internacionais.</p>
         </div>
 
-        <div class="varieties-grid">
-          <!-- Producto 1: Ajo -->
-          <article class="variety-card" data-reveal="up">
-            <div class="variety-image-box">
-              <img src="../assets/images/producto-ajo.jpg" alt="Alho fresco de exporta&ccedil;&atilde;o - Bio Cuyo Exportaciones"
-                class="variety-img" loading="lazy">
+        <div class="home-catalog-grid">
+          <!-- 1. Ajo -->
+          <article class="home-prod-card" data-reveal="up">
+            <a href="/pt/productos/#hortalizas" class="home-prod-media" aria-label="Alho">
+              <img src="../assets/images/producto-ajo.jpg" alt="Alho fresco de exporta&ccedil;&atilde;o - Bio Cuyo Exportaciones" class="home-prod-img" loading="lazy">
               <span class="variety-tag" data-i18n="var1_badge">Produto Principal</span>
-            </div>
-            <div class="variety-body">
-              <h3 class="variety-name" data-i18n="var1_name">Alho</h3>
-              <div class="variety-botanic" data-i18n="var1_botanic">Nosso produto de excel&ecirc;ncia.</div>
-              <p class="variety-summary" data-i18n="var1_desc">Potencializado pelo clima privilegiado do Vale de Uco, oferecemos duas variedades emblem&aacute;ticas para cada necessidade: nosso <strong>Alho Spring Violeta</strong>, reconhecido pelo sabor leve, equilibrado e requintado; e nosso <strong>Alho Colorado</strong>, que cativa pela intensidade, pic&acirc;ncia caracter&iacute;stica e uma cor vibrante que encanta.</p>
-              <table class="variety-specs-table">
-                <tr>
-                  <td data-i18n="spec_lbl_cal">Calibres:</td>
-                  <td data-i18n="var1_cal">De +45 mm a +70 mm</td>
-                </tr>
-                <tr>
-                  <td data-i18n="spec_lbl_var">Variedades:</td>
-                  <td data-i18n="var1_vars">Chin&ecirc;s Roxo e Colorado</td>
-                </tr>
-                <tr>
-                  <td data-i18n="spec_lbl_dest">Destino Principal:</td>
-                  <td data-i18n="var1_dest">M&eacute;xico, EUA, Brasil, Canad&aacute;, Espanha e Austr&aacute;lia</td>
-                </tr>
-              </table>
-              <a href="#cotizador" class="btn-kinetic btn-olive btn-sm btn-full" data-select-product="ajo_morado">
-                <span class="btn-label" data-i18n="btn_req_spec">Solicitar Cota&ccedil;&atilde;o</span>
-                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </a>
+            </a>
+            <div class="home-prod-body">
+              <h3 class="home-prod-name" data-i18n="var1_name">Alho</h3>
+              <div class="home-prod-kicker" data-i18n="hp_ajo_kicker">Spring Violeta e Colorado</div>
+              <p class="home-prod-desc" data-i18n="hp_ajo_desc">Alho fresco de semente gen&eacute;tica pr&oacute;pria e certifica&ccedil;&atilde;o GLOBALG.A.P., exportado em caixas de 10 kg e 13,6 kg.</p>
+              <div class="home-prod-foot">
+                <span class="home-prod-spec" data-i18n="hp_ajo_spec">+45 a +70 mm</span>
+                <a href="/pt/productos/#hortalizas" class="home-prod-link">
+                  <span data-i18n="hp_link_spec">Ver ficha</span>
+                  <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
             </div>
           </article>
 
-          <!-- Producto 2: Cebolla -->
-          <article class="variety-card" data-reveal="up" data-delay="90">
-            <div class="variety-image-box">
-              <img src="../assets/images/producto-cebolla.jpg"
-                alt="Cebola h&iacute;brida de exporta&ccedil;&atilde;o - Bio Cuyo Exportaciones" class="variety-img"
-                loading="lazy">
+          <!-- 2. Cebolla -->
+          <article class="home-prod-card" data-reveal="up" data-delay="70">
+            <a href="/pt/productos/#hortalizas" class="home-prod-media" aria-label="Cebola">
+              <img src="../assets/images/producto-cebolla.jpg" alt="Cebola h&iacute;brida de exporta&ccedil;&atilde;o - Bio Cuyo Exportaciones" class="home-prod-img" loading="lazy">
               <span class="variety-tag" data-i18n="var2_badge">Qualidade H&iacute;brida</span>
-            </div>
-            <div class="variety-body">
-              <h3 class="variety-name" data-i18n="var2_name">Cebola</h3>
-              <div class="variety-botanic" data-i18n="var2_botanic">Qualidade h&iacute;brida em constante expans&atilde;o.</div>
-              <p class="variety-summary" data-i18n="var2_desc">Nosso segundo produto de maior relev&acirc;ncia. Trabalhamos exclusivamente com variedades h&iacute;bridas que garantem bulbos mais uniformes, maior firmeza e excelente vida &uacute;til p&oacute;s-colheita. O que come&ccedil;ou abastecendo o mercado local hoje se consolida como uma linha em pleno crescimento e alta demanda.</p>
-              <table class="variety-specs-table">
-                <tr>
-                  <td data-i18n="spec_lbl_cal">Calibres:</td>
-                  <td data-i18n="var2_cal">De +50 a 95+ mm</td>
-                </tr>
-                <tr>
-                  <td data-i18n="spec_lbl_var">Variedades:</td>
-                  <td data-i18n="var2_vars">Amarelas e roxas</td>
-                </tr>
-                <tr>
-                  <td data-i18n="spec_lbl_dest">Destino Principal:</td>
-                  <td data-i18n="var2_dest">Brasil, Chile e Europa</td>
-                </tr>
-              </table>
-              <a href="#cotizador" class="btn-kinetic btn-olive btn-sm btn-full" data-select-product="cebolla_amarilla">
-                <span class="btn-label" data-i18n="btn_req_spec">Solicitar Cota&ccedil;&atilde;o</span>
-                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </a>
+            </a>
+            <div class="home-prod-body">
+              <h3 class="home-prod-name" data-i18n="var2_name">Cebola</h3>
+              <div class="home-prod-kicker" data-i18n="hp_ceb_kicker">H&iacute;bridas amarelas e roxas</div>
+              <p class="home-prod-desc" data-i18n="hp_ceb_desc">Bulbos uniformes de alta firmeza e longa vida p&oacute;s-colheita, embalados em sacos de rede de 20 kg.</p>
+              <div class="home-prod-foot">
+                <span class="home-prod-spec" data-i18n="hp_ceb_spec">+50 a 95+ mm</span>
+                <a href="/pt/productos/#hortalizas" class="home-prod-link">
+                  <span data-i18n="hp_link_spec">Ver ficha</span>
+                  <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
             </div>
           </article>
 
-          <!-- Producto 3: Zanahoria -->
-          <article class="variety-card" data-reveal="up" data-delay="180">
-            <div class="variety-image-box">
-              <img src="../assets/images/producto-zanahoria.jpg"
-                alt="Cenoura h&iacute;brida fresca - Bio Cuyo Exportaciones" class="variety-img" loading="lazy">
+          <!-- 3. Zanahoria -->
+          <article class="home-prod-card" data-reveal="up" data-delay="140">
+            <a href="/pt/productos/#hortalizas" class="home-prod-media" aria-label="Cenoura">
+              <img src="../assets/images/producto-zanahoria.jpg" alt="Cenoura h&iacute;brida fresca - Bio Cuyo Exportaciones" class="home-prod-img" loading="lazy">
               <span class="variety-tag" data-i18n="var3_badge">Proje&ccedil;&atilde;o Regional</span>
+            </a>
+            <div class="home-prod-body">
+              <h3 class="home-prod-name" data-i18n="var3_name">Cenoura</h3>
+              <div class="home-prod-kicker" data-i18n="hp_zan_kicker">Gen&eacute;tica h&iacute;brida selecionada</div>
+              <p class="home-prod-desc" data-i18n="hp_zan_desc">Cor intensa, do&ccedil;ura natural e consist&ecirc;ncia firme para mercado interno e ind&uacute;stria, com proje&ccedil;&atilde;o regional.</p>
+              <div class="home-prod-foot">
+                <span class="home-prod-spec" data-i18n="hp_zan_spec">Vale de Uco</span>
+                <a href="/pt/productos/#hortalizas" class="home-prod-link">
+                  <span data-i18n="hp_link_spec">Ver ficha</span>
+                  <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
             </div>
-            <div class="variety-body">
-              <h3 class="variety-name" data-i18n="var3_name">Cenoura</h3>
-              <div class="variety-botanic" data-i18n="var3_botanic">Lideran&ccedil;a nacional com proje&ccedil;&atilde;o regional.</div>
-              <p class="variety-summary" data-i18n="var3_desc">Cultivadas a partir de gen&eacute;tica h&iacute;brida selecionada, nossas cenouras se destacam pela cor intensa, do&ccedil;ura natural e consist&ecirc;ncia excepcional. Gra&ccedil;as &agrave; &oacute;tima experi&ecirc;ncia no mercado interno, hoje projetamos sua exporta&ccedil;&atilde;o para pa&iacute;ses vizinhos.</p>
-              <table class="variety-specs-table">
-                <tr>
-                  <td data-i18n="spec_lbl_dest">Destino Principal:</td>
-                  <td data-i18n="var3_dest">Nacional / Ind&uacute;stria local (com potencial de exporta&ccedil;&atilde;o para o Brasil)</td>
-                </tr>
-              </table>
-              <a href="/pt/contact/" class="btn-kinetic btn-outline-dark btn-sm btn-full">
-                <span class="btn-label" data-i18n="btn_contact_spec">Consultar Disponibilidade</span>
-                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </a>
+          </article>
+
+          <!-- 4. Nueces del Valle de Uco (Foto en espera) -->
+          <article class="home-prod-card home-prod-card--wide" data-reveal="up" data-delay="60">
+            <a href="/pt/productos/#nueces" class="home-prod-media" aria-label="Nozes do Vale de Uco">
+              <div class="home-prod-placeholder">
+                <div class="home-prod-placeholder-inner">
+                  <svg class="home-prod-placeholder-icon" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span class="home-prod-placeholder-label" data-i18n="hp_nut_photo_wait">Foto em espera</span>
+                  <span class="home-prod-placeholder-sub" data-i18n="hp_nut_photo_sub">Foto real em breve &middot; Vale de Uco</span>
+                </div>
+              </div>
+              <span class="variety-tag" data-i18n="hp_new_badge">Nova Linha</span>
+            </a>
+            <div class="home-prod-body">
+              <h3 class="home-prod-name" data-i18n="hp_nut_name">Nozes do Vale de Uco</h3>
+              <div class="home-prod-kicker" data-i18n="hp_nut_kicker">Variedades Chandler e Hartley</div>
+              <p class="home-prod-desc" data-i18n="hp_nut_desc">Comercializa&ccedil;&atilde;o internacional nos formatos com casca, borboleta (halves), quartos e peda&ccedil;os (pieces) adaptados a cada mercado.</p>
+              <div class="home-prod-foot">
+                <span class="home-prod-spec" data-i18n="hp_nut_spec">Casca &middot; Halves &middot; Pieces</span>
+                <a href="/pt/productos/#nueces" class="home-prod-link">
+                  <span data-i18n="hp_link_line">Ver linha</span>
+                  <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Vinos Delator de Sueños -->
+          <article class="home-prod-card home-prod-card--wide home-prod-card--wines" data-reveal="up" data-delay="120">
+            <a href="/pt/productos/#vinos" class="home-prod-media" aria-label="Vinhos Delator de Sue&ntilde;os">
+              <div class="home-prod-wine-stage">
+                <img src="../assets/images/vino-delator-malbec.webp" alt="Delator de Sueños Malbec" width="250" height="960" loading="lazy">
+                <img src="../assets/images/vino-delator-bonarda.webp" alt="Delator de Sueños Bonarda" width="277" height="960" loading="lazy">
+                <img src="../assets/images/vino-delator-bequignol.webp" alt="Delator de Sueños Bequignol" width="248" height="960" loading="lazy">
+                <img src="../assets/images/vino-delator-rosado.webp" alt="Delator de Sueños Rosado de Bequignol" width="254" height="960" loading="lazy">
+                <img src="../assets/images/vino-delator-blanco.webp" alt="Delator de Sueños Blanco Semillón" width="256" height="960" loading="lazy">
+                <img src="../assets/images/vino-delator-naranjo.webp" alt="Delator de Sueños Naranjo Pedro Ximénez" width="256" height="960" loading="lazy">
+              </div>
+              <span class="variety-tag" data-i18n="hp_new_badge">Nova Linha</span>
+            </a>
+            <div class="home-prod-body">
+              <h3 class="home-prod-name" data-i18n="hp_wine_name">Vinhos Delator de Sue&ntilde;os</h3>
+              <div class="home-prod-kicker" data-i18n="hp_wine_kicker">San Carlos, Vale de Uco &middot; 1.085&ndash;1.100 m</div>
+              <p class="home-prod-desc" data-i18n="hp_wine_desc">Linha de vinhos de altitude e edi&ccedil;&atilde;o limitada: Malbec, Bonarda, Bequignol, Rosado de Bequignol, Branco Semill&oacute;n e Naranjo Pedro Xim&eacute;nez.</p>
+              <div class="home-prod-foot">
+                <span class="home-prod-spec" data-i18n="hp_wine_spec">6 r&oacute;tulos &middot; Fichas PDF</span>
+                <a href="/pt/productos/#vinos" class="home-prod-link">
+                  <span data-i18n="hp_link_wines">Ver 6 r&oacute;tulos</span>
+                  <span class="link-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
             </div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- ========================================================================
-         SECTION 3 — RESPALDO, ORIGEN & CALIDAD (RESUMEN COMPACTO — STONE #EBE4D9)
-         ======================================================================== -->
-    <section class="section-editorial canvas-stone" id="respaldo">
-      <div class="container">
-        <div class="section-head-split" data-reveal="up">
-          <div>
-            <span class="section-index" data-i18n="home_origin_idx">[ 02 &mdash; RESPALDO E ORIGEM ]</span>
-            <h2 class="display-title" data-i18n="home_origin_title">Integra&ccedil;&atilde;o vertical a partir do Vale de Uco</h2>
-          </div>
-          <p class="section-head-desc" data-i18n="home_origin_sub">Controlamos todo o ciclo junto &agrave; <strong>AgroPettina S.A.S.</strong>: da nossa semente pr&oacute;pria at&eacute; cada caixa exportada.</p>
-        </div>
-
-        <div class="home-pillars-grid" data-reveal="up">
-          <article class="home-pillar-card">
-            <span class="home-pillar-num">01</span>
-            <h3 data-i18n="home_p1_t">Alian&ccedil;a AgroPettina</h3>
-            <p data-i18n="home_p1_d">350 hectares pr&oacute;prios e mais de 35 anos de tradi&ccedil;&atilde;o agr&iacute;cola familiar no Vale de Uco.</p>
-          </article>
-
-          <article class="home-pillar-card">
-            <span class="home-pillar-num">02</span>
-            <h3 data-i18n="home_p2_t">Certifica&ccedil;&atilde;o GLOBALG.A.P.</h3>
-            <p data-i18n="home_p2_d">Padr&otilde;es internacionais de seguran&ccedil;a alimentar, sustentabilidade e rastreabilidade integral.</p>
-          </article>
-
-          <article class="home-pillar-card">
-            <span class="home-pillar-num">03</span>
-            <h3 data-i18n="home_p3_t">100% Semente Pr&oacute;pria</h3>
-            <p data-i18n="home_p3_d">9 anos de pesquisa em laborat&oacute;rio e campo garantindo sanidade, vigor e uniformidade.</p>
-          </article>
-
-          <article class="home-pillar-card">
-            <span class="home-pillar-num">04</span>
-            <h3 data-i18n="home_p4_t">Terroir Andino &amp; Planta</h3>
-            <p data-i18n="home_p4_d">Irriga&ccedil;&atilde;o de degelo andino, +300 dias de sol e planta de embalagem pr&oacute;pria em Tunuy&aacute;n.</p>
-          </article>
-        </div>
-
-        <div class="home-summary-bar" data-reveal="up">
-          <div class="alliance-strip-left">
-            <img src="../assets/images/agropettina-logo-sm.png"
-              srcset="../assets/images/agropettina-logo-sm.png 1x, ../assets/images/agropettina-logo.png?v=2 2x"
-              alt="Agropettina S.A.S. &mdash; Qualidade em Produ&ccedil;&atilde;o" class="alliance-logo-img" width="95"
-              height="60" loading="lazy">
-            <div class="partner-pills-pair">
-              <span class="partner-pill">Agropettina</span>
-              <span class="partner-cross">&times;</span>
-              <span class="partner-pill">Bio Cuyo</span>
-            </div>
-          </div>
-
-          <a href="/pt/about/" class="btn-kinetic btn-olive">
-            <span class="btn-label" data-i18n="home_origin_cta">Ver hist&oacute;ria, terroir, plantas e galeria</span>
+        <div class="home-catalog-footer" data-reveal="up">
+          <p class="home-catalog-note" data-i18n="hp_catalog_note">Consulte calibres completos, comparativos de variedades de nozes, especifica&ccedil;&otilde;es e fichas t&eacute;cnicas em PDF de cada r&oacute;tulo.</p>
+          <a href="/pt/productos/" class="btn-kinetic btn-olive">
+            <span class="btn-label" data-i18n="hp_catalog_cta">Ver cat&aacute;logo completo</span>
             <span class="btn-arrow" aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -745,62 +722,13 @@
     </section>
 
     <!-- ========================================================================
-         SECTION 4 — LOGÍSTICA & TEMPORADA (RESUMEN COMPACTO — OBSIDIAN #151613)
+         SECTION 3 — COTIZADOR COMEX ONLINE (STONE #EBE4D9)
          ======================================================================== -->
-    <section class="section-editorial canvas-dark" id="logistica-resumen">
+    <section class="section-editorial canvas-stone" id="cotizador">
       <div class="container">
         <div class="section-head-split" data-reveal="up">
           <div>
-            <span class="section-index on-dark" data-i18n="home_log_idx">[ 03 &mdash; COM&Eacute;RCIO EXTERIOR ]</span>
-            <h2 class="display-title on-dark" data-i18n="home_log_title">Log&iacute;stica direta e calend&aacute;rio previs&iacute;vel</h2>
-          </div>
-          <p class="section-head-desc on-dark" data-i18n="home_log_sub">Embarques mar&iacute;timos por Buenos Aires e San Antonio (Chile) e transporte rodovi&aacute;rio refrigerado porta a porta.</p>
-        </div>
-
-        <div class="home-logistics-grid" data-reveal="up">
-          <article class="home-logistics-card">
-            <span class="home-logistics-label" data-i18n="home_log_k1_l">Cont&ecirc;iner Reefer 40'</span>
-            <div class="home-logistics-value" data-i18n="home_log_k1_v">2.200 caixas &middot; ~22 t</div>
-            <p class="home-logistics-note" data-i18n="home_log_k1_d">20 pallets de alho (110 caixas de 10 kg cada). Cebola: 1.200 sacos de 20 kg (24 t).</p>
-          </article>
-
-          <article class="home-logistics-card">
-            <span class="home-logistics-label" data-i18n="home_log_k2_l">Incoterms Operativos</span>
-            <div class="home-logistics-value" data-i18n="home_log_k2_v">FCA &middot; FOB &middot; CIF</div>
-            <p class="home-logistics-note" data-i18n="home_log_k2_d">Embarques mar&iacute;timos e rodovi&aacute;rios com par&acirc;metros Reefer configur&aacute;veis pelo comprador.</p>
-          </article>
-
-          <article class="home-logistics-card">
-            <span class="home-logistics-label" data-i18n="home_log_k3_l">Embalagem Marca Pr&oacute;pria</span>
-            <div class="home-logistics-value" data-i18n="home_log_k3_v">10 kg e 13,6 kg</div>
-            <p class="home-logistics-note" data-i18n="home_log_k3_d">Caixas de papel&atilde;o exportador (30 lb para a Europa) e sacos de rede de 20 kg.</p>
-          </article>
-
-          <article class="home-logistics-card">
-            <span class="home-logistics-label" data-i18n="home_log_k4_l">Temporada de Exporta&ccedil;&atilde;o</span>
-            <div class="home-logistics-value" data-i18n="home_log_k4_v">Alho Nov&ndash;Jul</div>
-            <p class="home-logistics-note" data-i18n="home_log_k4_d">Colheita do alho Out&ndash;Nov. Cebola h&iacute;brida: exporta&ccedil;&atilde;o Fev&ndash;Jul.</p>
-          </article>
-        </div>
-
-        <div class="home-logistics-cta-bar" data-reveal="up">
-          <p class="home-logistics-cta-text" data-i18n="home_log_note">Consulte a ficha t&eacute;cnica completa do Reefer 40 p&eacute;s, o calend&aacute;rio m&ecirc;s a m&ecirc;s e as perguntas frequentes.</p>
-          <a href="/pt/logistica/" class="btn-kinetic btn-lime">
-            <span class="btn-label" data-i18n="home_log_cta">Ver ficha Reefer, calend&aacute;rio e FAQ</span>
-            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         SECTION 5 — COTIZADOR COMEX ONLINE (MINERAL CANVAS #F5F0E8)
-         ======================================================================== -->
-    <section class="section-editorial canvas-light" id="cotizador">
-      <div class="container">
-        <div class="section-head-split" data-reveal="up">
-          <div>
-            <span class="section-index" data-i18n="home_quote_idx">[ 04 &mdash; COTADOR COMEX ]</span>
+            <span class="section-index" data-i18n="home_quote_idx">[ 02 &mdash; COTADOR COMEX ]</span>
             <h2 class="display-title" data-i18n="calc_title">Cotador e Simula&ccedil;&atilde;o de Embarque</h2>
           </div>
           <p class="section-head-desc" data-i18n="calc_sub">Selecione produto, embalagem e Incoterm para simular seu embarque e enviar sua solicita&ccedil;&atilde;o diretamente ao nosso WhatsApp comercial.</p>
@@ -824,6 +752,10 @@
                       <option value="ajo_colorado" data-i18n="calc_opt_v2">Alho colorado</option>
                       <option value="cebolla_amarilla" data-i18n="calc_opt_v3">Cebola amarela</option>
                       <option value="cebolla_roja" data-i18n="calc_opt_v4">Cebola roxa</option>
+                      <option value="nuez_cascara" data-i18n="calc_opt_v5">Noz com casca</option>
+                      <option value="nuez_mariposa" data-i18n="calc_opt_v6">Noz borboleta (halves)</option>
+                      <option value="nuez_trozos" data-i18n="calc_opt_v7">Noz quartos e pedaços (pieces)</option>
+                      <option value="vino_delator" data-i18n="calc_opt_v8">Vinhos Delator de Sueños</option>
                     </select>
                   </div>
 
@@ -975,7 +907,7 @@
           <span class="mono-label footer-col-title" data-i18n="footer_col_nav">Navega&ccedil;&atilde;o</span>
           <ul class="footer-nav-list">
             <li><a href="/pt/" data-i18n="nav_home">In&iacute;cio</a></li>
-            <li><a href="/pt/#variedades" data-i18n="nav_varieties">Produtos</a></li>
+            <li><a href="/pt/productos/" data-i18n="nav_varieties">Produtos</a></li>
             <li><a href="/pt/about/" data-i18n="nav_about">Sobre N&oacute;s</a></li>
             <li><a href="/pt/logistica/" data-i18n="nav_logistics">Log&iacute;stica</a></li>
             <li><a href="/pt/logistica/#calendario" data-i18n="nav_calendar">Calend&aacute;rio</a></li>
@@ -1072,7 +1004,7 @@
   </a>
 
   <!-- Scripts -->
-  <script src="../assets/js/biocuyo.js?v=6.6"></script>
+  <script src="../assets/js/biocuyo.js?v=6.8"></script>
 </body>
 
 </html>
